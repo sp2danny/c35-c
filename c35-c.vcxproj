@@ -111,6 +111,7 @@
     <ClCompile Include="src\Action.cpp" />
     <ClCompile Include="src\Board.cpp" />
     <ClCompile Include="src\Combat.cpp" />
+    <ClCompile Include="src\Command.cpp" />
     <ClCompile Include="src\Common.cpp" />
     <ClCompile Include="src\Dijkstras.cpp" />
     <ClCompile Include="src\FrameSystem.cpp" />
@@ -150,6 +151,7 @@
     <ClInclude Include="src\Action.h" />
     <ClInclude Include="src\Board.h" />
     <ClInclude Include="src\Combat.h" />
+    <ClInclude Include="src\Command.h" />
     <ClInclude Include="src\Common.h" />
     <ClInclude Include="src\Conductor.h" />
     <ClInclude Include="src\Controllers.h" />
