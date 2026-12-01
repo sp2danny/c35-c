@@ -52,6 +52,5 @@ struct GameCommand
 	> command;
 };
 
-
 }
 
