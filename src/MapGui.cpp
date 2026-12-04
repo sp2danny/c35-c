@@ -4,10 +4,12 @@
 #include <SFML/Graphics/Text.hpp>
 #include <alib.hpp>
 
+#include "Common.h"
 #include "Unit.h"
 #include "Hexagon.h"
 #include "Minimap.h"
 #include "Board.h"
+#include "DLog.h"
 
 struct C35::MapGui::Data
 {
@@ -15,6 +17,7 @@ struct C35::MapGui::Data
 	sf::Text   text;
 	alib::CIS  box, circ;
 	alib::Refl boxr, circr;
+	alib::Refl dbg_box;
 	int        bw, bh;
 };
 
@@ -32,6 +35,14 @@ C35::MapGui::MapGui() : mm(25, 25)
 	gui->bw   = gui->box.Width();
 	gui->bh   = gui->box.Height();
 	gui->boxr.setPosition((float)WW - gui->bw, (float)HH - gui->bh);
+
+	#ifndef NDEBUG
+
+	gui->dbg_box = gui->box.Refl(0);
+	gui->dbg_box.setPosition((float)WW - gui->bw, (float)HH - 2*gui->bh);
+
+	#endif
+
 	gui->box.UnloadBase();
 
 	gui->circ.LoadBMP("img/circ_g.bmp", {255, 0, 255}, 33, 21);
@@ -72,6 +83,12 @@ void C35::MapGui::Display(sf::RenderWindow& rw)
 
 		gui->text.setPosition(WW - gui->bw + gui->bw / 2.0f - tw / 2.0f, HH - gui->bh + 30.0f);
 		rw.draw(gui->text);
+
+		#ifndef NDEBUG
+
+		rw.draw(gui->dbg_box);
+
+		#endif
 
 		auto hex = brd.Active()->at;
 		if (hex)

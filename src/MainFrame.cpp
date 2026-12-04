@@ -12,6 +12,7 @@
 #include "Unit.h"
 #include "Player.h"
 #include "MapGui.h"
+#include "GamePlay.h"
 
 namespace C35
 {
@@ -43,6 +44,8 @@ private:
 
 	sf::Font   font;
 	sf::Text   text;
+
+	GamePlay game;
 
 };
 
@@ -178,7 +181,9 @@ bool MainFrame::ParseInput(sf::Event& e)
 	if (down.rg) dx += s;
 	if (down.lf) dx -= s;
 
-	gui.ParseInput(e);
+	bool ate = gui.ParseInput(e);
+	if (!ate) game.parseInput(e);
+
 	auto& b = Game();
 	if (b.ox != (int)iox) iox = (float)b.ox;
 	if (b.oy != (int)ioy) ioy = (float)b.oy;
