@@ -39,7 +39,7 @@ private:
 
 	float dx = 0, dy = 0;
 	float iox, ioy;
-	float fps, old_fps = 60.0f;
+	float fps = 60.0f, old_fps = 60.0f;
 
 	sf::Font   font;
 	sf::Text   text;

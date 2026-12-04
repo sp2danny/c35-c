@@ -26,6 +26,9 @@ namespace C35
 	typedef std::vector<std::string> StrVec;
 	typedef std::vector<int> IdList;
 
+	template<typename Ptr>
+	using NOP = Ptr*;
+
 	struct Pos { int x, y; Pos() : x(0), y(0) {} Pos(int x, int y) : x(x), y(y) {} };
 
 	enum Dir6 : int { d6_beg=0, d6_upright=d6_beg, d6_right, d6_downright, d6_downleft, d6_left, d6_upleft, d6_end };

@@ -11,7 +11,7 @@ auto C35::Game() -> Board&
 	return board;
 }
 
-auto C35::Board::At(int x, int y) -> HexCore*
+auto C35::Board::At(int x, int y) -> NOP<HexCore>
 {
 	assert(x >= 0 && x < w && y >= 0 && y < h);
 	int idx = y * w + x;
@@ -19,9 +19,9 @@ auto C35::Board::At(int x, int y) -> HexCore*
 	return map.data() + idx;
 }
 
-auto C35::Board::Pix(int px, int py) -> HexCore*
+auto C35::Board::Pix(int px, int py) -> NOP<HexCore>
 {
-	HexCore* bsf = nullptr;
+	NOP<HexCore> bsf = nullptr;
 	float    dst = 0.0f;
 	for (auto&& h : map)
 	{
@@ -304,7 +304,6 @@ auto C35::Board::Spawn(std::string_view type, Ref<Player> player, Pos pos) -> Re
 	unit.name() = name;
 
 	unit.instance(player->color);
-	//hx->units.push_back(ref);
 	hx->AddU(ref);
 
 	return ref;

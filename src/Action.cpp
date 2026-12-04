@@ -61,7 +61,7 @@ bool C35::Action::ParseInput(sf::Event& e)
 		if (haveShortcut && e.key.code == shortcut)
 		{
 			onActivate(ref());
-			return true;			
+			return true;
 		}
 	}
 	if (e.type == sf::Event::MouseMoved)

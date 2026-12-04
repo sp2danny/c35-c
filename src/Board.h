@@ -19,9 +19,9 @@ public:
 
 	std::vector<HexCore> map;
 
-	HexCore*       At(int, int);
-	const HexCore* At(int x, int y) const { return ((Board*)this)->At(x, y); }
-	HexCore*       Pix(int, int);
+	NOP<HexCore>       At(int, int);
+	const NOP<HexCore> At(int x, int y) const { return const_cast<Board*>(this)->At(x, y); }
+	NOP<HexCore>       Pix(int, int);
 
 	void Randomize(int, int);
 	void Load(std::istream&);
@@ -38,7 +38,7 @@ public:
 	Ref<Unit> Active();
 
 	HexCore* mouseover;
-	std::optional<alib::Refl> mor;
+	std::optional<alib::Refl> mor; // Mouse Over Reflection
 
 private:
 	Ref<Unit> active;
