@@ -40,7 +40,12 @@ public:
 	HexCore* mouseover;
 	std::optional<alib::Refl> mor; // Mouse Over Reflection
 
+	RNG& getRng() { return rng; }
+
 private:
+
+	RNG rng;
+
 	Ref<Unit> active;
 
 	void MapN(bool = true);

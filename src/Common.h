@@ -15,6 +15,15 @@ using namespace std::literals;
 
 namespace C35
 {
+
+	struct RNG
+	{
+		int Get(int);
+	private:
+		struct RNG_Data;
+		RNG_Data* data;
+	};
+
 	inline const int SZ = 60;
 	inline const int YSZ = 47;
 	inline int WW;
