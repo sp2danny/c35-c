@@ -20,7 +20,7 @@ public:
 	std::vector<HexCore> map;
 
 	NOP<HexCore>       At(int, int);
-	const NOP<HexCore> At(int x, int y) const { return const_cast<Board*>(this)->At(x, y); }
+	NOP<const HexCore> At(int x, int y) const { return const_cast<Board*>(this)->At(x, y); }
 	NOP<HexCore>       Pix(int, int);
 
 	void Randomize(int, int);

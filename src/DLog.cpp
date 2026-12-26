@@ -24,7 +24,7 @@ Severity level;
 void Message(Severity sev, std::string msg)
 {
 	std::chrono::time_point<std::chrono::system_clock> stamp = std::chrono::system_clock::now();
-	dlog.emplace_back(sev, msg, stamp);
+	dlog.push_back({sev, msg, stamp});
 
 	if (out && sev <= level)
 	{
@@ -44,7 +44,7 @@ std::vector<std::string> Tail(Severity s, int n)
 	if (std::ssize(out) > n)
 		out.erase(out.begin()+n, out.end());
 
-	return std::move(out);
+	return out;
 }
 
 void setFile(std::string fn, Severity s)

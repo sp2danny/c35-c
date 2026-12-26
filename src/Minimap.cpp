@@ -37,7 +37,7 @@ void C35::Minimap::Recalc()
 	{
 		pw    = 4 * brd.w + 2;
 		ph    = 3 * brd.h;
-		tex.create(pw, ph);
+		tex   = sf::RenderTexture({(unsigned)pw, (unsigned)ph});
 		first = false;
 	}
 
@@ -89,13 +89,14 @@ typedef std::vector<sf::Vertex> VxVec;
 void icls(sf::RenderWindow& rw, VxVec& line)
 {
 	line.push_back(line.front());
-	rw.draw(line.data(), line.size(), sf::LineStrip);
+	rw.draw(line.data(), line.size(), sf::PrimitiveType::LineStrip);
 }
 
 template<typename... Args>
 void icls(sf::RenderWindow& rw, VxVec& line, int x, int y, Args... args)
 {
-	line.push_back(sf::Vector2f((float)x, (float)y));
+	(void)x; (void)y;
+	//line.push_back(sf::Vertex((float)x, (float)y));
 	icls(rw, line, args...);
 }
 
@@ -111,7 +112,7 @@ void cls(sf::RenderWindow& rw, Args... args) // closed line strip
 void C35::Minimap::Display(sf::RenderWindow& rw)
 {
 	sf::Sprite sprite(tex.getTexture());
-	sprite.setPosition((float)x, (float)y);
+	sprite.setPosition({(float)x, (float)y});
 	rw.draw(sprite);
 
 	auto& m  = Game();
@@ -138,8 +139,9 @@ void C35::Minimap::Update([[maybe_unused]] int ms)
 	//
 }
 
-bool C35::Minimap::ParseInput(sf::Event& e)
+bool C35::Minimap::ParseInput(sf::Event& )
 {
+	/*
 	if (e.type == sf::Event::MouseMoved)
 	{
 		mx = e.mouseMove.x;
@@ -161,6 +163,7 @@ bool C35::Minimap::ParseInput(sf::Event& e)
 			}
 		}
 	}
+	*/
 	return false;
 }
 

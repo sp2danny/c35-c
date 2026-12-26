@@ -6,6 +6,7 @@
 
 #include <SFML/Graphics.hpp>
 #include <SFML/Window.hpp>
+#include <SFML/Window/Event.hpp>
 
 #include <alib.hpp>
 
@@ -59,7 +60,7 @@ C35::Intro::Intro()
 	back_cis.Load("img/back.bmp");
 	back_cis.Instance(0);
 	back = back_cis.Refl(0);
-	back.setPosition(0, 0);
+	back.setPosition({0, 0});
 	float xscale = WW / (float)back_cis.Width();
 	float yscale = HH / (float)back_cis.Height();
 	back.setScale({xscale, yscale});
@@ -86,19 +87,21 @@ void C35::Intro::Update(int)
 
 bool C35::Intro::ParseInput(sf::Event& e)
 {
-	if (e.type == sf::Event::KeyPressed)
-	{
-		/**/ if (e.key.code == sf::Keyboard::Escape)
+
+
+	if (const auto* keyPressed = e.getIf<sf::Event::KeyPressed>())
+    {
+		/**/ if (keyPressed->code == sf::Keyboard::Key::Escape)
 			wantquit = true;
-		else if (e.key.code == sf::Keyboard::Enter)
+		else if (keyPressed->code == sf::Keyboard::Key::Enter)
 			SetH();
-		else if (e.key.code == sf::Keyboard::Space)
+		else if (keyPressed->code == sf::Keyboard::Key::Space)
 			Push(MakeMainFrame());
 	}
 	return false;
 }
 
-#include "Windows.h"
+//#include "Windows.h"
 
 void Main([[maybe_unused]] const C35::StrVec& args)
 {
@@ -147,12 +150,12 @@ void Main([[maybe_unused]] const C35::StrVec& args)
 	if (!found) return;
 	std::string msg = std::to_string(vm.width) + "x" + std::to_string(vm.height) + " ("
 					  + std::to_string(vm.bitsPerPixel) + " bpp)";
-	MessageBoxA(0, msg.c_str(), "Resolution", MB_OK);
+	//MessageBoxA(0, msg.c_str(), "Resolution", MB_OK);
 #endif
 	/* */
 
 #ifndef NDEBUG
-	sf::VideoMode    vm(C35::WW, C35::HH);
+	sf::VideoMode    vm(sf::Vector2u(C35::WW, C35::HH));
 	sf::RenderWindow window(vm, "C35");
 #else
 	sf::RenderWindow window(vm, "C35", sf::Style::Fullscreen);

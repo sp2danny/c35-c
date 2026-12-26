@@ -30,7 +30,7 @@ private:
 	std::unique_ptr<Data> data;
 
 	int x, y;
-	int mx, my;
+	[[maybe_unused]] int mx, my;
 	int pw, ph;
 	sf::RenderTexture tex;
 };

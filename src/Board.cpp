@@ -241,12 +241,12 @@ void C35::Board::Display(sf::RenderWindow& rw)
 			if (xx < -MRG) continue;
 			if (xx > (WW + MRG)) break;
 			alib::Refl refl = tiles.Refl(hx.tile, 0);
-			refl.setPosition((float)xx, (float)yy);
+			refl.setPosition({(float)xx, (float)yy});
 			rw.draw(refl);
 			if (mouseover == &hx)
 			{
 				alib::Refl refl = mor ? *mor : mo.Refl(0);
-				refl.setPosition((float)xx, (float)yy);
+				refl.setPosition({(float)xx, (float)yy});
 				rw.draw(refl);
 			}
 			if (hx.mask & road)
@@ -260,7 +260,7 @@ void C35::Board::Display(sf::RenderWindow& rw)
 				}
 				assert(r >= 0 && r < 64);
 				alib::Refl refl = roads.Refl(r, 0);
-				refl.setPosition((float)xx - 32, (float)yy - 32);
+				refl.setPosition({(float)xx - 32, (float)yy - 32});
 				rw.draw(refl);
 			}
 		}
@@ -280,7 +280,7 @@ void C35::Board::Display(sf::RenderWindow& rw)
 			if (xx < -MRG) continue;
 			if (xx > (WW + MRG)) break;
 			auto r = hx.units.back()->refl;
-			r.setPosition((float)xx, (float)yy);
+			r.setPosition({(float)xx, (float)yy});
 			rw.draw(r);
 		}
 	}

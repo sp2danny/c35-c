@@ -42,7 +42,7 @@ void C35::Action::Update(int)
 	refl.setPosition({(float)x, (float)y});
 }
 
-bool C35::Action::ParseInput(sf::Event& e)
+bool C35::Action::ParseInput(sf::Event& event)
 {
 	if (!enabled) return false;
 	auto rect = refl.Extent();
@@ -55,18 +55,23 @@ bool C35::Action::ParseInput(sf::Event& e)
 		if (p.y > (r.top+r.height)) return false;
 		return true;
 	};
+
+	const auto* keyPressed = event.getIf<sf::Event::KeyPressed>();
 	
-	if (e.type == sf::Event::KeyPressed)
+	if (keyPressed)
 	{
-		if (haveShortcut && e.key.code == shortcut)
+		if (haveShortcut && (char)keyPressed->code == shortcut)
 		{
 			onActivate(ref());
 			return true;
 		}
 	}
-	if (e.type == sf::Event::MouseMoved)
+
+	const auto* mouseMoved = event.getIf<sf::Event::MouseMoved>();
+
+	if (mouseMoved)
 	{
-		if (inside(e.mouseMove, rect))
+		if (inside(mouseMoved->position, rect))
 		{
 			refl = button.Refl(1, 0);
 			return true;
@@ -74,9 +79,12 @@ bool C35::Action::ParseInput(sf::Event& e)
 			refl = button.Refl(0, 0);
 		}
 	}
-	else if (e.type == sf::Event::MouseButtonPressed)
+
+	const auto* mouseButtonPressed = event.getIf<sf::Event::MouseButtonPressed>();
+
+	if (mouseButtonPressed)
 	{
-		if (inside(e.mouseButton, rect))
+		if (inside(mouseButtonPressed->position, rect))
 		{
 			onActivate(ref());
 			return true;

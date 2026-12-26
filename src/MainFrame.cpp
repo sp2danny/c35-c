@@ -50,6 +50,7 @@ private:
 };
 
 MainFrame::MainFrame()
+	: text(font)
 {
 	t1 = t2 = t3 = std::chrono::high_resolution_clock::now();
 
@@ -61,8 +62,9 @@ MainFrame::MainFrame()
 	MakeActions();
 	MakeUnits();
 
-	font.loadFromFile("arial.ttf");
-	text = sf::Text(" ", font);
+	bool ok = font.openFromFile("arial.ttf");
+	if (ok)
+		text = sf::Text(font, " ");
 
 	p1         = Player::lookup(Player::create(100, board, true))->ref();
 	p1->name() = "Player One";
@@ -122,10 +124,10 @@ void MainFrame::Display(sf::RenderWindow& rw)
 	text.setCharacterSize(14);
 	text.setStyle(0);
 	text.setFillColor(sf::Color::Black);
-	text.setPosition(5, 5);
+	text.setPosition({5, 5});
 	rw.draw(text);
 	text.setFillColor(sf::Color::White);
-	text.setPosition(4, 4);
+	text.setPosition({4, 4});
 	rw.draw(text);
 
 	rw.setTitle(fps_s);
@@ -156,6 +158,7 @@ bool MainFrame::ParseInput(sf::Event& e)
 		bool dn, up, lf, rg;
 	} down = {0, 0, 0, 0};
 
+	/*
 	if (e.type == sf::Event::KeyPressed)
 	{
 		if (e.key.code == sf::Keyboard::Escape) wantsQuit = true;
@@ -173,6 +176,7 @@ bool MainFrame::ParseInput(sf::Event& e)
 		if (e.key.code == sf::Keyboard::Up)    down.up = false;
 		if (e.key.code == sf::Keyboard::Down)  down.dn = false;
 	}
+	*/
 
 	float s = 8000.0f / fps;
 	dx = dy = 0;

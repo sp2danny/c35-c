@@ -47,10 +47,10 @@ void C35::Frame::Run(sf::RenderWindow& window)
 {
 	window.setTitle(title);
 
-	sf::Event lst_mm_e;
+	//sf::Event* lst_mm_e;
 
-	lst_mm_e.type = sf::Event::MouseMoved;
-	lst_mm_e.mouseMove.x = lst_mm_e.mouseMove.y = 0;
+	//lst_mm_e.type = sf::Event::MouseMoved;
+	//lst_mm_e.mouseMove.x = lst_mm_e.mouseMove.y = 0;
 
 	window.setKeyRepeatEnabled(false);
 	//window.setVerticalSyncEnabled(true);
@@ -68,16 +68,19 @@ void C35::Frame::Run(sf::RenderWindow& window)
 		if (stack.empty())
 			break;
 
-		sf::Event e;
-		while (window.pollEvent(e))
+		//sf::Event e;
+		while (const std::optional event = window.pollEvent())
+		//while (window.pollEvent(e))
 		{
-			if (e.type == sf::Event::Closed)
+			if (event->is<sf::Event::Closed>())
 			{
 				window.close();
 				break;
 			}
-			if (e.type == sf::Event::MouseMoved)
-				lst_mm_e = e;
+			//if (e.type == sf::Event::MouseMoved)
+			//	lst_mm_e = e;
+
+			sf::Event e = *event;
 
 			if (modal)
 				modal->ParseInput(e);
@@ -128,8 +131,8 @@ void C35::Frame::Run(sf::RenderWindow& window)
 			if (stack.back()->Done())
 			{
 				stack.pop_back();
-				if (!stack.empty())
-					stack.back()->ParseInput(lst_mm_e);
+				//if (!stack.empty())
+				//	stack.back()->ParseInput(lst_mm_e);
 			}
 		}
 		for (auto iter = listeners.begin(); iter != listeners.end();)

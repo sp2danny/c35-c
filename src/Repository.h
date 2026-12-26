@@ -5,6 +5,7 @@
 #include <string_view>
 #include <map>
 #include <concepts>
+#include <compare>
 
 template<typename T>
 struct RepositoryBase;

@@ -25,21 +25,21 @@ C35::MapGui::~MapGui() = default;
 
 C35::MapGui::MapGui() : mm(25, 25)
 {
-	gui = std::make_unique<Data>();
+	//gui = std::make_unique<Data>();
 
-	gui->font.loadFromFile("arial.ttf");
-	gui->text = sf::Text(" ", gui->font);
+	(void)gui->font.openFromFile("arial.ttf");
+	gui->text = sf::Text(gui->font, " ");
 	gui->box.LoadBMP("img/uib.bmp", {255, 0, 255}, 0, 0);
 	gui->box.Instance(0);
 	gui->boxr = gui->box.Refl(0);
 	gui->bw   = gui->box.Width();
 	gui->bh   = gui->box.Height();
-	gui->boxr.setPosition((float)WW - gui->bw, (float)HH - gui->bh);
+	gui->boxr.setPosition({(float)WW - gui->bw, (float)HH - gui->bh});
 
 	#ifndef NDEBUG
 
 	gui->dbg_box = gui->box.Refl(0);
-	gui->dbg_box.setPosition((float)WW - gui->bw, (float)HH - 2*gui->bh);
+	gui->dbg_box.setPosition({(float)WW - gui->bw, (float)HH - 2*gui->bh});
 
 	#endif
 
@@ -65,9 +65,9 @@ void C35::MapGui::Display(sf::RenderWindow& rw)
 		gui->text.setStyle(sf::Text::Bold);
 		gui->text.setFillColor(sf::Color::Black);
 		auto bnds = gui->text.getLocalBounds();
-		int  tw   = (int)bnds.width;
+		int  tw   = (int)bnds.size.x;
 
-		gui->text.setPosition(WW - gui->bw + gui->bw / 2.0f - tw / 2.0f, HH - gui->bh + 12.0f);
+		gui->text.setPosition({WW - gui->bw + gui->bw / 2.0f - tw / 2.0f, HH - gui->bh + 12.0f});
 		rw.draw(gui->text);
 
 		std::string stats = std::to_string(u.stats.a)  + "." + std::to_string(u.stats.d) + " "
@@ -79,9 +79,9 @@ void C35::MapGui::Display(sf::RenderWindow& rw)
 		gui->text.setStyle(0);
 		gui->text.setFillColor(sf::Color::Black);
 		bnds = gui->text.getLocalBounds();
-		tw   = (int)bnds.width;
+		tw   = (int)bnds.size.x;
 
-		gui->text.setPosition(WW - gui->bw + gui->bw / 2.0f - tw / 2.0f, HH - gui->bh + 30.0f);
+		gui->text.setPosition({WW - gui->bw + gui->bw / 2.0f - tw / 2.0f, HH - gui->bh + 30.0f});
 		rw.draw(gui->text);
 
 		#ifndef NDEBUG
@@ -118,6 +118,7 @@ bool C35::MapGui::ParseInput(sf::Event& e)
 {
 	auto& b = Game();
 
+	/*
 	if (e.type == sf::Event::MouseMoved)
 	{
 		auto hx     = b.Pix(e.mouseMove.x + b.ox, e.mouseMove.y + b.oy);
@@ -134,6 +135,7 @@ bool C35::MapGui::ParseInput(sf::Event& e)
 					b.Activate(b.mouseover->units.back());
 			}
 	}
+	*/
 
 	if (b.Active() && enabled.unitaction)
 	{
