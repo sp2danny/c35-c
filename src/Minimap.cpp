@@ -96,7 +96,9 @@ template<typename... Args>
 void icls(sf::RenderWindow& rw, VxVec& line, int x, int y, Args... args)
 {
 	(void)x; (void)y;
-	//line.push_back(sf::Vertex((float)x, (float)y));
+	sf::Vector2f v2f{(float)x, (float)y};
+	sf::Vertex vtx{v2f};
+	line.push_back(vtx);
 	icls(rw, line, args...);
 }
 
@@ -139,21 +141,27 @@ void C35::Minimap::Update([[maybe_unused]] int ms)
 	//
 }
 
-bool C35::Minimap::ParseInput(sf::Event& )
+bool C35::Minimap::ParseInput(sf::Event& e)
 {
-	/*
-	if (e.type == sf::Event::MouseMoved)
+
+	if (const auto* mouseMoved = e.getIf<sf::Event::MouseMoved>())
 	{
-		mx = e.mouseMove.x;
-		my = e.mouseMove.y;
+		mx = mouseMoved->position.x;
+		my = mouseMoved->position.y;
+
 	}
-	else if (e.type == sf::Event::MouseButtonPressed)
+
+	if (const auto* mousePressed = e.getIf<sf::Event::MouseButtonPressed>())
 	{
+		mx = mousePressed->position.x;
+		my = mousePressed->position.y;
+
 		auto& m  = Game();
 		auto  hx = m.At(m.w - 1, m.h - 1);
 		int   ww = hx->px + SZ;
 		int   hh = hx->py + YSZ;
-		if (e.mouseButton.button == sf::Mouse::Left)
+
+		if (mousePressed->button == sf::Mouse::Button::Left)
 		{
 			int xx = mx-x, yy = my-y;
 			if (xx>0 && xx<pw && yy>0 && yy<ph)
@@ -163,7 +171,7 @@ bool C35::Minimap::ParseInput(sf::Event& )
 			}
 		}
 	}
-	*/
+	
 	return false;
 }
 

@@ -1,11 +1,13 @@
 
 #include "Action.h"
 
+#include "DLog.h"
+
 namespace C35 {
 
 void RunAction(Ref<Action> a)
 {
-	std::cout << a->name() << std::endl;
+	Log::Message(Log::sInfo, a->name() );
 }
 
 void AddAction(alib::AC& ua, std::string name, std::string anim, std::string tt, int location, char shortcut)

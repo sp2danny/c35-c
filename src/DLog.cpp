@@ -5,16 +5,26 @@
 #include <fstream>
 #include <memory>
 #include <utility>
+#include <format>
 
 namespace C35::Log
 {
+
+using STP = std::chrono::time_point<std::chrono::system_clock>;
 
 struct Msg
 {
 	Severity sev;
 	std::string msg;
-	std::chrono::time_point<std::chrono::system_clock> stamp;
+	STP stamp;
 };
+
+std::ostream& operator<<(std::ostream& out, const STP& tp)
+{
+	std::string s = std::format("{:%Y%m%d%H%M}", tp); 
+	out << s;
+	return out;
+}
 
 std::vector<Msg> dlog;
 
@@ -26,23 +36,39 @@ void Message(Severity sev, std::string msg)
 	std::chrono::time_point<std::chrono::system_clock> stamp = std::chrono::system_clock::now();
 	dlog.push_back({sev, msg, stamp});
 
-	if (out && sev <= level)
+	if (out && (sev <= level))
 	{
-		*out << msg << std::endl << std::flush;
+		*out << stamp << sev << msg << std::endl << std::flush;
 	}
+
+#ifndef NDEBUG
+	if (sev==sError)
+		throw dlog.back();
+#endif
+
 }
 
-std::vector<std::string> Tail(Severity s, int n)
+std::vector<std::string> Tail(Severity s, int n, bool new_on_top)
 {
+	if (n <= 0) return {};
+
 	std::vector<std::string> out;
 
-	for (auto&& m : dlog)
+	auto i = dlog.rbegin();
+	auto e = dlog.rend();
+
+	while (i != e)
 	{
-		if (m.sev <= s)
-			out.push_back(m.msg);
+		if (i->sev <= s) {
+			out.push_back(i->msg);
+			--n;
+			if (!n) break;
+		}
+		++i;
 	}
-	if (std::ssize(out) > n)
-		out.erase(out.begin()+n, out.end());
+
+	if (!new_on_top)
+		std::reverse(out.begin(), out.end());
 
 	return out;
 }

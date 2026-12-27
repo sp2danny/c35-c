@@ -2,6 +2,7 @@
 #include <iostream>
 #include <fstream>
 #include <chrono>
+#include <cassert>
 
 #include <alib.hpp>
 
@@ -13,6 +14,7 @@
 #include "Player.h"
 #include "MapGui.h"
 #include "GamePlay.h"
+#include "DLog.h"
 
 namespace C35
 {
@@ -40,14 +42,27 @@ private:
 
 	float dx = 0, dy = 0;
 	float iox, ioy;
-	float fps = 60.0f, old_fps = 60.0f;
+	float fps = 15.0f, old_fps = 15.0f;
 
 	sf::Font   font;
 	sf::Text   text;
 
 	GamePlay game;
 
+	int mx, my;
+
 };
+
+int round_diff(int a, int b, int max)
+{
+	int m, min = max;
+
+	m = abs( a - b );      if (m < min) min = m;
+	m = abs( a + max - b); if (m < min) min = m;
+	m = abs( b + max - a); if (m < min) min = m;
+
+	return min;
+}
 
 MainFrame::MainFrame()
 	: text(font)
@@ -66,9 +81,16 @@ MainFrame::MainFrame()
 	if (ok)
 		text = sf::Text(font, " ");
 
-	p1         = Player::lookup(Player::create(100, board, true))->ref();
+	int p1c, p2c;
+	while (true) {
+		p1c = rand() % 256;
+		p2c = rand() % 256;
+		if (round_diff(p1c, p2c, 256) > 25) break;
+	}
+
+	p1         = Player::lookup(Player::create(p1c, board, true))->ref();
 	p1->name() = "Player One";
-	p2         = Player::lookup(Player::create(200, board, true))->ref();
+	p2         = Player::lookup(Player::create(p2c, board, true))->ref();
 	p2->name() = "Player Two";
 
 	Ref<Unit> u;
@@ -86,14 +108,13 @@ MainFrame::MainFrame()
 	u->currently.facing = Dir6::d6_right;
 	u = board.Spawn("Worker",  p2, {8, 8});
 	u->set("road", 270);
+	Game().Activate(u);
 	u = board.Spawn("Warrior", p2, {9, 7});
 	u->set("attack");
 	u = board.Spawn("Horseman", p1, {9, 8});
 	u->set("idle");
 	u = board.Spawn("Pikeman", p2, {9, 9});
 	u->set("fortify");
-	u = board.Spawn("Archer", p1, {10, 10});
-	u->set("run", 0);
 
 	Unit::unloadBase();
 
@@ -119,6 +140,8 @@ void MainFrame::Display(sf::RenderWindow& rw)
 	old_fps  = 0.99f * old_fps + 0.01f * fps;
 
 	auto fps_s = std::to_string((int)(old_fps + 0.5f));
+	fps_s += " (" + std::to_string((int)iox);
+	fps_s += "," + std::to_string((int)ioy) + ")";
 
 	text.setString(fps_s);
 	text.setCharacterSize(14);
@@ -145,8 +168,8 @@ void MainFrame::Update(int ms)
 	t1 = t2;
 	t2 = t3;
 	t3 = std::chrono::high_resolution_clock::now();
-	iox += dx * ms / 16.7f;
-	ioy += dy * ms / 16.7f;
+	iox += dx * (ms/1000.0f);
+	ioy += dy * (ms/1000.0f);
 	Game().ox = (int)iox;
 	Game().oy = (int)ioy;
 }
@@ -158,27 +181,32 @@ bool MainFrame::ParseInput(sf::Event& e)
 		bool dn, up, lf, rg;
 	} down = {0, 0, 0, 0};
 
-	/*
-	if (e.type == sf::Event::KeyPressed)
+	if (const auto* keyPressed = e.getIf<sf::Event::KeyPressed>())    
 	{
-		if (e.key.code == sf::Keyboard::Escape) wantsQuit = true;
+		if (keyPressed->scancode == sf::Keyboard::Scancode::Escape) wantsQuit = true;
 
-		if (e.key.code == sf::Keyboard::Left)  down.lf = true;
-		if (e.key.code == sf::Keyboard::Right) down.rg = true;
-		if (e.key.code == sf::Keyboard::Up)    down.up = true;
-		if (e.key.code == sf::Keyboard::Down)  down.dn = true;
+		if (keyPressed->scancode == sf::Keyboard::Scancode::Left)  down.lf = true;
+		if (keyPressed->scancode == sf::Keyboard::Scancode::Right) down.rg = true;
+		if (keyPressed->scancode == sf::Keyboard::Scancode::Up)    down.up = true;
+		if (keyPressed->scancode == sf::Keyboard::Scancode::Down)  down.dn = true;
 	}
 
-	if (e.type == sf::Event::KeyReleased)
+	if (const auto* keyReleased = e.getIf<sf::Event::KeyReleased>())    
 	{
-		if (e.key.code == sf::Keyboard::Left)  down.lf = false;
-		if (e.key.code == sf::Keyboard::Right) down.rg = false;
-		if (e.key.code == sf::Keyboard::Up)    down.up = false;
-		if (e.key.code == sf::Keyboard::Down)  down.dn = false;
+		if (keyReleased->scancode == sf::Keyboard::Scancode::Left)  down.lf = false;
+		if (keyReleased->scancode == sf::Keyboard::Scancode::Right) down.rg = false;
+		if (keyReleased->scancode == sf::Keyboard::Scancode::Up)    down.up = false;
+		if (keyReleased->scancode == sf::Keyboard::Scancode::Down)  down.dn = false;
 	}
-	*/
 
-	float s = 8000.0f / fps;
+	if (const auto* mousePressed = e.getIf<sf::Event::MouseButtonPressed>())
+	{
+		mx = mousePressed->position.x;
+		my = mousePressed->position.y;
+		C35::Log::Message(C35::Log::sDebug, "clicked at " + std::to_string(mx) + "," + std::to_string(my));
+	}
+
+	float s = 350.0f;
 	dx = dy = 0;
 	if (down.dn) dy += s;
 	if (down.up) dy -= s;

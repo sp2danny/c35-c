@@ -3,6 +3,7 @@
 #include <string>
 #include <sstream>
 #include <vector>
+#include <cstdlib>
 
 #include <SFML/Graphics.hpp>
 #include <SFML/Window.hpp>
@@ -16,6 +17,7 @@
 #include "Unit.h"
 #include "Player.h"
 #include "Conductor.h"
+#include "DLog.h"
 
 namespace C35
 {
@@ -42,17 +44,20 @@ private:
 
 C35::Intro::~Intro()
 {
-	std::cerr << "intro done" << std::endl;
 }
 
 void C35::Intro::SetH()
 {
 	float xscale = WW / (float)back_cis.Width();
 	float yscale = HH / (float)back_cis.Height();
-	//horsie_ac.
+
+	int i = 0;
+	if (horsie)
+		i = horsie.getat();
 	horsie = horsie_ac.Refl("run", 90 + 45, rand() % 256);
 	horsie.setPosition({500 * xscale, 350 * yscale});
-	//horsie.setScale({2.0f, 2.0f});
+	horsie.setat(i);
+	//horsie.setScale({1.5f, 1.5f});
 }
 
 C35::Intro::Intro()
@@ -80,15 +85,13 @@ bool C35::Intro::Done()
 	return wantquit;
 }
 
-void C35::Intro::Update(int)
+void C35::Intro::Update(int ms)
 {
-	horsie.Update();
+	horsie.Update(ms);
 }
 
 bool C35::Intro::ParseInput(sf::Event& e)
 {
-
-
 	if (const auto* keyPressed = e.getIf<sf::Event::KeyPressed>())
     {
 		/**/ if (keyPressed->code == sf::Keyboard::Key::Escape)
@@ -96,7 +99,7 @@ bool C35::Intro::ParseInput(sf::Event& e)
 		else if (keyPressed->code == sf::Keyboard::Key::Enter)
 			SetH();
 		else if (keyPressed->code == sf::Keyboard::Key::Space)
-			Push(MakeMainFrame());
+			{ Log::Message(Log::sInfo, "intro done"); Push(MakeMainFrame()); }
 	}
 	return false;
 }
@@ -106,6 +109,8 @@ bool C35::Intro::ParseInput(sf::Event& e)
 void Main([[maybe_unused]] const C35::StrVec& args)
 {
 	//(void)args;
+
+	C35::Log::Message(C35::Log::sInfo, "Program start");
 
 	srand((unsigned int)time(0));
 
@@ -120,17 +125,17 @@ void Main([[maybe_unused]] const C35::StrVec& args)
 	sf::VideoMode vm;
 	for (const auto& x : vms)
 	{
-		if ((int(x.width) >= C35::WW) && (int(x.height) >= C35::HH) && x.bitsPerPixel >= 24)
+		if ((int(x.size.x) >= C35::WW) && (int(x.size.y) >= C35::HH) && x.bitsPerPixel >= 24)
 		{
 			if (!found)
 			{
 				vm     = x;
 				found  = true;
-				pixcnt = x.width * x.height;
+				pixcnt = x.size.x * x.size.y;
 			}
 			else
 			{
-				long long pc = x.width * x.height;
+				long long pc = x.size.x * x.size.y;
 				if (pc < pixcnt)
 				{
 					pixcnt = pc;
@@ -148,9 +153,10 @@ void Main([[maybe_unused]] const C35::StrVec& args)
 		}
 	}
 	if (!found) return;
-	std::string msg = std::to_string(vm.width) + "x" + std::to_string(vm.height) + " ("
+	std::string msg = std::to_string(vm.size.x) + "x" + std::to_string(vm.size.y) + " ("
 					  + std::to_string(vm.bitsPerPixel) + " bpp)";
-	//MessageBoxA(0, msg.c_str(), "Resolution", MB_OK);
+	C35::Log::Message(C35::Log::sInfo, msg);
+
 #endif
 	/* */
 
@@ -158,7 +164,7 @@ void Main([[maybe_unused]] const C35::StrVec& args)
 	sf::VideoMode    vm(sf::Vector2u(C35::WW, C35::HH));
 	sf::RenderWindow window(vm, "C35");
 #else
-	sf::RenderWindow window(vm, "C35", sf::Style::Fullscreen);
+	sf::RenderWindow window(vm, "C35", sf::State::Fullscreen);
 #endif
 
 	C35::Frame::Init("C35");
@@ -174,9 +180,9 @@ void Main([[maybe_unused]] const C35::StrVec& args)
 	C35::Action::clear();
 
 // std::cout << "\ndone.\n";
-#ifdef NDEBUG
-	quick_exit(0);
-#endif
+//#ifdef NDEBUG
+	std::_Exit(0);
+//#endif
 }
 
 C35::StrVec split(const std::string& s, char delim)
@@ -191,7 +197,7 @@ C35::StrVec split(const std::string& s, char delim)
 	return result;
 }
 
-#ifndef CONSOLE
+#if !defined(CONSOLE) && defined(WINDOWS)
 int WINAPI WinMain(HINSTANCE, HINSTANCE, LPSTR cargs, int)
 // int __cdecl WinMain(void*, void*, char* cargs, int)
 {
@@ -207,3 +213,5 @@ int main(int argc, char* argv[])
 	Main(args);
 }
 #endif
+
+

@@ -9,5 +9,5 @@ Makefile
 .vs
 *.fzac
 *.7z
-
+.DS_Store
 

@@ -12,7 +12,7 @@ namespace Log {
 
 	extern void Message(Severity, std::string);
 
-	extern std::vector<std::string> Tail(Severity, int);
+	extern std::vector<std::string> Tail(Severity, int, bool = true);
 
 	extern void setFile(std::string);
 }
