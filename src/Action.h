@@ -30,7 +30,7 @@ struct Action : RepositoryBase<Action>, DisplayObject
 	virtual void Update(int) override;
 	virtual bool ParseInput(sf::Event&) override;
 	virtual void Display(sf::RenderWindow&) override;
-	virtual bool Done() override;
+	virtual bool Done() const override;
 
 	alib::Refl refl;
 

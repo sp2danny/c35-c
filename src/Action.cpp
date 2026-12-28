@@ -12,10 +12,11 @@ void RunAction(Ref<Action> a)
 	Log::Message(Log::sInfo, a->name() );
 }
 
-void AddAction(alib::AC& ua, std::string name, std::string anim, std::string tt, int location, char shortcut)
+Ref<Action> AddAction(alib::AC& ua, std::string name, std::string anim, std::string tt, int location, char shortcut)
 {
 	int id = Action::create();
-	Action& a = *Action::lookup(id);
+	auto ref = Action::lookup(id);
+	Action& a = *ref;
 	a.name() = name;
 	a.haveButton = true;
 	a.haveShortcut = true;
@@ -28,6 +29,8 @@ void AddAction(alib::AC& ua, std::string name, std::string anim, std::string tt,
 	a.tooltip = tt;
 	a.shortcut = shortcut;
 	a.onActivate = &RunAction;
+
+	return ref->ref();
 }
 
 } // namesapce C35
@@ -64,10 +67,17 @@ bool C35::Action::ParseInput(sf::Event& event)
 	
 	if (keyPressed)
 	{
-		if (haveShortcut && (char)keyPressed->code == shortcut)
+		if (haveShortcut)
 		{
-			onActivate(ref());
-			return true;
+		 	auto key = keyPressed->code;
+		 	if (key >= sf::Keyboard::Key::A && key <= sf::Keyboard::Key::Z)
+		 	{
+		 		if ( ((int)key-(int)sf::Keyboard::Key::A) == (int)(shortcut-'A') )
+		 		{
+					onActivate(ref());
+					return true;
+		 		}
+		 	}
 		}
 	}
 
@@ -105,9 +115,16 @@ void C35::Action::Display(sf::RenderWindow& rw)
 	}
 }
 
-bool C35::Action::Done()
+bool C35::Action::Done() const
 {
 	return false;
+}
+
+void DoFortify(Ref<C35::Action> a)
+{
+	(void)a;
+	C35::Log::Message(C35::Log::sInfo,"callback fortify");
+	// do
 }
 
 void C35::MakeActions()
@@ -115,8 +132,8 @@ void C35::MakeActions()
 	alib::AC ua;
 	ua.Load("img/ActionBtn.ac");
 
-	AddAction(ua, "goto", "Goto", "Goto location", 3, 'g');
-	AddAction(ua, "fortify", "Fortify", "Dig in for improved defense", 3, 'f');
-
+	AddAction(ua, "goto", "Goto", "Goto location", 3, 'G');
+	auto r = AddAction(ua, "fortify", "Fortify", "Dig in for improved defense", 3, 'F');
+	r->onActivate = DoFortify;
 }
 

@@ -17,7 +17,7 @@ public:
 	~Minimap();
 
 	virtual void Display(sf::RenderWindow&) override;
-	virtual bool Done() override;
+	virtual bool Done() const override;
 	virtual void Update(int) override;
 	virtual bool ParseInput(sf::Event&) override;
 

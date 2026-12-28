@@ -22,7 +22,7 @@ struct MapGui : public Frame
 	virtual void Display(sf::RenderWindow&) override;
 	virtual bool ParseInput(sf::Event&) override;
 	virtual void Update(int) override;
-	virtual bool Done() override;
+	virtual bool Done() const override;
 
 	struct
 	{

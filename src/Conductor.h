@@ -29,9 +29,9 @@ protected:
 	Board&      board;
 	FramePtr    owner;
 
-	ref<AnimationController> animationController;
-	ref<DisplayController>   displayController;
-	ref<InputController>     inputController;
+	AnimationController& animationController;
+	DisplayController&   displayController;
+	InputController&     inputController;
 };
 
 }  // namespace C35

@@ -95,7 +95,7 @@ bool C35::HexCore::IsRivered(Dir6 d) const
 		return n && (n->mask & river_right);
 	case d6_upleft:
 		n = neigh[d];
-		return n && (n->mask & d6_downright);
+		return n && (n->mask & river_downright);
 	default:
 		return false;
 	}

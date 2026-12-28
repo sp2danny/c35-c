@@ -49,7 +49,7 @@ public:
 	void Clear() { active.Clear(); }
 
 friend
-	class GamePlay;
+	struct GamePlay;
 
 private:
 

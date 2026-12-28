@@ -21,7 +21,7 @@ struct C35::Intro : C35::Frame
 	Intro();
 	~Intro();
 	virtual void Display(sf::RenderWindow&) override;
-	virtual bool Done() override;
+	virtual bool Done() const override;
 	virtual void Update(int) override;
 	virtual bool ParseInput(sf::Event&) override;
 
@@ -72,7 +72,7 @@ void C35::Intro::Display(sf::RenderWindow& window)
 	window.draw(horsie);
 }
 
-bool C35::Intro::Done()
+bool C35::Intro::Done() const
 {
 	return wantquit;
 }

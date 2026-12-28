@@ -14,10 +14,11 @@
 namespace C35
 {
 
-class GamePlay
+struct GamePlay : InputTarget, UpdateTarget
 {
-public:
-	GamePlay();
+
+	static GamePlay game;
+
 
 	enum CurrentState {
 		unitSelected,
@@ -26,19 +27,20 @@ public:
 		inReplay
 	};
 
-	bool parseInput(sf::Event& e);
-
 	CurrentState currently();
 
-	ref<Unit> unit();
+	Ref<Unit> unit();
 
-	std::vector<ref<Action>> avail();
+	std::vector<Ref<Action>> avail();
 
-	void Update(int);
+	void Update(int) override;
+
+	bool ParseInput(sf::Event&) override;
+
+private:
+	GamePlay();
 
 };
-
-extern GamePlay game;
 
 }
 

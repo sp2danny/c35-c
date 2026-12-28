@@ -186,7 +186,7 @@ void C35::MapGui::Update(int ms)
 			a->Update(ms);
 }
 
-bool C35::MapGui::Done()
+bool C35::MapGui::Done() const
 {
 	return false;
 }

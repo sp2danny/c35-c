@@ -7,12 +7,17 @@ C35::GamePlay::GamePlay()
 {
 }
 
-bool C35::GamePlay::parseInput(sf::Event&)
+bool C35::GamePlay::ParseInput(sf::Event&)
 {
 	return false;
 }
 
-C35::GamePlay C35::game;
+void C35::GamePlay::Update(int)
+{}
+
+
+C35::GamePlay C35::GamePlay::game;
+
 
 
 

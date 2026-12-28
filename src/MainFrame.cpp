@@ -24,7 +24,7 @@ public:
 	~MainFrame();
 
 	virtual void Display(sf::RenderWindow&) override;
-	virtual bool Done() override;
+	virtual bool Done() const override;
 	virtual void Update(int) override;
 	virtual bool ParseInput(sf::Event&) override;
 
@@ -46,7 +46,7 @@ private:
 	sf::Font   font;
 	sf::Text   text;
 
-	GamePlay game;
+	//GamePlay game;
 
 	int mx, my;
 
@@ -265,7 +265,7 @@ void MainFrame::Display(sf::RenderWindow& rw)
 	rw.setTitle(fps_s);
 }
 
-bool MainFrame::Done()
+bool MainFrame::Done() const
 {
 	return wantsQuit;
 }
@@ -323,7 +323,7 @@ bool MainFrame::ParseInput(sf::Event& e)
 	if (down.lf) dx -= s;
 
 	bool ate = gui.ParseInput(e);
-	if (!ate) game.parseInput(e);
+	if (!ate) GamePlay::game.ParseInput(e);
 
 	auto& b = board;
 	if (b.ox != (int)iox) iox = (float)b.ox;

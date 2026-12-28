@@ -133,7 +133,7 @@ void C35::Minimap::Display(sf::RenderWindow& rw)
 	cls(rw, x1,y1, x2,y1, x2,y2, x1,y2);
 }
 
-bool C35::Minimap::Done()
+bool C35::Minimap::Done() const
 {
 	return false;
 }

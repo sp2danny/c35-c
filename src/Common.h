@@ -51,8 +51,8 @@ namespace C35
 
 	typedef unsigned char UC;
 	
-	template<typename T>
-	using ref = T&;
+	//template<typename T>
+	//using ref = T&;
 
 }
 

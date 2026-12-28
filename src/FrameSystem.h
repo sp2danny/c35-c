@@ -20,7 +20,7 @@ class UpdateTarget
 public:
 	virtual ~UpdateTarget() = default;
 	virtual void Update(int) = 0;
-	virtual bool Done() =0;
+	virtual bool Done() const { return false; }
 };
 
 class InputTarget
@@ -28,13 +28,13 @@ class InputTarget
 public:
 	virtual ~InputTarget() = default;
 	virtual bool ParseInput(sf::Event&) = 0;
-	virtual bool Done() =0;
+	virtual bool Done() const { return false; }
 };
 
 struct DisplayObject : UpdateTarget, InputTarget
 {
 	virtual void Display(sf::RenderWindow&) = 0;
-	virtual bool Done() override = 0;
+	virtual bool Done() const { return false; }
 };
 
 class Frame;
