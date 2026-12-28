@@ -1,6 +1,8 @@
 
 #pragma once
 
+#include "pch.hpp"
+
 #include <alib.hpp>
 
 #include "Common.h"
@@ -39,6 +41,7 @@ private:
 	alib::BA minimap, portrait;
 	alib::AC advisors, replay, diplomacy;
 	Minimap mm;
+	int mx, my;
 
 	struct Data;
 	std::unique_ptr<Data> gui;

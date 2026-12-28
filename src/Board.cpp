@@ -1,6 +1,5 @@
 
-#include <cassert>
-#include <cmath>
+#include "pch.hpp"
 
 #include "Board.h"
 #include "Player.h"
@@ -303,7 +302,7 @@ auto C35::Board::Spawn(std::string_view type, Ref<Player> player, Pos pos) -> Re
 	name += type;
 	unit.name() = name;
 
-	unit.instance(player->color);
+	unit.instance(player->color); // , player->ha);
 	hx->AddU(ref);
 
 	return ref;

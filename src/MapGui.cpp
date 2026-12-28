@@ -1,7 +1,8 @@
 
+#include "pch.hpp"
+
 #include "MapGui.h"
 
-#include <SFML/Graphics/Text.hpp>
 #include <alib.hpp>
 
 #include "Common.h"
@@ -139,15 +140,21 @@ bool C35::MapGui::ParseInput(sf::Event& e)
 {
 	auto& b = Game();
 
-	/*
-	if (e.type == sf::Event::MouseMoved)
+	if (const auto* mouseMoved = e.getIf<sf::Event::MouseMoved>())
 	{
-		auto hx     = b.Pix(e.mouseMove.x + b.ox, e.mouseMove.y + b.oy);
+		mx = mouseMoved->position.x;
+		my = mouseMoved->position.y;
+
+		auto hx     = b.Pix(mx + b.ox, my + b.oy);
 		b.mouseover = hx;
 	}
-	else if (e.type == sf::Event::MouseButtonPressed)
+
+	if (const auto* mousePressed = e.getIf<sf::Event::MouseButtonPressed>())
 	{
-		if (e.mouseButton.button == sf::Mouse::Left)
+		mx = mousePressed->position.x;
+		my = mousePressed->position.y;
+
+		if (mousePressed->button == sf::Mouse::Button::Left)
 			if (b.mouseover)
 			{
 				if (b.mouseover->units.empty())
@@ -156,7 +163,7 @@ bool C35::MapGui::ParseInput(sf::Event& e)
 					b.Activate(b.mouseover->units.back());
 			}
 	}
-	*/
+
 
 	if (b.Active() && enabled.unitaction)
 	{

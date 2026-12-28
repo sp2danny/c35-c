@@ -1,13 +1,14 @@
 
 #pragma once
 
+#include "pch.hpp"
+
 #include "Common.h"
 #include "Repository.h"
 #include "FrameSystem.h"
 #include "Player.h"
 #include "Board.h"
 #include "Controllers.h"
-
 
 namespace C35
 {

@@ -1,6 +1,8 @@
 
 #pragma once
 
+#include "pch.hpp"
+
 #include "Common.h"
 
 extern void Main(const C35::StrVec&);

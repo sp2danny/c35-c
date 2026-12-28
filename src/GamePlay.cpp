@@ -1,4 +1,6 @@
 
+#include "pch.hpp"
+
 #include "GamePlay.h"
 
 C35::GamePlay::GamePlay()

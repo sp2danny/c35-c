@@ -1,5 +1,5 @@
 
-#include <cassert>
+#include "pch.hpp"
 
 #include "Unit.h"
 #include "Player.h"
@@ -47,14 +47,23 @@ void C35::Unit::unloadBase(std::string un)
 	}
 }
 
-void C35::Unit::instance(UC col, std::string_view anim)
+void C35::Unit::instance(UC col, /*short ha,*/ std::string_view anim)
 {
 	std::string name = ut->name();
-	auto        iter = cache.find(name);
+
+	std::string uname = name;
+
+	//if (ha<0)
+	//	name += std::to_string(ha);
+	//if (ha>0)
+	//	name += "+" + std::to_string(ha);
+
+	auto iter = cache.find(name);
+
 	if (iter == cache.end())
 	{
 		iter = cache.try_emplace(name).first;
-		iter->second.Load("img/units/" + name + ".fzac");
+		iter->second.Load("img/units/" + uname + ".fzac");
 		auto fort = iter->second.Have("fortify");
 		if (fort)
 		{
@@ -71,17 +80,38 @@ void C35::Unit::instance(UC col, std::string_view anim)
 			}
 		}
 	}
+
+	//if (ha)
+	//	iter->second.Adjust(ha);
 	iter->second.Instance(col);
+
 	refl = iter->second.Refl(std::string(anim), 225, col);
 }
+
+/*
+void C35::Unit::instance(UC col, std::string_view anim)
+{
+	instance(col, 0, anim);
+}
+*/
 
 void C35::Unit::set(std::string_view anim, short dir)
 {
 	std::string name = ut->name();
-	auto        iter = cache.find(name);
+
+	/*
+	auto ha = owner ? owner->ha : 0;
+
+	if (ha<0)
+		name += std::to_string(ha);
+	if (ha>0)
+		name += "+" + std::to_string(ha);
+	*/
+
+	auto iter = cache.find(name);
 	assert(iter != cache.end());
 
-	refl = iter->second.Refl(std::string(anim), dir, owner ? owner->color : 0);
+	refl = iter->second.Refl(anim, dir, owner ? owner->color : 0);
 }
 
 namespace C35 {

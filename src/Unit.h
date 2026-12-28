@@ -1,6 +1,8 @@
 
 #pragma once
 
+#include "pch.hpp"
+
 #include <alib.hpp>
 
 #include "Common.h"
@@ -40,6 +42,7 @@ struct Unit : RepositoryBase<Unit>
 	static int fromtype(std::string_view);
 
 	void instance(UC, std::string_view = "idle");
+	//void instance(UC, short, std::string_view = "idle");
 	void set(std::string_view, short=225);
 
 	alib::Refl refl;

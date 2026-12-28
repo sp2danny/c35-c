@@ -1,6 +1,8 @@
 
 #pragma once
 
+#include "pch.hpp"
+
 #include "Board.h"
 
 namespace C35

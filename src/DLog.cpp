@@ -1,11 +1,7 @@
 
-#include "DLog.h"
+#include "pch.hpp"
 
-#include <chrono>
-#include <fstream>
-#include <memory>
-#include <utility>
-#include <format>
+#include "DLog.h"
 
 namespace C35::Log
 {

@@ -1,7 +1,6 @@
 
-#include <iostream>
-#include <fstream>
-#include <chrono>
+#include "pch.hpp"
+
 #include <cassert>
 
 #include <alib.hpp>
@@ -32,7 +31,7 @@ public:
 private:
 	bool wantsQuit = false;
 
-	Ref<Player> p1, p2;
+	Ref<Player> p1, p2, p3;
 
 	MapGui gui;
 
@@ -51,6 +50,11 @@ private:
 
 	int mx, my;
 
+	alib::CIS pld;
+
+	alib::CIS d1, d2, d3;
+
+
 };
 
 int round_diff(int a, int b, int max)
@@ -67,6 +71,54 @@ int round_diff(int a, int b, int max)
 MainFrame::MainFrame()
 	: text(font)
 {
+
+	alib::CIS pld;
+
+	/*
+	pld.w = pld.h = 40;
+
+	pld.pixels.resize(40*40);
+	pld.pixeltypes.resize(40*40);
+
+	pld.hot = {20,20};
+	pld.has_dither = false;
+	pld.has_trans = true;
+	pld.has_colimp = true;
+	pld.depth = 8;
+
+	auto sqr = [](float f) -> float { return f*f; };
+
+	// enum PixelType { normal = 0, alpha, trans, colimp };
+
+	for (int x=0; x<40; ++x)
+	{
+		for (int y=0; y<40; ++y)
+		{
+			int idx = y*40+x;
+			auto& p = pld.pixels[idx];
+			auto& pt = pld.pixeltypes[idx];
+
+			auto dst = std::sqrt( sqr(x-20) + sqr(y-20) );
+
+			if (dst > 18.0) {
+				p = {0,0,0,0};
+				pt = alib::CIS::trans;
+			}
+			else if (dst > 16.5) {
+				p = {0,0,0,255};
+				pt = alib::CIS::normal;
+			} else {
+				p = {255,255,255,255};
+				pt = alib::CIS::colimp;
+			}
+
+		}
+	}
+	pld.loaded = true;
+	*/
+
+	pld.Load("pdot.cis");
+
 	t1 = t2 = t3 = std::chrono::high_resolution_clock::now();
 
 	Board& board = Game();
@@ -81,17 +133,55 @@ MainFrame::MainFrame()
 	if (ok)
 		text = sf::Text(font, " ");
 
-	int p1c, p2c;
+	int p1c, p2c, p3c;
 	while (true) {
 		p1c = rand() % 256;
 		p2c = rand() % 256;
-		if (round_diff(p1c, p2c, 256) > 25) break;
+		p3c = rand() % 256;
+		if (round_diff(p1c, p2c, 256) < 20) continue;
+		if (round_diff(p1c, p3c, 256) < 20) continue;
+		if (round_diff(p2c, p3c, 256) < 20) continue;
+		break;
 	}
 
 	p1         = Player::lookup(Player::create(p1c, board, true))->ref();
 	p1->name() = "Player One";
 	p2         = Player::lookup(Player::create(p2c, board, true))->ref();
 	p2->name() = "Player Two";
+	p3         = Player::lookup(Player::create(p3c, board, true))->ref();
+	p3->name() = "Player Three";
+
+	/*
+	[[maybe_unused]]
+	auto ra = [](C35::Player& p) {
+		switch (rand()%3)
+		{
+			case 0:
+				p.ha = -180;
+				break;
+			case 1:
+				p.ha = +80;
+				break;
+			default:
+				break;
+		}
+	};
+
+	ra(*p1); ra(*p2);
+	*/
+
+	d1 = pld;
+	//d1.Adjust(p1->ha);
+	d1.Instance(p1->color);
+
+	d2 = pld;
+	//d2.Adjust(p2->ha);
+	d2.Instance(p2->color);
+
+	d3 = pld;
+	//d3.Adjust(p3->ha);
+	d3.Instance(p3->color);
+
 
 	Ref<Unit> u;
 
@@ -111,9 +201,13 @@ MainFrame::MainFrame()
 	Game().Activate(u);
 	u = board.Spawn("Warrior", p2, {9, 7});
 	u->set("attack");
+	u = board.Spawn("Warrior", p1, {10, 7});
+	u->set("attack");
 	u = board.Spawn("Horseman", p1, {9, 8});
 	u->set("idle");
 	u = board.Spawn("Pikeman", p2, {9, 9});
+	u->set("fortify");
+	u = board.Spawn("Pikeman", p3, {11, 11});
 	u->set("fortify");
 
 	Unit::unloadBase();
@@ -134,6 +228,21 @@ void MainFrame::Display(sf::RenderWindow& rw)
 {
 	Game().Display(rw);
 	gui.Display(rw);
+
+	float HH = rw.getSize().y;
+
+	auto r1 = d1.Refl(p1->color);
+	r1.setPosition({50,HH-50});
+	r1.draw(rw, {});
+
+	auto r2 = d2.Refl(p2->color);
+	r2.setPosition({50,HH-100});
+	r2.draw(rw, {});
+
+	auto r3 = d3.Refl(p3->color);
+	r3.setPosition({50,HH-150});
+	r3.draw(rw, {});
+
 
 	auto dur = std::chrono::duration_cast<std::chrono::microseconds>(t3 - t2).count();
 	fps = 1'000'000.0f / (float)dur;

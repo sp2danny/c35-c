@@ -1,4 +1,6 @@
 
+#include "pch.hpp"
+
 #include "Minimap.h"
 
 #include <alib.hpp>

@@ -1,15 +1,7 @@
 
 #pragma once
 
-#include <iostream>
-#include <vector>
-#include <string>
-#include <map>
-#include <cstdlib>
-#include <cstdint>
-#include <memory>
-#include <cstddef>
-#include <utility>
+#include "pch.hpp"
 
 using namespace std::literals;
 

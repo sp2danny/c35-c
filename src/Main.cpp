@@ -1,13 +1,5 @@
 
-#include <iostream>
-#include <string>
-#include <sstream>
-#include <vector>
-#include <cstdlib>
-
-#include <SFML/Graphics.hpp>
-#include <SFML/Window.hpp>
-#include <SFML/Window/Event.hpp>
+#include "pch.hpp"
 
 #include <alib.hpp>
 
@@ -54,7 +46,7 @@ void C35::Intro::SetH()
 	int i = 0;
 	if (horsie)
 		i = horsie.getat();
-	horsie = horsie_ac.Refl("run", 90 + 45, rand() % 256);
+	horsie = horsie_ac.Refl("run"s, 90 + 45, rand() % 256);
 	horsie.setPosition({500 * xscale, 350 * yscale});
 	horsie.setat(i);
 	//horsie.setScale({1.5f, 1.5f});

@@ -1,4 +1,6 @@
 
+#include "pch.hpp"
+
 #include "Command.h"
 
 #include <cassert>

@@ -1,9 +1,9 @@
 
 #pragma once
 
-#include "FrameSystem.h"
+#include "pch.hpp"
 
-#include <SFML/Graphics.hpp>
+#include "FrameSystem.h"
 
 namespace C35
 {

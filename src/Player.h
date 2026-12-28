@@ -1,9 +1,7 @@
 
 #pragma once
 
-#include <vector>
-#include <iostream>
-#include <map>
+#include "pch.hpp"
 
 #include "Common.h"
 #include "Repository.h"
@@ -17,6 +15,7 @@ struct Player : RepositoryBase<Player>
 {
 
 	UC color;
+	//short ha = 0;
 
 	City* capital;
 
