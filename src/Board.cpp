@@ -5,11 +5,15 @@
 #include "Player.h"
 #include "DLog.h"
 
+C35::Board C35::board;
+
+/*
 auto C35::Game() -> Board&
 {
 	static Board board;
 	return board;
 }
+*/
 
 auto C35::Board::At(int x, int y) -> NOP<HexCore>
 {
@@ -30,7 +34,6 @@ auto C35::Board::Pix(int px, int py) -> NOP<HexCore>
 		{
 			bsf = &h;
 			dst = d;
-			continue;
 		}
 	}
 	if (dst < 25.0f)
@@ -255,7 +258,7 @@ void C35::Board::Instance()
 	mo.Instance(0);
 	roads.Load("img/roads.ad");
 	roads.Instance(0);
-	mor.reset();
+	mor.Clear();
 }
 
 void C35::Board::Display(sf::RenderWindow& rw)
@@ -276,7 +279,7 @@ void C35::Board::Display(sf::RenderWindow& rw)
 			rw.draw(refl);
 			if (mouseover == &hx)
 			{
-				alib::Refl refl = mor ? *mor : mo.Refl(0);
+				alib::Refl refl = mor ? mor : mo.Refl(0);
 				refl.setPosition({(float)xx, (float)yy});
 				rw.draw(refl);
 			}

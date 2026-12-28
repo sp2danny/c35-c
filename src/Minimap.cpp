@@ -33,7 +33,7 @@ C35::Minimap::Minimap(int x, int y)
 
 void C35::Minimap::Recalc()
 {
-	Board&      brd   = Game();
+	Board&      brd   = board;
 	static bool first = true;
 	if (first)
 	{
@@ -119,7 +119,7 @@ void C35::Minimap::Display(sf::RenderWindow& rw)
 	sprite.setPosition({(float)x, (float)y});
 	rw.draw(sprite);
 
-	auto& m  = Game();
+	auto& m  = board;
 	auto  hx = m.At(m.w - 1, m.h - 1);
 	int   ww = hx->px + SZ;
 	int   hh = hx->py + YSZ;
@@ -158,7 +158,7 @@ bool C35::Minimap::ParseInput(sf::Event& e)
 		mx = mousePressed->position.x;
 		my = mousePressed->position.y;
 
-		auto& m  = Game();
+		auto& m  = board;
 		auto  hx = m.At(m.w - 1, m.h - 1);
 		int   ww = hx->px + SZ;
 		int   hh = hx->py + YSZ;

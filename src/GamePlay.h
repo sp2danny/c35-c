@@ -13,29 +13,33 @@
 
 namespace C35
 {
-	class GamePlay
-	{
-	public:
-		GamePlay();
 
-		enum CurrentState {
-			unitSelected,
-			citySelected,
-			notAtTurn,
-			inReplay
-		};
+class GamePlay
+{
+public:
+	GamePlay();
 
-		bool parseInput(sf::Event& e);
-
-		CurrentState currently();
-
-		ref<Unit> unit();
-
-		std::vector<ref<Action>> avail();
-
-		void Update(int);
-
+	enum CurrentState {
+		unitSelected,
+		citySelected,
+		notAtTurn,
+		inReplay
 	};
+
+	bool parseInput(sf::Event& e);
+
+	CurrentState currently();
+
+	ref<Unit> unit();
+
+	std::vector<ref<Action>> avail();
+
+	void Update(int);
+
+};
+
+extern GamePlay game;
+
 }
 
 

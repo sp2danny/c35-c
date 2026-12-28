@@ -28,7 +28,7 @@ namespace {
 void C35::prepare_dijkstras(const HexCore& from)
 {
 	map.clear(); cand.clear(); found.clear();
-	Board& b = Game();
+	Board& b = board;
 	map.reserve(b.map.size());
 	for (auto& hx : b.map)
 	{

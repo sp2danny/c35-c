@@ -11,6 +11,7 @@
 
 namespace C35
 {
+
 class Board
 {
 public:
@@ -41,11 +42,14 @@ public:
 	void Cycle();
 
 	HexCore* mouseover;
-	std::optional<alib::Refl> mor; // Mouse Over Reflection
+	alib::Refl mor; // Mouse Over Reflection
 
 	RNG& getRng() { return rng; }
 
 	void Clear() { active.Clear(); }
+
+friend
+	class GamePlay;
 
 private:
 
@@ -60,6 +64,6 @@ private:
 	alib::AD roads;
 };
 
-Board& Game();
+extern Board board;
 
 }  // namespace C35

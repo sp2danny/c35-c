@@ -57,7 +57,7 @@ C35::MapGui::MapGui() : mm(25, 25)
 void C35::MapGui::Display(sf::RenderWindow& rw)
 {
 	rw.draw(gui->boxr);
-	Board& brd = Game();
+	Board& brd = board;
 	if (brd.Active())
 	{
 		Unit& u = *brd.Active();
@@ -138,7 +138,7 @@ void C35::MapGui::Display(sf::RenderWindow& rw)
 
 bool C35::MapGui::ParseInput(sf::Event& e)
 {
-	auto& b = Game();
+	auto& b = board;
 
 	if (const auto* mouseMoved = e.getIf<sf::Event::MouseMoved>())
 	{
@@ -180,7 +180,7 @@ bool C35::MapGui::ParseInput(sf::Event& e)
 void C35::MapGui::Update(int ms)
 {
 	if (enabled.minimap) mm.Update(ms);
-	auto& b = Game();
+	auto& b = board;
 	if (b.Active() && enabled.unitaction)
 		for (auto&& a : b.Active()->ut->available)
 			a->Update(ms);

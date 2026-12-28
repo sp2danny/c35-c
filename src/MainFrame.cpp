@@ -121,8 +121,6 @@ MainFrame::MainFrame()
 
 	t1 = t2 = t3 = std::chrono::high_resolution_clock::now();
 
-	Board& board = Game();
-
 	board.Clear();
 	Ref<Unit>::Clear();
 	Ref<HexCore>::Clear();
@@ -193,8 +191,8 @@ MainFrame::MainFrame()
 	auto hx = u->at;
 	iox = hx->px - WW / 2.0f;
 	ioy = hx->py - HH / 2.0f;
-	Game().ox = (int)iox;
-	Game().oy = (int)ioy;
+	board.ox = (int)iox;
+	board.oy = (int)ioy;
 	u = board.Spawn("Worker",  p2, {8, 7});
 	u->set("mine", Degree[Dir6::d6_right]);
 	u->currently.action = UnitAction::working;
@@ -228,7 +226,7 @@ MainFrame::~MainFrame()
 
 void MainFrame::Display(sf::RenderWindow& rw)
 {
-	Game().Display(rw);
+	board.Display(rw);
 	gui.Display(rw);
 
 	float HH = rw.getSize().y;
@@ -274,15 +272,15 @@ bool MainFrame::Done()
 
 void MainFrame::Update(int ms)
 {
-	Game().Update(ms);
+	board.Update(ms);
 	gui.Update(ms);
 	t1 = t2;
 	t2 = t3;
 	t3 = std::chrono::high_resolution_clock::now();
 	iox += dx * (ms/1000.0f);
 	ioy += dy * (ms/1000.0f);
-	Game().ox = (int)iox;
-	Game().oy = (int)ioy;
+	board.ox = (int)iox;
+	board.oy = (int)ioy;
 }
 
 bool MainFrame::ParseInput(sf::Event& e)
@@ -327,7 +325,7 @@ bool MainFrame::ParseInput(sf::Event& e)
 	bool ate = gui.ParseInput(e);
 	if (!ate) game.parseInput(e);
 
-	auto& b = Game();
+	auto& b = board;
 	if (b.ox != (int)iox) iox = (float)b.ox;
 	if (b.oy != (int)ioy) ioy = (float)b.oy;
 

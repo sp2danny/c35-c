@@ -66,7 +66,7 @@ void Execute(AttackCommand ac)
 	int att_p = att->stats.a;
 	int def_p = def->stats.d;
 
-	auto& rng = Game().getRng();
+	auto& rng = board.getRng();
 
 	while (true)
 	{
