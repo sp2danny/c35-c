@@ -117,7 +117,7 @@ MainFrame::MainFrame()
 	pld.loaded = true;
 	*/
 
-	pld.Load("pdot.cis");
+	pld.Load("img/pdot.cis");
 
 	t1 = t2 = t3 = std::chrono::high_resolution_clock::now();
 

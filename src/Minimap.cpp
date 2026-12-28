@@ -170,6 +170,7 @@ bool C35::Minimap::ParseInput(sf::Event& e)
 			{
 				m.ox = (xx * ww / pw) - (WW / 2);
 				m.oy = (yy * hh / ph) - (HH / 2);
+				return true;
 			}
 		}
 	}
