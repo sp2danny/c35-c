@@ -102,6 +102,9 @@ void Main([[maybe_unused]] const C35::StrVec& args)
 {
 	//(void)args;
 
+	if (!args.empty())
+		C35::Log::setFile(args[0], C35::Log::sInfo);
+
 	C35::Log::Message(C35::Log::sInfo, "Program start");
 
 	srand((unsigned int)time(0));

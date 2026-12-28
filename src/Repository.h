@@ -24,6 +24,11 @@ struct Ref
 
 	operator CRef<T>() const;
 
+	static void Clear() { RepositoryBase<T>::clear(); }
+
+	static auto begin() { return RepositoryBase<T>::begin(); }
+	static auto end()   { return RepositoryBase<T>::end();   }
+	
 private:
 	Ref(int idx) : m_index(idx) {}
 	int m_index = 0;
@@ -94,6 +99,9 @@ struct RepositoryBase
 		table.clear();
 		nextIndex = 1;
 	}
+
+friend
+	class Ref<T>;
 
 protected:
 	static const std::map<int, T>& tab() { return table; }

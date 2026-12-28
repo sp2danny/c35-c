@@ -3,6 +3,7 @@
 
 #include "Board.h"
 #include "Player.h"
+#include "DLog.h"
 
 auto C35::Game() -> Board&
 {
@@ -49,6 +50,7 @@ void C35::Board::Update(int ms)
 void C35::Board::Activate(Ref<Unit> u)
 {
 	active = u;
+	Log::Message(Log::sInfo, "activate " + u->name() );
 	Action::AllOff();
 	auto& avail = u->ut->available;
 	int   i = 0, n = (int)ssize(avail);
@@ -58,6 +60,36 @@ void C35::Board::Activate(Ref<Unit> u)
 		a->y       = HH - 20;
 		a->enabled = a->visible = true;
 	}
+}
+
+void C35::Board::Cycle()
+{
+	if (!mouseover) return;
+
+	int x = mouseover->x;
+	int y = mouseover->y;
+	Cycle(x,y);
+}
+
+
+void C35::Board::Cycle(int x, int y)
+{
+	auto& h = *At(x,y);
+
+	int i=0, n = h.units.size();
+
+	if (!n) return;
+
+	for (i=0; i<n; ++i)
+	{
+		if (h.units[i] == active)
+			break;
+	}
+
+	if (i==n)
+		Activate(h.units.front());
+	else
+		Activate(h.units[(i+1)%n]);
 }
 
 auto C35::Board::Active() -> Ref<Unit>
@@ -278,9 +310,11 @@ void C35::Board::Display(sf::RenderWindow& rw)
 			int xx = hx.px - ox;
 			if (xx < -MRG) continue;
 			if (xx > (WW + MRG)) break;
-			auto r = hx.units.back()->refl;
+			auto& u = hx.units.front();
+			auto r = u->refl;
 			r.setPosition({(float)xx, (float)yy});
 			rw.draw(r);
+			//}
 		}
 	}
 }

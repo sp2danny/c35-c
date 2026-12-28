@@ -123,6 +123,10 @@ MainFrame::MainFrame()
 
 	Board& board = Game();
 
+	board.Clear();
+	Ref<Unit>::Clear();
+	Ref<HexCore>::Clear();
+
 	board.Randomize(75, 55);
 	board.Instance();
 
@@ -186,7 +190,6 @@ MainFrame::MainFrame()
 	Ref<Unit> u;
 
 	u = board.Spawn("Settler", p1, {7, 7});
-	board.Activate(u);
 	auto hx = u->at;
 	iox = hx->px - WW / 2.0f;
 	ioy = hx->py - HH / 2.0f;
@@ -198,17 +201,16 @@ MainFrame::MainFrame()
 	u->currently.facing = Dir6::d6_right;
 	u = board.Spawn("Worker",  p2, {8, 8});
 	u->set("road", 270);
-	Game().Activate(u);
-	u = board.Spawn("Warrior", p2, {9, 7});
-	u->set("attack");
+	board.Activate(u);
+	u = board.Spawn("Warrior", p1, {9, 7});
+	u->set("fortify");
 	u = board.Spawn("Warrior", p1, {10, 7});
-	u->set("attack");
-	u = board.Spawn("Horseman", p1, {9, 8});
+	u->set("fortify");
+	u = board.Spawn("Horseman", p2, {9, 8});
 	u->set("idle");
-	u = board.Spawn("Pikeman", p2, {9, 9});
-	u->set("fortify");
-	u = board.Spawn("Pikeman", p3, {11, 11});
-	u->set("fortify");
+	u = board.Spawn("Pikeman", p2, {9, 8});
+	u->set("idle");
+
 
 	Unit::unloadBase();
 

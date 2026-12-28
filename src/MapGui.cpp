@@ -89,7 +89,7 @@ void C35::MapGui::Display(sf::RenderWindow& rw)
 
 		rw.draw(gui->dbg_box);
 
-		auto tail = Log::Tail(Log::sDebug, 6);
+		auto tail = Log::Tail(Log::sInfo /*Debug*/, 6);
 
 		int i = 0;
 		int xx = WW - gui->bw + 36;
@@ -160,10 +160,10 @@ bool C35::MapGui::ParseInput(sf::Event& e)
 				if (b.mouseover->units.empty())
 					b.mouseover->mask ^= road;
 				else
-					b.Activate(b.mouseover->units.back());
+					b.Cycle();
+					//b.Activate(b.mouseover->units.back());
 			}
 	}
-
 
 	if (b.Active() && enabled.unitaction)
 	{

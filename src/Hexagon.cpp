@@ -5,6 +5,8 @@
 
 #include "Hexagon.h"
 
+#include "DLog.h"
+
 // ***************
 // *** HexCore ***
 // ***************
@@ -14,6 +16,24 @@ void C35::HexCore::AddU(Ref<Unit> u)
 	auto itr = std::find(units.begin(), units.end(), u);
 	if (itr == units.end())
 		units.push_back(u);
+	else
+		Log::Message(Log::sError, "hex unit double add");
+
+	u->at = this;
+
+	int ux = u->x;
+	int uy = u->y;
+	Player* p = u->owner;
+
+	for (Ref<Unit> uu : units)
+	{
+		if (uu->owner == p) continue;
+		if (uu->x != ux) continue;
+		if (uu->y != uy) continue;
+
+		Log::Message(Log::sError, "hex unit owner mismatch");
+
+	}
 }
 
 void C35::HexCore::RemU(Ref<Unit> u)

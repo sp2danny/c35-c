@@ -37,10 +37,15 @@ public:
 	void Activate(Ref<Unit>);
 	Ref<Unit> Active();
 
+	void Cycle(int,int);
+	void Cycle();
+
 	HexCore* mouseover;
 	std::optional<alib::Refl> mor; // Mouse Over Reflection
 
 	RNG& getRng() { return rng; }
+
+	void Clear() { active.Clear(); }
 
 private:
 

@@ -16,7 +16,7 @@ namespace Log {
 
 	extern std::vector<std::string> Tail(Severity, int, bool = true);
 
-	extern void setFile(std::string);
+	extern void setFile(std::string, Severity);
 }
 
 }

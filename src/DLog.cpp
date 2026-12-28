@@ -29,7 +29,7 @@ Severity level;
 
 void Message(Severity sev, std::string msg)
 {
-	std::chrono::time_point<std::chrono::system_clock> stamp = std::chrono::system_clock::now();
+	STP stamp = std::chrono::system_clock::now();
 	dlog.push_back({sev, msg, stamp});
 
 	if (out && (sev <= level))
