@@ -337,12 +337,12 @@ void C35::MapGui::Update(int ms)
 {
     auto sel = gameplay.Selected();
 	if (sel)
-		if (sel->dead)	
+		if (sel->dead || !sel->canMove()) 
 			gameplay.Select({});
 
 	if (enabled.minimap) mm.Update(ms);
 	SyncActions();
-	if (gameplay.Selected() && enabled.unitaction)
+	if (sel && enabled.unitaction)
 		for (auto&& a : actionGroupUnit)
 			a->Update(ms);
 }

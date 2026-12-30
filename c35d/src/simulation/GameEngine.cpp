@@ -147,6 +147,12 @@ CommandResult GameEngine::iExecute(AttackCommand command)
     attacker->stats.hr = res.attackerHP;
     defender->stats.hr = res.defenderHP;
 
+
+	if (attacker->stats.mr <= 3)
+		attacker->stats.mr = 0;
+	else
+		attacker->stats.mr -= 3;
+
     if (res.attackerHP == 0)
     {
     	attacker->at->RemU(attacker);

@@ -1,6 +1,7 @@
 *.out
 *.exe
 bin
+*.nosync
 .clang
 .codelite
 *.mk
