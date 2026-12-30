@@ -1,0 +1,80 @@
+DEF = -DCONSOLE -D_LIBCPP_DISABLE_AVAILABILITY
+INC = -I src $(addprefix -I ,$(wildcard src/*/)) -I /opt/local/include -I ../anim/src
+LIB = -L ../anim -L /opt/local/lib
+LIBS = -lalib -lsfml-graphics -lsfml-window -lsfml-system -llzma
+
+DEPFLAGS = -MMD -MP
+
+BASE_OPT = -Wall -Wextra -Werror -fvisibility=hidden -fvisibility-inlines-hidden
+
+LLVM_PREFIX = /opt/local/libexec/llvm-23
+LLVM_LIB = $(LLVM_PREFIX)/lib/libc++
+STD_CPPM = $(LLVM_PREFIX)/share/libc++/v1/std.cppm
+
+CXX = clang++-mp-23 -std=c++26 $(OPT) $(INC) $(DEF)
+LNK = clang++-mp-23 -nostdlib++ $(LLVM_LIB)/libc++.a $(LLVM_LIB)/libc++abi.a
+
+SRC = $(wildcard src/*/*.cpp)
+
+# Generera två olika listor med objektfiler
+OBJ_DEBUG   = $(patsubst src/%.cpp, bin/debug/%.o, $(SRC))
+OBJ_RELEASE = $(patsubst src/%.cpp, bin/release/%.o, $(SRC))
+DEP = $(OBJ_DEBUG:.o=.d) $(OBJ_RELEASE:.o=.d)
+
+.PHONY: all debug release clean clean_dbg clean_rel
+
+# Standardmål om du bara skriver 'make'
+all: debug
+
+
+# --- DEBUG-KONFIGURATION ---
+debug: OPT = $(BASE_OPT) -O0 -g -D_DEBUG
+debug: c35d_dbg.out
+
+bin/debug/std.pcm: $(STD_CPPM)
+	@mkdir -p bin/debug
+	$(CXX) -Wno-reserved-module-identifier --precompile $< -o $@
+
+bin/debug/pch.hpp.pch: src/pch.hpp
+	@mkdir -p bin/debug
+	$(CXX) -x c++-header src/pch.hpp -o bin/debug/pch.hpp.pch
+
+c35d_dbg.out: $(OBJ_DEBUG) bin/debug/std.pcm Makefile
+	$(LNK) -o $@ $(OBJ_DEBUG) bin/debug/std.pcm $(LIB) $(LIBS)
+
+bin/debug/%.o: src/%.cpp bin/debug/pch.hpp.pch bin/debug/std.pcm
+	@mkdir -p $(@D)
+	$(CXX) $(DEPFLAGS) -fmodule-file=std=bin/debug/std.pcm -include-pch bin/debug/pch.hpp.pch -c $< -o $@
+
+
+# --- RELEASE-KONFIGURATION ---
+release: OPT = $(BASE_OPT) -O3 -DNDEBUG
+release: c35d.out
+
+bin/release/std.pcm: $(STD_CPPM)
+	@mkdir -p bin/release
+	$(CXX) -Wno-reserved-module-identifier --precompile $< -o $@
+
+bin/release/pch.hpp.pch: src/pch.hpp
+	@mkdir -p bin/release
+	$(CXX) -x c++-header src/pch.hpp -o bin/release/pch.hpp.pch
+
+c35d.out: $(OBJ_RELEASE) bin/release/std.pcm Makefile
+	$(LNK) -o $@ $(OBJ_RELEASE) bin/release/std.pcm $(LIB) $(LIBS)
+
+bin/release/%.o: src/%.cpp bin/release/pch.hpp.pch bin/release/std.pcm
+	@mkdir -p $(@D)
+	$(CXX) $(DEPFLAGS) -fmodule-file=std=bin/release/std.pcm -include-pch bin/release/pch.hpp.pch -c $< -o $@
+
+
+# --- STÄDA ---
+clean:
+	rm -rf bin c35d_dbg.out c35d.out
+
+clean_dbg:
+	rm -f c35d_dbg.out bin/debug/*
+
+clean_rel:
+	rm -f c35d.out bin/release/*
+
+-include $(DEP)

@@ -1,0 +1,41 @@
+
+#pragma once
+
+#include "pch.hpp"
+
+#include "Common.h"
+#include "Repository.h"
+
+namespace C35
+{
+
+class Board;
+
+struct Player : RepositoryBase<Player>
+{
+
+	UC color;
+	//short ha = 0;
+
+	City* capital;
+
+	Board* game;
+
+	Player(UC col, Board& b, bool pak)
+		: color(col), capital(nullptr), game(&b), gold(0), isbarb(false), pak(pak)
+	{}
+
+	std::vector<Ref<Player>> met;
+
+	std::vector<Ref<Unit>> units;
+	Ref<Unit> active;
+
+	int  gold;
+	bool isbarb;
+	bool pak;
+
+	static std::vector<Ref<Player>> All();
+
+};
+
+}  // namespace C35

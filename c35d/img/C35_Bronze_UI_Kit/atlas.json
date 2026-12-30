@@ -1,0 +1,311 @@
+{
+  "image": "atlas.png",
+  "width": 1024,
+  "height": 1024,
+  "sprites": {
+    "buttons/round/normal": {
+      "x": 4,
+      "y": 4,
+      "w": 128,
+      "h": 128
+    },
+    "buttons/round/hover": {
+      "x": 140,
+      "y": 4,
+      "w": 128,
+      "h": 128
+    },
+    "buttons/round/pressed": {
+      "x": 276,
+      "y": 4,
+      "w": 128,
+      "h": 128
+    },
+    "buttons/round/selected": {
+      "x": 412,
+      "y": 4,
+      "w": 128,
+      "h": 128
+    },
+    "buttons/round/disabled": {
+      "x": 548,
+      "y": 4,
+      "w": 128,
+      "h": 128
+    },
+    "buttons/square/normal": {
+      "x": 684,
+      "y": 4,
+      "w": 128,
+      "h": 128
+    },
+    "buttons/square/hover": {
+      "x": 820,
+      "y": 4,
+      "w": 128,
+      "h": 128
+    },
+    "buttons/square/pressed": {
+      "x": 4,
+      "y": 140,
+      "w": 128,
+      "h": 128
+    },
+    "buttons/square/selected": {
+      "x": 140,
+      "y": 140,
+      "w": 128,
+      "h": 128
+    },
+    "buttons/square/disabled": {
+      "x": 276,
+      "y": 140,
+      "w": 128,
+      "h": 128
+    },
+    "buttons/rectangular/normal": {
+      "x": 412,
+      "y": 140,
+      "w": 432,
+      "h": 120
+    },
+    "buttons/rectangular/hover": {
+      "x": 4,
+      "y": 276,
+      "w": 432,
+      "h": 120
+    },
+    "buttons/rectangular/pressed": {
+      "x": 444,
+      "y": 276,
+      "w": 432,
+      "h": 120
+    },
+    "buttons/rectangular/selected": {
+      "x": 4,
+      "y": 404,
+      "w": 432,
+      "h": 120
+    },
+    "buttons/rectangular/disabled": {
+      "x": 444,
+      "y": 404,
+      "w": 432,
+      "h": 120
+    },
+    "icons/actions/move": {
+      "x": 884,
+      "y": 404,
+      "w": 64,
+      "h": 64
+    },
+    "icons/actions/attack": {
+      "x": 956,
+      "y": 404,
+      "w": 64,
+      "h": 64
+    },
+    "icons/actions/ranged_attack": {
+      "x": 4,
+      "y": 532,
+      "w": 64,
+      "h": 64
+    },
+    "icons/actions/fortify": {
+      "x": 76,
+      "y": 532,
+      "w": 64,
+      "h": 64
+    },
+    "icons/actions/wake": {
+      "x": 148,
+      "y": 532,
+      "w": 64,
+      "h": 64
+    },
+    "icons/actions/wait": {
+      "x": 220,
+      "y": 532,
+      "w": 64,
+      "h": 64
+    },
+    "icons/actions/skip": {
+      "x": 292,
+      "y": 532,
+      "w": 64,
+      "h": 64
+    },
+    "icons/actions/sleep": {
+      "x": 364,
+      "y": 532,
+      "w": 64,
+      "h": 64
+    },
+    "icons/actions/heal": {
+      "x": 436,
+      "y": 532,
+      "w": 64,
+      "h": 64
+    },
+    "icons/actions/confirm": {
+      "x": 508,
+      "y": 532,
+      "w": 64,
+      "h": 64
+    },
+    "icons/actions/cancel": {
+      "x": 580,
+      "y": 532,
+      "w": 64,
+      "h": 64
+    },
+    "icons/actions/end_turn": {
+      "x": 652,
+      "y": 532,
+      "w": 64,
+      "h": 64
+    },
+    "icons/stats/health": {
+      "x": 724,
+      "y": 532,
+      "w": 64,
+      "h": 64
+    },
+    "icons/stats/movement": {
+      "x": 796,
+      "y": 532,
+      "w": 64,
+      "h": 64
+    },
+    "icons/stats/attack": {
+      "x": 868,
+      "y": 532,
+      "w": 64,
+      "h": 64
+    },
+    "icons/stats/defense": {
+      "x": 940,
+      "y": 532,
+      "w": 64,
+      "h": 64
+    },
+    "icons/movement/e": {
+      "x": 4,
+      "y": 604,
+      "w": 64,
+      "h": 64
+    },
+    "icons/movement/se": {
+      "x": 76,
+      "y": 604,
+      "w": 64,
+      "h": 64
+    },
+    "icons/movement/sw": {
+      "x": 148,
+      "y": 604,
+      "w": 64,
+      "h": 64
+    },
+    "icons/movement/w": {
+      "x": 220,
+      "y": 604,
+      "w": 64,
+      "h": 64
+    },
+    "icons/movement/nw": {
+      "x": 292,
+      "y": 604,
+      "w": 64,
+      "h": 64
+    },
+    "icons/movement/ne": {
+      "x": 364,
+      "y": 604,
+      "w": 64,
+      "h": 64
+    },
+    "panels/frame_9slice": {
+      "x": 436,
+      "y": 604,
+      "w": 96,
+      "h": 96
+    },
+    "panels/background": {
+      "x": 540,
+      "y": 604,
+      "w": 128,
+      "h": 128
+    },
+    "panels/divider": {
+      "x": 676,
+      "y": 604,
+      "w": 128,
+      "h": 8
+    },
+    "indicators/selection": {
+      "x": 812,
+      "y": 604,
+      "w": 128,
+      "h": 148
+    },
+    "indicators/move_range": {
+      "x": 4,
+      "y": 760,
+      "w": 128,
+      "h": 148
+    },
+    "indicators/attack_range": {
+      "x": 140,
+      "y": 760,
+      "w": 128,
+      "h": 148
+    },
+    "indicators/tile_preview": {
+      "x": 276,
+      "y": 760,
+      "w": 128,
+      "h": 148
+    },
+    "indicators/health_track": {
+      "x": 412,
+      "y": 760,
+      "w": 128,
+      "h": 16
+    },
+    "indicators/health_fill": {
+      "x": 548,
+      "y": 760,
+      "w": 124,
+      "h": 12
+    },
+    "indicators/movement_track": {
+      "x": 680,
+      "y": 760,
+      "w": 128,
+      "h": 16
+    },
+    "indicators/movement_fill": {
+      "x": 816,
+      "y": 760,
+      "w": 124,
+      "h": 12
+    }
+  },
+  "nineSlice": {
+    "panels/frame_9slice": {
+      "left": 16,
+      "right": 16,
+      "top": 16,
+      "bottom": 16
+    }
+  },
+  "movementAngles": {
+    "e": 0,
+    "se": 60,
+    "sw": 120,
+    "w": 180,
+    "nw": 240,
+    "ne": 300
+  }
+}

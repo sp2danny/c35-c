@@ -1,0 +1,166 @@
+
+#include "pch.hpp"
+
+#include "GameEngine.h"
+#include "Hexagon.h"
+#include "DLog.h"
+
+namespace C35 {
+
+CommandResult GameEngine::Execute(const GameCommand& command)
+{
+    return std::visit([this](auto value) { return iExecute(value); }, command.command);
+}
+
+CommandResult GameEngine::iExecute([[maybe_unused]] MoveCommand command)
+{
+    auto u = command.unit;
+    if (!u) return {false, "no unit", std::nullopt };
+
+	auto src = u->at;
+	if (!src) return {false, "orphaned unit", std::nullopt };
+
+
+    return {};
+}
+
+
+CommandResult GameEngine::iExecute(MoveDirectCommand command)
+{
+	auto u = command.unit;
+	if (!u) return {false, "no unit", std::nullopt };
+
+	if (u->stats.mr == 0) return {false, "unit oom", std::nullopt };
+
+	auto src = u->at;
+	if (!src) return {false, "orphaned unit", std::nullopt };
+
+	auto trg = src->neigh[command.dir];
+	if (!trg) return {false, "neighbour missing", std::nullopt };
+
+	bool roaded = true;
+
+	roaded &= src->Roaded();
+	roaded &= trg->Roaded();
+
+	int mc = 0;
+	if (roaded) {
+		mc = 1;
+	} else {
+		switch (trg->tile)
+		{
+			case grass:
+			case plains:
+				mc = 3;
+				break;
+			case hill:
+				mc = 6;
+				break;
+			default:
+				Log::Message(Log::sError, "cant go there");
+		}
+	}
+
+	u->currently.facing = command.dir;
+	u->face(command.dir);
+
+	if (mc > u->stats.mr)
+		u->stats.mr = 0;
+	else
+		u->stats.mr -= mc;
+
+	src->RemU(u);
+	trg->AddU(u);
+
+	u->x = trg->x;
+	u->y = trg->y;
+	u->at = trg;
+
+	return
+		{
+			true,
+			"movement complete",
+			std::nullopt
+		};
+
+}
+
+
+CommandResult GameEngine::iExecute(FlexCommand command)
+{
+    auto u = command.unit;
+    if (!u) return {false, "no unit", std::nullopt };
+	auto src = u->at;
+	if (!src) return {false, "orphaned unit", std::nullopt };
+	auto trg = src->neigh[command.dir];
+	if (!trg) return {false, "neighbour missing", std::nullopt };
+
+	if (trg->units.empty())
+		return Execute(MoveDirectCommand{u,command.dir});
+
+	bool wu = false;
+	for (auto eu : trg->units)
+	{
+		if (u->owner != eu->owner)
+			wu = true;
+	}
+
+	if (!wu)
+		return Execute(MoveDirectCommand{u, command.dir});
+	else
+		return Execute(AttackCommand{u, command.dir});
+
+	//return {}
+}
+
+
+CommandResult GameEngine::iExecute(AttackCommand command)
+{
+    auto attacker = command.attacker;
+
+    if (!attacker || !attacker->at || !attacker->owner || !attacker->stats.hr || !attacker->stats.a)
+        return {false, "Invalid attacker", {}};
+    if (command.dir < d6_beg || command.dir >= d6_end)
+        return {false, "Invalid direction", {}};
+
+    auto* target = attacker->at->neigh[command.dir];
+    if (!target) return {false, "No target tile", {}};
+
+    Ref<Unit> defender;
+    int score = -1;
+    for (auto unit : target->units) {
+        if (!unit || !unit->owner || unit->owner == attacker->owner || !unit->stats.hr) continue;
+        int candidate = unit->stats.d + unit->stats.hr;
+        if (candidate > score) { defender = unit; score = candidate; }
+    }
+
+    if (!defender) return {false, "No enemy defender", {}};
+    
+    // Preview only: death, movement, turn rules and presentation must be agreed first.
+
+
+	attacker->face(command.dir);
+	defender->face(other(command.dir));
+
+    auto res = CombatSystem::Resolve(attacker->stats.a, defender->stats.d, attacker->stats.hr, defender->stats.hr, rng);
+
+    attacker->stats.hr = res.attackerHP;
+    defender->stats.hr = res.defenderHP;
+
+    if (res.attackerHP == 0)
+    {
+    	attacker->at->RemU(attacker);
+    	attacker->dead = true;
+    	// undo selected 
+    }
+    if (res.defenderHP == 0)
+    {
+    	defender->at->RemU(defender);
+    	defender->dead = true;
+    }
+
+
+    return {true, "", res};
+}
+
+}

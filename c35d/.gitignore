@@ -1,0 +1,13 @@
+*.out
+*.exe
+bin
+.clang
+.codelite
+*.mk
+Makefile
+*.txt
+.vs
+*.fzac
+*.7z
+.DS_Store
+

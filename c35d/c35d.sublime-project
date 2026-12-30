@@ -1,0 +1,19 @@
+{
+	"debugger_configurations":
+	[
+		{
+			"type": "lldb",
+			"request": "launch",
+			"name": "Launch",
+			"program": "${folder}/c35d.out",
+			"args": [],
+			"cwd": "${folder}"
+		},
+	],
+	"folders":
+	[
+		{
+			"path": "."
+		}
+	]
+}
