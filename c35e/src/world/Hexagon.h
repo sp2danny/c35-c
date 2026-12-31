@@ -41,6 +41,8 @@ struct HexCore
 	int px, py;
 	UC  resource;
 
+	bool handled = false;
+
 	Pos pos() const { return {x,y}; }
 
 	//Ref<Player> owner;

@@ -56,7 +56,7 @@ struct Unit : RepositoryBase<Unit>
 	static void unloadBase(std::string = "");
 
 	bool buisy = false;
-	bool handled = false;
+	//bool handled = false;
 	// UnitAction currently;
 
 private:

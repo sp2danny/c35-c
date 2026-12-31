@@ -384,6 +384,7 @@ struct AnimReflection : sf::Drawable, sf::Transformable
 
 	int getat() const { return current; }
 	void setat(int a) { current=a; }
+	void restart() { current=0; loopcnt=0; }
 
 	explicit operator bool() const { return ba || cis ;} // || nav; }
 

@@ -153,12 +153,12 @@ void C35::Board::Display(sf::RenderWindow& rw)
 		for (int x = 0; x < w; ++x)
 		{
 			HexCore& hx = *At(x, y);
+			if (hx.handled) continue;
 			if (hx.units.empty()) continue;
 			int xx = hx.px - ox;
 			if (xx < -MRG) continue;
 			if (xx > (WW + MRG)) break;
 			auto& u = hx.units.front();
-			if (u->handled) continue;
 			auto r = u->refl;
 			r.setPosition({(float)xx, (float)yy});
 			rw.draw(r);

@@ -1,5 +1,4 @@
 
-
 #include "pch.hpp"
 
 #include "MapView.h"
@@ -235,12 +234,12 @@ void C35::MapView::Update(int)
 void C35::MapView::Select(Ref<Unit> u)
 {
 	if (selected)
-		selected->handled = false;
+		selected->at->handled = false;
 
 	selected = u;
 
 	if (selected)
-		selected->handled = true;
+		selected->at->handled = true;
 }
 
 

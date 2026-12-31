@@ -31,10 +31,12 @@ public:
 	void Clear();
 
 	void Select(Ref<Unit>);
+	Ref<Unit> Selected() const { return selected; }
 
-	Ref<Unit> selected;
 
 private:
+
+	Ref<Unit> selected;
 
 	struct Data;
 	std::unique_ptr<Data> data;

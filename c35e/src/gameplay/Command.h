@@ -44,6 +44,13 @@ struct EndTurnCommand {
 	Ref<Player> player;
 };
 
+struct MoveList
+{
+	Ref<Unit> unit;
+	Pos strart, end;
+	std::vector<Dir6> path;
+};
+
 struct GameCommand
 {
 	template<typename T>

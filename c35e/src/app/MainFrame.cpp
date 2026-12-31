@@ -64,7 +64,7 @@ MainFrame::MainFrame()
 
 	Ref<Unit> u;
 	u = p1->Spawn("Warrior", {5,5});
-	gui.selected = u;
+	gui.Select(u);
 	p1->Spawn("Horseman", {5,5});
 
 	p2->Spawn("Warrior", {6,6});

@@ -4,6 +4,7 @@
 #include "GameEngine.h"
 #include "Hexagon.h"
 #include "DLog.h"
+#include "MapView.h"
 
 namespace C35 {
 
@@ -69,6 +70,12 @@ CommandResult GameEngine::iExecute(MoveDirectCommand command)
 
 	src->RemU(u);
 	trg->AddU(u);
+
+	if (gui.Selected() == u)
+	{
+		src->handled = false;
+		trg->handled = true;
+	}
 
 	u->x = trg->x;
 	u->y = trg->y;
@@ -148,6 +155,8 @@ CommandResult GameEngine::iExecute(AttackCommand command)
 	{
 		attacker->at->RemU(attacker);
 		attacker->dead = true;
+		if (gui.Selected() == attacker)
+			gui.Select({});
     }
 	if (res.defenderHP == 0)
 	{
