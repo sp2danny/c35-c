@@ -6,7 +6,6 @@
 #include <alib.hpp>
 
 #include "FrameForwards.h"
-
 #include "Hexagon.h"
 #include "Board.h"
 #include "Unit.h"
@@ -16,6 +15,7 @@
 #include "Conductor.h"
 #include "GameEngine.h"
 #include "DLog.h"
+#include "Minimap.h"
 
 namespace C35
 {
@@ -35,11 +35,6 @@ private:
 
 	Ref<Player> p1, p2, p3;
 
-	GamePlay gameplay{board};
-	GameEngine engine;
-	Conductor conductor;
-	MapGui gui{gameplay};
-
 	typedef std::chrono::time_point<std::chrono::high_resolution_clock> TP;
 
 	TP t1, t2, t3;
@@ -50,8 +45,6 @@ private:
 
 	sf::Font   font;
 	sf::Text   text;
-
-	//GamePlay game;
 
 	int mx, my;
 
@@ -74,9 +67,11 @@ int round_diff(int a, int b, int max)
 
 MainFrame::MainFrame()
 	:
-		engine(board),
 		text(font)
 {
+
+	mm.Init(25, 25);
+	gui.Init();
 
 	alib::CIS pld;
 	pld.Load("img/pdot.cis");
@@ -175,7 +170,7 @@ MainFrame::MainFrame()
 
 	Unit::unloadBase();
 
-	gui.Recalc();
+	//gui.Recalc();
 }
 
 MainFrame::~MainFrame()
@@ -237,6 +232,13 @@ bool MainFrame::Done() const
 
 void MainFrame::Update(int ms)
 {
+	static bool first = true;
+
+	if (first)
+		gui.Recalc();
+
+	first = false;
+
 	conductor.Update(ms);
 	board.Update(ms);
 	gui.Update(ms);

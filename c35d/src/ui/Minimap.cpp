@@ -7,61 +7,58 @@
 
 #include "Board.h"
 
-struct C35::Minimap::Data
+void C35::Minimap::Init(int xx, int yy)
 {
-	alib::Refl r_g, r_s, r_c, r_d, r_m, r_n, r_o, r_p, r_r;
-	alib::CIS  c_g, c_s, c_c, c_d, c_m, c_n, c_o, c_p, c_r;
-};
-
-C35::Minimap::Minimap(int x, int y)
-	: x(x), y(y)
-{
-	data = std::make_unique<Data>();
+	x = xx; y = yy;
 
 	alib::RGB purpl{255, 0, 255};
 
-#define LD(x)                                                          \
-	data->c_##x.LoadBMP("img/MiniMap/mmm_" #x ".bmp", purpl, 0, 0);    \
-	data->r_##x = data->c_##x.Refl(0)
+#define LD(x)                                                    \
+	c_##x.LoadBMP("img/MiniMap/mmm_" #x ".bmp", purpl, 0, 0);    \
+	r_##x = c_##x.Refl(0)
 
 	LD(g); LD(s); LD(c);
 	LD(d); LD(m); LD(n);
 	LD(o); LD(p); LD(r);
 
 #undef LD
+
+}
+
+C35::Minimap::Minimap()
+{
 }
 
 void C35::Minimap::Recalc()
 {
-	Board&      brd   = board;
 	static bool first = true;
 	if (first)
 	{
-		pw    = 4 * brd.w + 2;
-		ph    = 3 * brd.h;
+		pw    = 4 * board.w + 2;
+		ph    = 3 * board.h;
 		tex   = sf::RenderTexture({(unsigned)pw, (unsigned)ph});
 		first = false;
 	}
 
-	for (int y = 0; y < brd.h; ++y)
+	for (int y = 0; y < board.h; ++y)
 	{
-		for (int x = 0; x < brd.w; ++x)
+		for (int x = 0; x < board.w; ++x)
 		{
 			float xx  = 4.0f * x + ((y % 2) ? 2.0f : 0.0f);
 			float yy  = 3.0f * y;
-			auto  hex = brd.At(x, y);
+			auto  hex = board.At(x, y);
 
 			switch (hex->tile)
 			{
 			case grass:
 			// case bonus:
 			case hill:
-				data->r_g.setPosition({xx, yy});
-				tex.draw(data->r_g);
+				r_g.setPosition({xx, yy});
+				tex.draw(r_g);
 				break;
 			case plains:
-				data->r_p.setPosition({xx, yy});
-				tex.draw(data->r_p);
+				r_p.setPosition({xx, yy});
+				tex.draw(r_p);
 				break;
 			// case desert:
 			// case floodp:
@@ -74,8 +71,8 @@ void C35::Minimap::Recalc()
 			case coast:
 			case sea:
 				// case ocean:
-				data->r_s.setPosition({xx, yy});
-				tex.draw(data->r_s);
+				r_s.setPosition({xx, yy});
+				tex.draw(r_s);
 				break;
 			}
 		}

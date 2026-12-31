@@ -20,10 +20,8 @@ CommandResult GameEngine::iExecute([[maybe_unused]] MoveCommand command)
 	auto src = u->at;
 	if (!src) return {false, "orphaned unit", std::nullopt };
 
-
     return {};
 }
-
 
 CommandResult GameEngine::iExecute(MoveDirectCommand command)
 {
@@ -85,7 +83,6 @@ CommandResult GameEngine::iExecute(MoveDirectCommand command)
 
 }
 
-
 CommandResult GameEngine::iExecute(FlexCommand command)
 {
     auto u = command.unit;
@@ -109,64 +106,57 @@ CommandResult GameEngine::iExecute(FlexCommand command)
 		return Execute(MoveDirectCommand{u, command.dir});
 	else
 		return Execute(AttackCommand{u, command.dir});
-
-	//return {}
 }
 
 
 CommandResult GameEngine::iExecute(AttackCommand command)
 {
-    auto attacker = command.attacker;
+	auto attacker = command.attacker;
 
-    if (!attacker || !attacker->at || !attacker->owner || !attacker->stats.hr || !attacker->stats.a)
-        return {false, "Invalid attacker", {}};
-    if (command.dir < d6_beg || command.dir >= d6_end)
-        return {false, "Invalid direction", {}};
+	if (!attacker || !attacker->at || !attacker->owner || !attacker->stats.hr || !attacker->stats.a)
+		return {false, "Invalid attacker", {}};
+	if (command.dir < d6_beg || command.dir >= d6_end)
+		return {false, "Invalid direction", {}};
 
-    auto* target = attacker->at->neigh[command.dir];
-    if (!target) return {false, "No target tile", {}};
+	auto* target = attacker->at->neigh[command.dir];
+	if (!target) return {false, "No target tile", {}};
 
-    Ref<Unit> defender;
-    int score = -1;
-    for (auto unit : target->units) {
-        if (!unit || !unit->owner || unit->owner == attacker->owner || !unit->stats.hr) continue;
-        int candidate = unit->stats.d + unit->stats.hr;
-        if (candidate > score) { defender = unit; score = candidate; }
-    }
+	Ref<Unit> defender;
+	int score = -1;
+	for (auto unit : target->units) {
+		if (!unit || !unit->owner || unit->owner == attacker->owner || !unit->stats.hr) continue;
+		int candidate = unit->stats.d + unit->stats.hr;
+		if (candidate > score) { defender = unit; score = candidate; }
+	}
 
-    if (!defender) return {false, "No enemy defender", {}};
-    
-    // Preview only: death, movement, turn rules and presentation must be agreed first.
-
+	if (!defender) return {false, "No enemy defender", {}};
 
 	attacker->face(command.dir);
 	defender->face(other(command.dir));
 
-    auto res = CombatSystem::Resolve(attacker->stats.a, defender->stats.d, attacker->stats.hr, defender->stats.hr, rng);
+	auto res = CombatSystem::Resolve(attacker->stats.a, defender->stats.d, attacker->stats.hr, defender->stats.hr, rng);
 
-    attacker->stats.hr = res.attackerHP;
-    defender->stats.hr = res.defenderHP;
-
+	attacker->stats.hr = res.attackerHP;
+	defender->stats.hr = res.defenderHP;
 
 	if (attacker->stats.mr <= 3)
 		attacker->stats.mr = 0;
 	else
 		attacker->stats.mr -= 3;
 
-    if (res.attackerHP == 0)
-    {
-    	attacker->at->RemU(attacker);
-    	attacker->dead = true;
-    	// undo selected 
+	if (res.attackerHP == 0)
+	{
+		attacker->at->RemU(attacker);
+		attacker->dead = true;
     }
-    if (res.defenderHP == 0)
-    {
-    	defender->at->RemU(defender);
-    	defender->dead = true;
-    }
+	if (res.defenderHP == 0)
+	{
+		defender->at->RemU(defender);
+		defender->dead = true;
+	}
 
 
-    return {true, "", res};
+	return {true, "", res};
 }
 
 }

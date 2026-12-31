@@ -31,4 +31,6 @@ private:
     std::deque<std::unique_ptr<Sequence>> queue;
 };
 
+inline Conductor conductor;
+
 }

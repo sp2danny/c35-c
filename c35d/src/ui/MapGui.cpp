@@ -16,55 +16,29 @@
 
 #include "Atlas.h"
 
-struct C35::MapGui::Data
-{
-	sf::Font   font;
-	std::unique_ptr<sf::Text> text;
-	alib::CIS  box, circ;
-	alib::Refl boxr, circr;
-	alib::Refl dbg_box;
-	int        bw, bh;
-
-	struct MoveBox {
-
-		alib::CIS dirs[6];
-
-
-		sf::Vector2f cl;
-
-		sf::Vector2f bp[6];
-
-		bool hl[6] = {0};
-
-		float bsz;
-
-	} moveBox;
-};
 
 float angles[6];
 constexpr float pi2 = 2 * 3.1415926536;
 
 C35::MapGui::~MapGui() = default;
 
-C35::MapGui::MapGui(GamePlay& gameplay) : gameplay(gameplay), mm(25, 25)
+void C35::MapGui::Init()
 {
-	gui = std::make_unique<Data>();
-
 	Atlas atl;
 
 	atl.LoadJson("img/atlas.json");
 	atl.LoadAtlas("img/atlas.png");
 
-	gui->moveBox.dirs[ d6_upright   ].Load( "img/btn_ur.png" );
-	gui->moveBox.dirs[ d6_right     ].Load( "img/btn_r.png"  );
-	gui->moveBox.dirs[ d6_downright ].Load( "img/btn_dr.png" );
-	gui->moveBox.dirs[ d6_downleft  ].Load( "img/btn_dl.png" );
-	gui->moveBox.dirs[ d6_left      ].Load( "img/btn_l.png"  );
-	gui->moveBox.dirs[ d6_upleft    ].Load( "img/btn_ul.png" );
+	moveBox.dirs[ d6_upright   ].Load( "img/btn_ur.png" );
+	moveBox.dirs[ d6_right     ].Load( "img/btn_r.png"  );
+	moveBox.dirs[ d6_downright ].Load( "img/btn_dr.png" );
+	moveBox.dirs[ d6_downleft  ].Load( "img/btn_dl.png" );
+	moveBox.dirs[ d6_left      ].Load( "img/btn_l.png"  );
+	moveBox.dirs[ d6_upleft    ].Load( "img/btn_ul.png" );
 
 	// gui->moveBox.dirs[d6_right].LoadImage( atl.Get("movement/e") );
 
-	gui->moveBox.bsz = 56;
+	moveBox.bsz = 56;
 
 	float a = 60 * pi2 / 360.0;
 	for (Dir6 d=d6_beg; d<d6_end; ++d)
@@ -74,37 +48,37 @@ C35::MapGui::MapGui(GamePlay& gameplay) : gameplay(gameplay), mm(25, 25)
 		if (a<0) a += pi2;
 	}
 
-	gui->moveBox.cl.x = WW * 0.50;
-	gui->moveBox.cl.y = HH * 0.80;
+	moveBox.cl.x = WW * 0.50;
+	moveBox.cl.y = HH * 0.80;
 
 	for (Dir6 d = Dir6::d6_beg; d != d6_end; ++d)
 	{
 		float a = angles[d];
-		gui->moveBox.bp[d].x = gui->moveBox.cl.x + 45.0f * std::cos(a);
-		gui->moveBox.bp[d].y = gui->moveBox.cl.y - 45.0f * std::sin(a);
+		moveBox.bp[d].x = moveBox.cl.x + 45.0f * std::cos(a);
+		moveBox.bp[d].y = moveBox.cl.y - 45.0f * std::sin(a);
 	}
 
-	(void)gui->font.openFromFile("arial.ttf");
-	gui->text = std::make_unique<sf::Text>(gui->font, " ");
-	gui->box.LoadBMP("img/uib.bmp", {255, 0, 255}, 0, 0);
-	gui->box.Instance(0);
-	gui->boxr = gui->box.Refl(0);
-	gui->bw   = gui->box.Width();
-	gui->bh   = gui->box.Height();
-	gui->boxr.setPosition({(float)WW - gui->bw, (float)HH - gui->bh});
+	(void)font.openFromFile("arial.ttf");
+	text = std::make_unique<sf::Text>(font, " ");
+	box.LoadBMP("img/uib.bmp", {255, 0, 255}, 0, 0);
+	box.Instance(0);
+	boxr = box.Refl(0);
+	bw   = box.Width();
+	bh   = box.Height();
+	boxr.setPosition({(float)WW - bw, (float)HH - bh});
 
 	#ifndef NDEBUG
 
-	gui->dbg_box = gui->box.Refl(0);
-	gui->dbg_box.setPosition({(float)WW - gui->bw, (float)HH - 2*gui->bh});
+	dbg_box = box.Refl(0);
+	dbg_box.setPosition({(float)WW - bw, (float)HH - 2*bh});
 
 	#endif
 
-	gui->box.UnloadBase();
+	box.UnloadBase();
 
-	gui->circ.LoadBMP("img/circ_g.bmp", {255, 0, 255}, {0,255,0}, 33, 21);
-	//gui->circ.LoadBMP("img/circ_g.bmp", {255, 0, 255}, 33, 21);
-	gui->circr = gui->circ.Refl(0);
+	circ.LoadBMP("img/circ_g.bmp", {255, 0, 255}, {0,255,0}, 33, 21);
+	//circ.LoadBMP("img/circ_g.bmp", {255, 0, 255}, 33, 21);
+	circr = circ.Refl(0);
 
 	show.minimap = enabled.minimap = true;
 	show.unitaction = enabled.unitaction = true;
@@ -114,13 +88,13 @@ void C35::MapGui::atTurn(Ref<Player> p)
 {
 	pat = p;
 	UC col = p->color;
-	gui->circ.Instance(col);
-	gui->circr = gui->circ.Refl(col);
+	circ.Instance(col);
+	circr = circ.Refl(col);
 }
 
 void C35::MapGui::Display(sf::RenderWindow& rw)
 {
-	rw.draw(gui->boxr);
+	rw.draw(boxr);
 
 	float HH = rw.getSize().y;
 	float WW = rw.getSize().x;
@@ -134,10 +108,10 @@ void C35::MapGui::Display(sf::RenderWindow& rw)
 
 			for (Dir6 d = Dir6::d6_beg; d != d6_end; ++d)
 			{
-				auto r = gui->moveBox.dirs[d].Refl(0);
-				r.setPosition(gui->moveBox.bp[d]);
+				auto r = moveBox.dirs[d].Refl(0);
+				r.setPosition(moveBox.bp[d]);
 
-				if (gui->moveBox.hl[d]) // highlight
+				if (moveBox.hl[d]) // highlight
 				{
 					rw.draw(r);
 					rw.draw(r, sf::BlendAdd);
@@ -149,51 +123,51 @@ void C35::MapGui::Display(sf::RenderWindow& rw)
 			}
 		}
 
-		gui->text->setString(u.name());
-		gui->text->setCharacterSize(18);
-		gui->text->setStyle(sf::Text::Bold);
-		gui->text->setFillColor(sf::Color::Black);
-		auto bnds = gui->text->getLocalBounds();
+		text->setString(u.name());
+		text->setCharacterSize(18);
+		text->setStyle(sf::Text::Bold);
+		text->setFillColor(sf::Color::Black);
+		auto bnds = text->getLocalBounds();
 		int  tw   = (int)bnds.size.x;
 
-		gui->text->setPosition({WW - gui->bw + gui->bw / 2.0f - tw / 2.0f, HH - gui->bh + 12.0f});
-		rw.draw(*gui->text);
+		text->setPosition({WW - bw + bw / 2.0f - tw / 2.0f, HH - bh + 12.0f});
+		rw.draw(*text);
 
 		std::string stats = std::to_string(u.stats.a)  + "." + std::to_string(u.stats.d) + " "
 		                  + std::to_string(u.stats.hr) + "/" + std::to_string(u.stats.h) + " "
 		                  + std::to_string(u.stats.mr) + "/" + std::to_string(u.stats.m);
 
-		gui->text->setString(stats);
-		gui->text->setCharacterSize(14);
-		gui->text->setStyle(0);
-		gui->text->setFillColor(sf::Color::Black);
-		bnds = gui->text->getLocalBounds();
+		text->setString(stats);
+		text->setCharacterSize(14);
+		text->setStyle(0);
+		text->setFillColor(sf::Color::Black);
+		bnds = text->getLocalBounds();
 		tw   = (int)bnds.size.x;
 
-		gui->text->setPosition({WW - gui->bw + gui->bw / 2.0f - tw / 2.0f, HH - gui->bh + 30.0f});
-		rw.draw(*gui->text);
+		text->setPosition({WW - bw + bw / 2.0f - tw / 2.0f, HH - bh + 30.0f});
+		rw.draw(*text);
 
 		#ifndef NDEBUG
 
-		rw.draw(gui->dbg_box);
+		rw.draw(dbg_box);
 
 		auto tail = Log::Tail(Log::sInfo /*Debug*/, 6);
 
 		int i = 0;
-		int xx = WW - gui->bw + 36;
-		int yy = HH - 2*gui->bh + 14;
-		int dy = gui->bh / 8;
+		int xx = WW - bw + 36;
+		int yy = HH - 2*bh + 14;
+		int dy = bh / 8;
 		for (auto s : tail)
 		{
 
-			gui->text->setString(s);
-			gui->text->setCharacterSize(14);
-			gui->text->setStyle(0);
-			gui->text->setFillColor(sf::Color::Black);
+			text->setString(s);
+			text->setCharacterSize(14);
+			text->setStyle(0);
+			text->setFillColor(sf::Color::Black);
 
-			gui->text->setPosition({(float)xx, (float)yy + i++*dy});
+			text->setPosition({(float)xx, (float)yy + i++*dy});
 
-			rw.draw(*gui->text);
+			rw.draw(*text);
 
 		}
 
@@ -203,8 +177,8 @@ void C35::MapGui::Display(sf::RenderWindow& rw)
 		if (hex)
 		{
 			sf::Vector2f pos((float)hex->px - board.ox, (float)hex->py - board.oy);
-			gui->circr.setPosition(pos);
-			rw.draw(gui->circr);
+			circr.setPosition(pos);
+			rw.draw(circr);
 
 			auto r = gameplay.Selected()->refl;
 			r.setPosition(pos);
@@ -236,21 +210,21 @@ bool C35::MapGui::ParseInput(sf::Event& e)
 		auto hx     = b.Pix(mx + b.ox, my + b.oy);
 		b.mouseover = hx;
 
-		float hz = gui->moveBox.bsz / 2;
+		float hz = moveBox.bsz / 2;
 
 		for (Dir6 d = d6_beg; d != d6_end; ++d)
 		{
-			auto px = gui->moveBox.bp[d].x + hz;
-			auto py = gui->moveBox.bp[d].y + hz;
+			auto px = moveBox.bp[d].x + hz;
+			auto py = moveBox.bp[d].y + hz;
 
 			auto dst = std::hypot( my-py , mx-px );
 
 			if (dst<0.8f*hz) {
-				gui->moveBox.hl[d] = true;
+				moveBox.hl[d] = true;
 				b.mouseover = nullptr;
 				consumed = true;
 			} else
-				gui->moveBox.hl[d] = false;
+				moveBox.hl[d] = false;
 		}
 	}
 
@@ -261,12 +235,12 @@ bool C35::MapGui::ParseInput(sf::Event& e)
 		mx = mousePressed->position.x;
 		my = mousePressed->position.y;
 
-		float hz = gui->moveBox.bsz / 2;
+		float hz = moveBox.bsz / 2;
 
 		for (Dir6 d = d6_beg; d != d6_end; ++d)
 		{
-			auto px = gui->moveBox.bp[d].x + hz;
-			auto py = gui->moveBox.bp[d].y + hz;
+			auto px = moveBox.bp[d].x + hz;
+			auto py = moveBox.bp[d].y + hz;
 
 			auto dst = std::hypot( my-py , mx-px );
 
@@ -285,7 +259,7 @@ bool C35::MapGui::ParseInput(sf::Event& e)
 			// process;
 			Log::Message(Log::sInfo, "issued flex command");
 
-			GameEngine{board}.Execute(fc);
+			GameEngine{}.Execute(fc);
 
 			consumed = true;
 		}

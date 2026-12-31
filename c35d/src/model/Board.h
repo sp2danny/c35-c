@@ -15,6 +15,8 @@ namespace C35
 class Board
 {
 public:
+	Board() = default;
+
 	int w, h;
 	int ox=0, oy=0;
 

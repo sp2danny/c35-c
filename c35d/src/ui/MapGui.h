@@ -18,8 +18,10 @@ namespace C35
 
 struct MapGui : public Frame
 {
-	explicit MapGui(GamePlay& gameplay);
+	MapGui() = default;
 	~MapGui();
+
+	void Init();
 
 	virtual void Display(sf::RenderWindow&) override;
 	virtual bool ParseInput(sf::Event&) override;
@@ -43,16 +45,36 @@ struct MapGui : public Frame
 
 private:
 	Ref<Player> pat;
-	GamePlay& gameplay;
 	Ref<Unit> lastSelection;
 	void SyncActions();
 	alib::BA minimap, portrait;
 	alib::AC advisors, replay, diplomacy;
-	Minimap mm;
 	int mx, my;
 
-	struct Data;
-	std::unique_ptr<Data> gui;
+	sf::Font   font;
+	std::unique_ptr<sf::Text> text;
+	alib::CIS  box, circ;
+	alib::Refl boxr, circr;
+	alib::Refl dbg_box;
+	int        bw, bh;
+
+	struct MoveBox {
+
+		alib::CIS dirs[6];
+
+
+		sf::Vector2f cl;
+
+		sf::Vector2f bp[6];
+
+		bool hl[6] = {0};
+
+		float bsz;
+
+	} moveBox;
+
 };
+
+inline MapGui gui;
 
 }  // namespace C35

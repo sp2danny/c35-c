@@ -1,0 +1,720 @@
+{
+	"auto_complete":
+	{
+		"selected_items":
+		[
+			[
+				"s",
+				"selected"
+			],
+			[
+				"I",
+				"Init"
+			],
+			[
+				"A",
+				"ActionType"
+			],
+			[
+				"Hex",
+				"HexCore"
+			],
+			[
+				"D",
+				"Display"
+			],
+			[
+				"Mi",
+				"Minimap"
+			],
+			[
+				"def",
+				"defender"
+			],
+			[
+				"d6_",
+				"d6_upright"
+			],
+			[
+				"Ga",
+				"GameEngine"
+			],
+			[
+				"n",
+				"neigh"
+			],
+			[
+				"Mouse",
+				"MouseButtonPressed"
+			],
+			[
+				"b",
+				"bsz"
+			],
+			[
+				"move",
+				"moveBox"
+			],
+			[
+				"mo",
+				"moveBox"
+			],
+			[
+				"R",
+				"Refl"
+			],
+			[
+				"ve",
+				"Vector2u"
+			],
+			[
+				"D6",
+				"d6_right"
+			],
+			[
+				"inst",
+				"instance"
+			],
+			[
+				"has_",
+				"has_trans"
+			],
+			[
+				"Lo",
+				"LoadBMP"
+			],
+			[
+				"comm",
+				"Common"
+			],
+			[
+				"S",
+				"Severity"
+			],
+			[
+				"ow",
+				"owner"
+			],
+			[
+				"o",
+				"owner"
+			],
+			[
+				"in",
+				"Instance"
+			],
+			[
+				"pi",
+				"pixelstypes"
+			],
+			[
+				"ba",
+				"back"
+			],
+			[
+				"vec",
+				"Vector2f"
+			],
+			[
+				"str",
+				"string_view"
+			],
+			[
+				"si",
+				"size"
+			],
+			[
+				"is",
+				"istream"
+			],
+			[
+				"uni",
+				"unique_ptr"
+			],
+			[
+				"ar",
+				"argv"
+			],
+			[
+				"pro",
+				"prompt"
+			],
+			[
+				"stdin",
+				"cstdint"
+			],
+			[
+				"stdd",
+				"cstddef"
+			]
+		]
+	},
+	"buffers":
+	[
+		{
+			"file": "c35d.sublime-project",
+			"file_size": 283,
+			"file_write_time": 134432247498071033,
+			"settings":
+			{
+				"buffer_size": 283,
+				"encoding": "UTF-8",
+				"line_ending": "Unix"
+			},
+			"undo_stack":
+			[
+				[
+					3,
+					1,
+					"insert",
+					{
+						"characters": "\n\n"
+					},
+					"BQAAAAEAAAAAAAAAAgAAAAAAAAAAAAAAAgAAAAAAAAADAAAAAAAAAAAAAAADAAAAAAAAAAQAAAAAAAAAAAAAAAQAAAAAAAAABQAAAAAAAAAAAAAAAgAAAAAAAAACAAAAAAAAAAEAAAAJ",
+					"AgAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPC/AAAAAAEAAAABAAAAAAAAAAEAAAAAAAAAAAAAAAAA8L8"
+				],
+				[
+					6,
+					1,
+					"paste",
+					null,
+					"AQAAAAIAAAAAAAAAPAAAAAAAAAAAAAAA",
+					"AgAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPC/AAAAAAEAAAACAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAA"
+				],
+				[
+					9,
+					1,
+					"insert",
+					{
+						"characters": "\t"
+					},
+					"AgAAAAIAAAAAAAAAAwAAAAAAAAAAAAAAPgAAAAAAAAA+AAAAAAAAAAEAAAAJ",
+					"AgAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPC/AAAAAAEAAAACAAAAAAAAAAIAAAAAAAAAAAAAAAAA8L8"
+				],
+				[
+					16,
+					1,
+					"insert",
+					{
+						"characters": "no"
+					},
+					"AgAAACEAAAAAAAAAIgAAAAAAAAADAAAAc3ZuIgAAAAAAAAAjAAAAAAAAAAAAAAA",
+					"AgAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPC/AAAAAAEAAAAhAAAAAAAAACQAAAAAAAAAAAAAAAAA8L8"
+				],
+				[
+					17,
+					1,
+					"insert",
+					{
+						"characters": "sync"
+					},
+					"BAAAACMAAAAAAAAAJAAAAAAAAAAAAAAAJAAAAAAAAAAlAAAAAAAAAAAAAAAlAAAAAAAAACYAAAAAAAAAAAAAACYAAAAAAAAAJwAAAAAAAAAAAAAA",
+					"AgAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPC/AAAAAAEAAAAjAAAAAAAAACMAAAAAAAAAAAAAAAAA8L8"
+				],
+				[
+					22,
+					3,
+					"left_delete",
+					null,
+					"AwAAACoAAAAAAAAAKgAAAAAAAAAUAAAAIi5naXQiLCAiLmhnIiwgIkNWUyIpAAAAAAAAACkAAAAAAAAAAQAAACAoAAAAAAAAACgAAAAAAAAAAQAAACw",
+					"AgAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPC/AAAAAAEAAAAqAAAAAAAAAD4AAAAAAAAAAAAAAAAA8L8"
+				],
+				[
+					25,
+					1,
+					"left_delete",
+					null,
+					"AQAAACkAAAAAAAAAKQAAAAAAAAABAAAALA",
+					"AgAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPC/AAAAAAEAAAAqAAAAAAAAACoAAAAAAAAAAAAAAAAA8L8"
+				],
+				[
+					26,
+					1,
+					"insert",
+					{
+						"characters": ","
+					},
+					"AQAAACkAAAAAAAAAKgAAAAAAAAAAAAAA",
+					"AgAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPC/AAAAAAEAAAApAAAAAAAAACkAAAAAAAAAAAAAAAAA8L8"
+				],
+				[
+					34,
+					1,
+					"insert",
+					{
+						"characters": "*"
+					},
+					"AQAAACAAAAAAAAAAIQAAAAAAAAAAAAAA",
+					"AgAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPC/AAAAAAEAAAAgAAAAAAAAACAAAAAAAAAAAAAAAAAA8L8"
+				],
+				[
+					7,
+					1,
+					"insert",
+					{
+						"characters": ","
+					},
+					"AQAAACkAAAAAAAAAKgAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAKQAAAAAAAAApAAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					8,
+					1,
+					"insert",
+					{
+						"characters": " "
+					},
+					"AQAAACoAAAAAAAAAKwAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAKgAAAAAAAAAqAAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					9,
+					1,
+					"insert_snippet",
+					{
+						"contents": "\"$0\""
+					},
+					"AQAAACsAAAAAAAAALQAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAKwAAAAAAAAArAAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					12,
+					1,
+					"insert",
+					{
+						"characters": "bin"
+					},
+					"AwAAACwAAAAAAAAALQAAAAAAAAAAAAAALQAAAAAAAAAuAAAAAAAAAAAAAAAuAAAAAAAAAC8AAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAALAAAAAAAAAAsAAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					13,
+					1,
+					"insert",
+					{
+						"characters": ".nosy"
+					},
+					"BQAAAC8AAAAAAAAAMAAAAAAAAAAAAAAAMAAAAAAAAAAxAAAAAAAAAAAAAAAxAAAAAAAAADIAAAAAAAAAAAAAADIAAAAAAAAAMwAAAAAAAAAAAAAAMwAAAAAAAAA0AAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAALwAAAAAAAAAvAAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					14,
+					1,
+					"insert",
+					{
+						"characters": "nc"
+					},
+					"AgAAADQAAAAAAAAANQAAAAAAAAAAAAAANQAAAAAAAAA2AAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAANAAAAAAAAAA0AAAAAAAAAAAAAAAAAPC/"
+				]
+			]
+		}
+	],
+	"build_system": "Packages/Makefile/Make.sublime-build",
+	"build_system_choices":
+	[
+		[
+			[
+				[
+					"Packages/Makefile/Make.sublime-build",
+					""
+				],
+				[
+					"Packages/Makefile/Make.sublime-build",
+					"Clean"
+				]
+			],
+			[
+				"Packages/Makefile/Make.sublime-build",
+				""
+			]
+		]
+	],
+	"build_varint": "",
+	"command_palette":
+	{
+		"height": 0.0,
+		"last_filter": "",
+		"selected_items":
+		[
+			[
+				"Debugger: Sel",
+				"Debugger: Add or Select Configuration"
+			],
+			[
+				"debugger: Add",
+				"Debugger: Add Configuration"
+			],
+			[
+				"debugger: i",
+				"Debugger: Install Adapters"
+			],
+			[
+				"de",
+				"Debugger: Open"
+			],
+			[
+				"pa",
+				"Package Control: Install Package"
+			],
+			[
+				"Package Control: Install Package",
+				"Package Control: Install Package"
+			],
+			[
+				"deb",
+				"Package Control: Advanced Enable Packages"
+			],
+			[
+				"package control: in",
+				"Package Control: Install Package"
+			],
+			[
+				"Debu",
+				"Package Control: Enable Debug Mode"
+			],
+			[
+				"in",
+				"Install Package Control"
+			]
+		],
+		"width": 0.0
+	},
+	"console":
+	{
+		"height": 260.0,
+		"history":
+		[
+		]
+	},
+	"distraction_free":
+	{
+		"menu_visible": true,
+		"show_minimap": false,
+		"show_open_files": false,
+		"show_tabs": false,
+		"side_bar_visible": false,
+		"status_bar_visible": false
+	},
+	"expanded_folders":
+	[
+		"/Users/air/Documents/GitHub/c35-c/c35e",
+		"/Users/air/Documents/GitHub/c35-c/c35e/src"
+	],
+	"file_history":
+	[
+		"/Users/air/Documents/GitHub/c35-c/c35e/src/sys/FrameSystem.cpp",
+		"/Users/air/Documents/GitHub/c35-c/c35e/src/world/Unit.cpp",
+		"/Users/air/Documents/GitHub/c35-c/c35e/src/world/Unit.h",
+		"/Users/air/Documents/GitHub/c35-c/c35e/src/gameplay/GameEngine.cpp",
+		"/Users/air/Documents/GitHub/c35-c/c35e/src/gui/MapView.h",
+		"/Users/air/Documents/GitHub/c35-c/c35e/src/gui/MapView.cpp",
+		"/Users/air/Documents/GitHub/c35-c/c35e/src/app/MainFrame.cpp",
+		"/Users/air/Documents/GitHub/c35-c/c35e/src/world/UnitAbility.h",
+		"/Users/air/Documents/GitHub/c35-c/c35e/src/app/Main.cpp",
+		"/Users/air/Documents/GitHub/c35-c/c35e/src/alib/alib.cpp",
+		"/Users/air/Documents/GitHub/c35-c/c35e/src/world/Board.cpp",
+		"/opt/local/libexec/llvm-23/include/c++/v1/__memory/unique_ptr.h",
+		"/Users/air/Documents/GitHub/c35-c/c35e/src/gui/CityView.cpp",
+		"/Users/air/Documents/GitHub/c35-c/c35e/src/gui/TechView.cpp",
+		"/Users/air/Documents/GitHub/c35-c/c35e/src/world/Board.h",
+		"/Users/air/Documents/GitHub/c35-c/c35e/src/world/Hexagon.cpp",
+		"/Users/air/Documents/GitHub/c35-c/c35e/src/sys/Common.h",
+		"/Users/air/Documents/GitHub/c35-c/c35e/src/sys/Repository.h",
+		"/Users/air/Documents/GitHub/c35-c/c35e/src/world/Player.h",
+		"/Users/air/Documents/GitHub/c35-c/c35e/src/world/Player.cpp",
+		"/Users/air/Documents/GitHub/c35-c/c35e/src/Forwards.h",
+		"/Users/air/Documents/GitHub/c35-c/c35e/src/world/Hexagon.h",
+		"/Users/air/Documents/GitHub/c35-c/c35e/Makefile",
+		"/Users/air/Documents/GitHub/c35-c/c35e/src/alib/alib.hpp",
+		"/Users/air/Documents/GitHub/c35-c/c35e/src/world/Board.Extra.cpp",
+		"/Users/air/Documents/GitHub/c35-c/c35e/src/sys/Binary.hpp",
+		"/Users/air/Documents/GitHub/c35-c/c35e/src/sys/FrameSystem.h",
+		"/Users/air/Documents/GitHub/c35-c/c35e/src/core/Common.h",
+		"/Users/air/Documents/GitHub/c35-c/c35e/src/core/Common.cpp",
+		"/Users/air/Documents/GitHub/c35-c/c35d/src/alib/alib.cpp",
+		"/Users/air/Documents/GitHub/anim/src/alib.cpp",
+		"/Users/air/Documents/GitHub/anim/src/alib.hpp",
+		"/Users/air/Documents/GitHub/c35-c/c35d/src/alib/alib.hpp",
+		"/Users/air/Documents/GitHub/c35-c/c35d/src/ui/MapGui.h",
+		"/Users/air/Documents/GitHub/c35-c/c35d/src/model/Board.h",
+		"/Users/air/Documents/GitHub/c35-c/c35d/src/gameplay/GamePlay.h",
+		"/Users/air/Documents/GitHub/c35-c/c35d/src/app/MainFrame.cpp",
+		"/Users/air/Documents/GitHub/c35-c/c35d/src/ui/Minimap.cpp",
+		"/Users/air/Documents/GitHub/c35-c/c35d/src/ui/MapGui.cpp",
+		"/Users/air/Documents/GitHub/c35-c/c35d/src/ui/Minimap.h",
+		"/Users/air/Documents/GitHub/c35-c/c35d/src/framework/FrameSystem.cpp",
+		"/Users/air/Documents/GitHub/c35-c/c35d/src/sequence/Conductor.h",
+		"/Users/air/Documents/GitHub/c35-c/c35d/src/simulation/GameEngine.h",
+		"/Users/air/Documents/GitHub/c35-c/c35d/src/gameplay/GamePlay.cpp",
+		"/Users/air/Documents/GitHub/c35-c/c35d/src/simulation/GameEngine.cpp",
+		"/Users/air/Documents/GitHub/c35-c/c35d/src/sequence/Controllers.h",
+		"/Users/air/Documents/GitHub/c35-c/c35d/Makefile",
+		"/Users/air/Documents/GitHub/c35d/src/model/Board.h",
+		"/Users/air/Documents/GitHub/c35d/src/app/MainFrame.cpp",
+		"/Users/air/Documents/GitHub/c35d/src/app/Main.cpp",
+		"/Users/air/Documents/GitHub/c35d/src/framework/FrameSystem.cpp",
+		"/opt/local/libexec/llvm-23/include/c++/v1/__utility/pair.h",
+		"/opt/local/libexec/llvm-23/include/c++/v1/map",
+		"/Users/air/Documents/GitHub/c35d/src/test_1.cpp",
+		"/Users/air/Documents/GitHub/c35d/src/app/tst/tst3.cpp",
+		"/Users/air/Documents/GitHub/c35d/Makefile.alt",
+		"Makefile",
+		"/Users/air/Documents/GitHub/c35d/Makefile",
+		"/Users/air/Documents/GitHub/c35d/src/model/Unit.cpp",
+		"/Users/air/Documents/GitHub/c35d/src/model/Unit.h",
+		"/Users/air/Documents/GitHub/c35d/src/ui/MapGui.h",
+		"/Users/air/Documents/GitHub/c35d/src/simulation/GameEngine.cpp",
+		"/Users/air/Documents/GitHub/c35d/src/model/UnitAction.h",
+		"/Users/air/Documents/GitHub/c35d/src/core/Repository.h",
+		"/Users/air/Documents/GitHub/c35d/src/simulation/Combat.cpp",
+		"/Users/air/Documents/GitHub/c35d/src/core/DLog.cpp",
+		"/Users/air/Documents/GitHub/c35d/src/simulation/Command.h",
+		"/Users/air/Documents/GitHub/c35d/src/model/Hexagon.h",
+		"/Users/air/Documents/GitHub/c35d/src/simulation/GameEngine.h",
+		"/Users/air/Documents/GitHub/c35d/src/model/Board.cpp",
+		"/Users/air/Documents/GitHub/c35d/src/ui/MapGui.cpp",
+		"/Users/air/Documents/GitHub/c35d/src/gameplay/GamePlay.h",
+		"/Users/air/Documents/GitHub/c35d/src/ui/Action.cpp",
+		"/Users/air/Documents/GitHub/c35d/src/gameplay/GamePlay.cpp",
+		"/Users/air/Documents/GitHub/c35d/src/sequence/Conductor.h",
+		"/Users/air/Library/Application Support/Sublime Text/Packages/Debugger/bin/☰ 0x101B5AE30",
+		"/Users/air/Documents/GitHub/c35d/src/pch.hpp",
+		"/Users/air/Documents/GitHub/c35d/src/simulation/Combat.h",
+		"/Users/air/Documents/GitHub/c35d/src/simulation/Command.cpp",
+		"/Users/air/Documents/GitHub/c35d/src/ui/Minimap.h",
+		"/Users/air/Documents/GitHub/c35d/src/ui/Minimap.cpp",
+		"/Users/air/Documents/GitHub/c35d/src/core/Common.h",
+		"/Users/air/Documents/GitHub/c35d/src/framework/FrameSystem.h",
+		"/Users/air/Documents/GitHub/c35d/src/core/Common.cpp",
+		"/Users/air/Documents/GitHub/c35d/src/core/DLog.h",
+		"/Users/air/Documents/GitHub/c35d/src/model/ActionType.h",
+		"/Users/air/Documents/GitHub/c35-c/src/GameEngine.cpp",
+		"/Users/air/Documents/GitHub/c35-c/src/GameEngine.h",
+		"/Users/air/Documents/GitHub/c35-c/feedback.md",
+		"/Users/air/Documents/GitHub/c35-c/src/Combat.h",
+		"/Users/air/Documents/GitHub/c35-c/src/Command.h",
+		"/Users/air/Documents/GitHub/c35-c/src/Action.cpp",
+		"/Users/air/Documents/GitHub/c35-c/src/Action.h",
+		"/Users/air/Documents/GitHub/c35-c/src/MapGui.cpp",
+		"/Users/air/Documents/GitHub/c35-c/src/Hexagon.cpp",
+		"/Users/air/Documents/GitHub/c35-c/src/Board.cpp",
+		"/Users/air/Documents/GitHub/c35-c/src/Board.h",
+		"/Users/air/Documents/GitHub/c35-c/src/GamePlay.cpp",
+		"/Users/air/Documents/GitHub/c35-c/src/GamePlay.h",
+		"/Users/air/Documents/GitHub/c35-c/src/Common.h",
+		"/Users/air/Documents/GitHub/c35-c/src/Conductor.h",
+		"/Users/air/Documents/GitHub/c35-c/src/MainFrame.cpp",
+		"/Users/air/Documents/GitHub/c35-c/src/Main.cpp",
+		"/Users/air/Documents/GitHub/c35-c/src/FrameSystem.h",
+		"/Users/air/Documents/GitHub/c35-c/src/MapGui.h",
+		"/Users/air/Documents/GitHub/c35-c/src/Minimap.h",
+		"/Users/air/Documents/GitHub/c35-c/src/Minimap.cpp",
+		"/Users/air/Documents/GitHub/c35-c/src/Command.cpp",
+		"/Users/air/Documents/GitHub/c35-c/src/Dijkstras.cpp",
+		"/Users/air/Documents/GitHub/c35-c/src/Repository.h",
+		"/Users/air/Documents/GitHub/c35-c/src/DLog.h",
+		"/Users/air/Documents/GitHub/c35-c/src/DLog.cpp",
+		"/Users/air/Documents/GitHub/c35-c/src/Hexagon.h",
+		"/Users/air/Documents/GitHub/c35-c/Makefile",
+		"/opt/local/include/SFML/System/Vector2.inl",
+		"/Users/air/Documents/GitHub/c35-c/src/pch.hpp",
+		"/Users/air/Documents/GitHub/c35-c/src/Unit.cpp",
+		"/Users/air/Documents/GitHub/c35-c/src/Unit.h",
+		"/Users/air/Documents/GitHub/c35-c/src/FrameSystem.cpp",
+		"/Users/air/Documents/GitHub/c35-c/src/FrameForwards.h",
+		"/Users/air/Documents/GitHub/c35-c/src/Dijkstras.h",
+		"/Users/air/Documents/GitHub/c35-c/src/Common.cpp",
+		"/Users/air/Documents/GitHub/c35-c/src/Controllers.h",
+		"/Users/air/Documents/GitHub/c35-c/src/Player.h",
+		"/Users/air/Documents/GitHub/c35-c/src/Player.cpp",
+		"/Users/air/Documents/GitHub/c35-c/src/Combat.cpp",
+		"/Users/air/Documents/GitHub/c35-c/.gitignore",
+		"/Users/air/Documents/GitHub/anim/Makefile"
+	],
+	"find":
+	{
+		"height": 38.0
+	},
+	"find_in_files":
+	{
+		"height": 98.0,
+		"where_history":
+		[
+		]
+	},
+	"find_state":
+	{
+		"case_sensitive": false,
+		"find_history":
+		[
+		],
+		"highlight": true,
+		"in_selection": false,
+		"preserve_case": false,
+		"regex": false,
+		"replace_history":
+		[
+		],
+		"reverse": false,
+		"scrollbar_highlights": true,
+		"show_context": true,
+		"use_buffer2": true,
+		"use_gitignore": true,
+		"whole_word": false,
+		"wrap": true
+	},
+	"groups":
+	[
+		{
+			"sheets":
+			[
+				{
+					"buffer": 0,
+					"file": "c35d.sublime-project",
+					"selected": true,
+					"semi_transient": false,
+					"settings":
+					{
+						"buffer_size": 283,
+						"regions":
+						{
+						},
+						"selection":
+						[
+							[
+								58,
+								58
+							]
+						],
+						"settings":
+						{
+							"syntax": "Packages/JSON/JSON.sublime-syntax",
+							"tab_size": 4,
+							"translate_tabs_to_spaces": false
+						},
+						"translation.x": 0.0,
+						"translation.y": 0.0,
+						"zoom_level": 1.0
+					},
+					"stack_index": 0,
+					"stack_multiselect": false,
+					"type": "text"
+				}
+			]
+		}
+	],
+	"incremental_find":
+	{
+		"height": 24.0
+	},
+	"input":
+	{
+		"height": 36.0
+	},
+	"layout":
+	{
+		"cells":
+		[
+			[
+				0,
+				0,
+				1,
+				1
+			]
+		],
+		"cols":
+		[
+			0.0,
+			1.0
+		],
+		"rows":
+		[
+			0.0,
+			1.0
+		]
+	},
+	"menu_visible": true,
+	"output.Debugger":
+	{
+		"height": 234.0,
+		"history":
+		[
+		]
+	},
+	"output.Debugger Callstack":
+	{
+		"height": 418.0,
+		"history":
+		[
+		]
+	},
+	"output.Launch":
+	{
+		"height": 161.0,
+		"history":
+		[
+		]
+	},
+	"output.exec":
+	{
+		"height": 193.0,
+		"history":
+		[
+		]
+	},
+	"output.find_results":
+	{
+		"height": 0.0,
+		"history":
+		[
+		]
+	},
+	"pinned_build_system": "Packages/Makefile/Make.sublime-build",
+	"project": "c35d.sublime-project",
+	"replace":
+	{
+		"height": 44.0
+	},
+	"save_all_on_build": true,
+	"select_file":
+	{
+		"height": 0.0,
+		"last_filter": "",
+		"selected_items":
+		[
+		],
+		"width": 0.0
+	},
+	"select_project":
+	{
+		"height": 0.0,
+		"last_filter": "",
+		"selected_items":
+		[
+		],
+		"width": 0.0
+	},
+	"select_symbol":
+	{
+		"height": 0.0,
+		"last_filter": "",
+		"selected_items":
+		[
+		],
+		"width": 0.0
+	},
+	"selected_group": 0,
+	"settings":
+	{
+	},
+	"show_minimap": true,
+	"show_open_files": false,
+	"show_tabs": true,
+	"side_bar_visible": true,
+	"side_bar_width": 277.0,
+	"status_bar_visible": true,
+	"template_settings":
+	{
+	}
+}

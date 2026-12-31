@@ -9,6 +9,7 @@
 namespace C35
 {
 
+/*
 struct AnimationController : UpdateTarget
 {
 protected:
@@ -26,6 +27,7 @@ struct InputController : InputTarget
 protected:
 	std::vector<InputController*> subcontrollers;
 };
-
+*/
+	
 }  // namespace C35
 
