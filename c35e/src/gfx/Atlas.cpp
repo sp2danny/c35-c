@@ -30,7 +30,7 @@ void Atlas::LoadJson(const std::string& file, bool add)
 
 		if (item.value().contains("slice_margins"))
 		{
-			auto&& i = item.value()["rect"];
+			auto&& i = item.value()["slice_margins"];
 			Slice s;
 			s.x1 = i[0];
 			s.y1 = i[1];

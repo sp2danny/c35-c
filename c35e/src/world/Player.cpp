@@ -45,6 +45,9 @@ auto C35::Player::Spawn(std::string_view type, Pos pos)
 	unit.owner = me;
 	unit.at    = hx;
 
+	unit.stats.h  += spawnBonus;
+	unit.stats.hr += spawnBonus;
+
 	std::string name = me->name();
 	name += "'s ";
 	name += type;

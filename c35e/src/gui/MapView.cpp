@@ -10,6 +10,7 @@
 #include "Button.h"
 #include "Atlas.h"
 #include "Common.h"
+#include "Panel.h"
 
 struct C35::MapView::Data
 {
@@ -32,10 +33,11 @@ struct C35::MapView::Data
 
 	} moveBox;
 
+	Panel pbox;
 
 	Atlas atlas;
 
-	Button test;
+	Button endTurn;
 
 };
 
@@ -52,7 +54,6 @@ void C35::MapView::Init()
 	data->atlas.LoadJson("img/gui/atlas.json");
 	data->atlas.LoadAtlas("img/gui/atlas.png");
 
-
 	data->moveBox.dirs[ d6_upright   ].Load( "img/gui/btn_ur.png" );
 	data->moveBox.dirs[ d6_right     ].Load( "img/gui/btn_r.png"  );
 	data->moveBox.dirs[ d6_downright ].Load( "img/gui/btn_dr.png" );
@@ -62,8 +63,7 @@ void C35::MapView::Init()
 
 	// gui->moveBox.dirs[d6_right].LoadImage( atl.Get("movement/e") );
 
-	data->test.Create(data->atlas, "round", "movement/e", 38, 38, 0.22f);
-	data->test.SetPosition(WW/2, HH/2);
+	data->endTurn.Create(data->atlas, "round", "icons/skip", 45, 40, 0.25f);
 
 	data->moveBox.bsz = 56;
 
@@ -96,6 +96,12 @@ void C35::MapView::Init()
 	data->bh   = data->box.Height();
 	data->boxr.setPosition({(float)WW - data->bw, (float)HH - data->bh});
 
+
+	data->pbox.Create(data->atlas, "panels/decorative", data->bw, data->bh);
+	data->pbox.Position() = {WW - data->bw, HH - data->bh};
+
+	data->endTurn.SetPosition(WW - data->bw + 15, HH - data->bh + 15);
+
 	#ifndef NDEBUG
 
 	data->dbg_box = data->box.Refl(0);
@@ -119,14 +125,14 @@ void C35::MapView::Display(sf::RenderWindow& rw)
 {
 	if (!data) return;
 
-	rw.draw(data->boxr);
+	data->pbox.Display(rw);
+
+	//rw.draw(data->boxr);
 
 	float HH = rw.getSize().y;
 	float WW = rw.getSize().x;
 
 	bool cb = conductor.Buisy();
-
-	data->test.Display(rw);
 
 	if (selected)
 	{
@@ -223,6 +229,9 @@ void C35::MapView::Display(sf::RenderWindow& rw)
 		}*/
 	}
 
+	data->endTurn.Display(rw);
+
+
 }
 
 void C35::MapView::Update(int ms)
@@ -243,8 +252,8 @@ void C35::MapView::Update(int ms)
 		}
 	}
 
-	data->test.Enabled(selected && !conductor.Buisy());
-	data->test.Update(ms);
+	data->endTurn.Enabled(!conductor.Buisy());
+	data->endTurn.Update(ms);
 }
 
 void C35::MapView::Select(Ref<Unit> u)
@@ -271,7 +280,15 @@ bool C35::MapView::ParseInput(sf::Event& e)
 
 	bool cb = conductor.Buisy();
 
-	consumed |= data->test.ParseInput(e);
+	auto res = data->endTurn.ParseInputAlt(e);
+
+	if (res.clicked)
+	{
+		engine.Execute( EndTurnCommand{players.atTurn} );
+		return true;
+	}
+
+	consumed |= res.ate;
 
 	if (mouseMoved && !cb)
 	{

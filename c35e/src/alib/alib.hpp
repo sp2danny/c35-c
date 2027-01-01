@@ -378,6 +378,8 @@ struct AnimReflection : sf::Drawable, sf::Transformable
 	void Set(BasicAnim*, UC);
 	void Set(CIS*, UC);
 	void Set(AnimReflection& ar);
+	void Set(sf::RenderTexture&);
+
 	//void Set(AnimReflection&& ar) { Set(ar); }
 	void ContinueWith(const AnimReflection& ar);
 	inline void Clear() { clr(); }
@@ -401,6 +403,9 @@ private:
 	void       clr();
 	BasicAnim* ba;
 	CIS*       cis;
+
+	sf::RenderTexture* rtex;
+
 	//NAV*       nav;
 	int        current;
 	int        time, last;

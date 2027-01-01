@@ -7,14 +7,23 @@
 #include "MapView.h"
 #include "Conductor.h"
 
-namespace C35 {
 
-CommandResult GameEngine::Execute(const GameCommand& command)
+auto C35::GameEngine::Execute(const GameCommand& command)
+	-> CommandResult
 {
     return std::visit([this](auto value) { return iExecute(value); }, command.command);
 }
 
-CommandResult GameEngine::iExecute([[maybe_unused]] MoveCommand command)
+auto C35::GameEngine::NIY()
+	-> CommandResult
+{
+	Log::Message(Log::sWarning, "Not implemented");
+
+	return {false, "Not implemented", {}};
+}
+
+auto C35::GameEngine::iExecute([[maybe_unused]] MoveCommand command)
+	-> CommandResult
 {
     auto u = command.unit;
     if (!u) return {false, "no unit", std::nullopt };
@@ -25,7 +34,8 @@ CommandResult GameEngine::iExecute([[maybe_unused]] MoveCommand command)
     return {};
 }
 
-CommandResult GameEngine::iExecute(MoveDirectCommand command)
+auto C35::GameEngine::iExecute(MoveDirectCommand command)
+	-> CommandResult
 {
 	auto u = command.unit;
 	if (!u) return {false, "no unit", std::nullopt };
@@ -102,7 +112,8 @@ CommandResult GameEngine::iExecute(MoveDirectCommand command)
 
 }
 
-CommandResult GameEngine::iExecute(FlexCommand command)
+auto C35::GameEngine::iExecute(FlexCommand command)
+	-> CommandResult
 {
     auto u = command.unit;
     if (!u) return {false, "no unit", std::nullopt };
@@ -128,7 +139,8 @@ CommandResult GameEngine::iExecute(FlexCommand command)
 }
 
 
-CommandResult GameEngine::iExecute(AttackCommand command)
+auto C35::GameEngine::iExecute(AttackCommand command)
+	-> CommandResult
 {
 	auto attacker = command.attacker;
 
@@ -183,4 +195,33 @@ CommandResult GameEngine::iExecute(AttackCommand command)
 	return {true, "", res};
 }
 
+
+auto C35::GameEngine::iExecute(EndTurnCommand)
+	-> CommandResult
+{
+	// clear dead units, restore movement, heal
+
+	for (auto p : Player::All() )
+	{
+		auto itr = p->units.begin();
+		while (itr != p->units.end())
+		{
+			auto u = *itr;
+			if (u->dead)
+			{
+				itr = p->units.erase(itr);
+			} else {
+				u->stats.mr = u->stats.m;
+				if (u->stats.hr < u->stats.h)
+					u->stats.hr += 1;
+				++itr;
+			}
+		}
+
+	}
+
+	return {true, "", {}};
 }
+
+
+

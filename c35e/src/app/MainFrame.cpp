@@ -57,6 +57,7 @@ MainFrame::MainFrame()
 	players.Init();
 
 	auto p1 = Player::Make(100, true, "Player One");
+	p1->spawnBonus = 1;
 	auto p2 = Player::Make(200, false, "Player Two");
 
 	players.atTurn = p1;
@@ -66,6 +67,7 @@ MainFrame::MainFrame()
 	Ref<Unit> u;
 	u = p1->Spawn("Warrior", {5,5});
 	gui.Select(u);
+	p1->Spawn("Horseman", {5,5});
 	p1->Spawn("Horseman", {5,5});
 	p1->Spawn("Horseman", {5,5});
 

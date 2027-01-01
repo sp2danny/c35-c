@@ -38,6 +38,7 @@ struct Player : RepositoryBase<Player>
 	int  gold;
 	bool isbarb;
 	bool pak;
+	int spawnBonus = 0;
 
 	static std::vector<Ref<Player>> All();
 

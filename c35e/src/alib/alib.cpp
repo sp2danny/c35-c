@@ -2789,33 +2789,50 @@ std::vector<std::string> alib::AnimCollection::AllNames() const
 // *** AnimReflection ***
 // **********************
 
+void alib::AnimReflection::Set(sf::RenderTexture& tex)
+{
+	clr();
+	rtex = &tex;
+}
+
 void alib::AnimReflection::draw(sf::RenderTarget& rt, sf::RenderStates st) const
 {
 	auto         tr = this->getTransform();
 	Pos          hot;
 	sf::Texture  tex;
 
+	auto rest = [&](sf::Sprite& spr) -> void
+	{
+		spr.setOrigin({(float)hot.x, (float)hot.y});
+		st.transform *= tr;
+		rt.draw(spr, st);
+	};
+
 	if (ba)
 	{
 		tex  = ba->Get(current, hue);
 		hot  = ba->Hot(current);
-		//spr.setTexture(tex);
+		sf::Sprite spr{tex};
+		rest(spr);
 	}
 	else if (cis)
 	{
 		tex  = cis->Get(hue);
 		hot  = cis->Hot();
-		//spr.setTexture(tex);
+		sf::Sprite spr{tex};
+		rest(spr);
+	}
+	else if (rtex)
+	{
+		hot  = {0,0};
+		sf::Sprite spr{rtex->getTexture()};
+		rest(spr);
 	}
 	else
 	{
 		return;
 	}
-	sf::Sprite spr{tex};
 
-	spr.setOrigin({(float)hot.x, (float)hot.y});
-	st.transform *= tr;
-	rt.draw(spr, st);
 }
 
 alib::Rect alib::AnimReflection::Extent() const
@@ -2935,9 +2952,7 @@ void alib::AnimReflection::Set(CIS* c, UC h)
 void alib::AnimReflection::Set(AnimReflection& ar)
 {
 	clr();
-	cis     = ar.cis;
-	ba      = ar.ba;
-	hue     = ar.hue;
+	(*this) = ar;
 	current = 0;
 }
 
@@ -2977,8 +2992,9 @@ alib::AnimReflection::AnimReflection(CIS* c, UC h)
 
 void alib::AnimReflection::clr()
 {
-	cis = nullptr;
-	ba  = nullptr;
+	cis  = nullptr;
+	ba   = nullptr;
+	rtex = nullptr;
 	//nav = nullptr;
 	hue = 0;
 

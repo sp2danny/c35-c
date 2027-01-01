@@ -162,8 +162,6 @@ bool C35::Button::ParseInput(sf::Event& e)
 
 static std::unique_ptr<sf::Shader> grayscaleShader;
 
-//	sf::Image normal, highlit, pressed, selected, disabled;
-
 void C35::Button::Display(sf::RenderWindow& rw)
 {
 	sf::Texture tex;

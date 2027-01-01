@@ -28,10 +28,12 @@ private:
 	CommandResult iExecute( MoveCommand        );
 	CommandResult iExecute( MoveDirectCommand  );
 	CommandResult iExecute( FlexCommand        );
+	CommandResult iExecute( EndTurnCommand     );
 
 	template<class T> 
-	CommandResult iExecute(T) { return {false, "Not implemented", {}}; }
+	CommandResult iExecute(T) { return NIY(); }
 
+	CommandResult NIY();
 	RNG rng;
 };
 
