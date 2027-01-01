@@ -13,8 +13,10 @@ void Atlas::LoadJson(const std::string& file, bool add)
 	std::ifstream f(file);
 	json data = json::parse(f);
 
-	if (!add)
+	if (!add) {
 		cuts.clear();
+		slices.clear();
+	}
 
 	for (auto&& item : data["assets"].items())
 	{
@@ -39,8 +41,6 @@ void Atlas::LoadJson(const std::string& file, bool add)
 
 		cuts[key] = c;
 	}
-
-
 }
 
 void Atlas::LoadAtlas(const std::string& file)
@@ -53,6 +53,7 @@ void Atlas::Clear()
 {
 	cuts.clear();
 	images.clear();
+	slices.clear();
 }
 
 Atlas::Slice Atlas::GetSlice(const std::string& name)

@@ -49,6 +49,8 @@ private:
 
 C35::Intro::~Intro()
 {
+	atl.Clear();
+	Button::Shutdown();
 }
 
 void C35::Intro::SetH()
@@ -64,13 +66,13 @@ void C35::Intro::SetH()
 C35::Intro::Intro()
 	: text(font)
 {
-	//	void Create(Atlas&, std::string_view, std::string_view, int, int, float);
+	Button::Init();
 
 	atl.LoadJson("img/gui/atlas.json");
 	atl.LoadAtlas("img/gui/atlas.png");
 
-	go.Create(atl, "rectangular", "attack", 120, 80, 0.8f);
-	go.SetPosition(WW-140, HH-100);
+	go.Create(atl, "rectangular", "icons/attack", 120, 80, 0.40f);
+	go.SetPosition(WW-80, HH-60);
 
 	bool ok = font.openFromFile("img/cinzel.ttf");
 	if (ok)
@@ -232,7 +234,7 @@ void Main([[maybe_unused]] const C35::StrVec& args)
 			else
 			{
 				long long pc = x.size.x * x.size.y;
-				if (pc > pixcnt)
+				if (pc < pixcnt)
 				{
 					pixcnt = pc;
 					vm     = x;

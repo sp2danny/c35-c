@@ -17,6 +17,9 @@ public:
 	Button();
 	~Button();
 
+	static void Init();
+	static void Shutdown();
+
 	void Create(Atlas&, std::string_view, std::string_view, int, int, float);
 
 	void Create(Atlas&, std::string_view, alib::Refl, int, int, float);

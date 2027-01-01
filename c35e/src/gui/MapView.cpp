@@ -7,6 +7,9 @@
 #include "Command.h"
 #include "GameEngine.h"
 #include "Conductor.h"
+#include "Button.h"
+#include "Atlas.h"
+#include "Common.h"
 
 struct C35::MapView::Data
 {
@@ -29,6 +32,11 @@ struct C35::MapView::Data
 
 	} moveBox;
 
+
+	Atlas atlas;
+
+	Button test;
+
 };
 
 C35::MapView::MapView() = default;
@@ -41,6 +49,10 @@ void C35::MapView::Init()
 {
 	data = std::make_unique<Data>();
 
+	data->atlas.LoadJson("img/gui/atlas.json");
+	data->atlas.LoadAtlas("img/gui/atlas.png");
+
+
 	data->moveBox.dirs[ d6_upright   ].Load( "img/gui/btn_ur.png" );
 	data->moveBox.dirs[ d6_right     ].Load( "img/gui/btn_r.png"  );
 	data->moveBox.dirs[ d6_downright ].Load( "img/gui/btn_dr.png" );
@@ -49,6 +61,9 @@ void C35::MapView::Init()
 	data->moveBox.dirs[ d6_upleft    ].Load( "img/gui/btn_ul.png" );
 
 	// gui->moveBox.dirs[d6_right].LoadImage( atl.Get("movement/e") );
+
+	data->test.Create(data->atlas, "round", "movement/e", 38, 38, 0.22f);
+	data->test.SetPosition(WW/2, HH/2);
 
 	data->moveBox.bsz = 56;
 
@@ -110,6 +125,8 @@ void C35::MapView::Display(sf::RenderWindow& rw)
 	float WW = rw.getSize().x;
 
 	bool cb = conductor.Buisy();
+
+	data->test.Display(rw);
 
 	if (selected)
 	{
@@ -208,7 +225,7 @@ void C35::MapView::Display(sf::RenderWindow& rw)
 
 }
 
-void C35::MapView::Update(int)
+void C35::MapView::Update(int ms)
 {
 	if (selected)
 	{
@@ -226,6 +243,8 @@ void C35::MapView::Update(int)
 		}
 	}
 
+	data->test.Enabled(selected && !conductor.Buisy());
+	data->test.Update(ms);
 }
 
 void C35::MapView::Select(Ref<Unit> u)
@@ -242,8 +261,6 @@ void C35::MapView::Select(Ref<Unit> u)
 
 bool C35::MapView::ParseInput(sf::Event& e)
 {
-
-
 	auto& b = board;
 	bool consumed = false;
 
@@ -253,6 +270,8 @@ bool C35::MapView::ParseInput(sf::Event& e)
 	const auto* mousePressed = e.getIf<sf::Event::MouseButtonPressed>();
 
 	bool cb = conductor.Buisy();
+
+	consumed |= data->test.ParseInput(e);
 
 	if (mouseMoved && !cb)
 	{

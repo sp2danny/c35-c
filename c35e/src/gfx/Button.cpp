@@ -3,6 +3,8 @@
 
 #include "Button.h"
 
+#include "DLog.h"
+
 using namespace std::literals;
 
 C35::Button::Button()
@@ -35,9 +37,12 @@ void C35::Button::Create(Atlas& atlas, std::string_view buttonName, std::string_
 {
 	Base(atlas, buttonName, W, H, icoScale);
 
-	auto iconImg = atlas.Get( "icons/"s + iconName );
+	auto iconImg = atlas.Get( std::string(iconName) );
+
+	auto sz = iconImg.getSize();
 
 	cis.LoadImage(iconImg);
+	cis.Hot() = alib::Pos{short(sz.x/2), short(sz.y/2)};
 	icon = cis.Refl(0);
 }
 
@@ -87,11 +92,12 @@ void C35::Button::Press()
 
 void C35::Button::SetPosition(Pos p)
 {
-	x = p.x; y = p.y;
+	SetPosition(p.x, p.y);
 }
 void C35::Button::SetPosition(int xx, int yy)
 {
 	x = xx; y = yy;
+	icon.setPosition({(float)x,(float)y});
 }
 
 auto C35::Button::ParseInputAlt(sf::Event& e)
@@ -104,13 +110,25 @@ auto C35::Button::ParseInputAlt(sf::Event& e)
 
 	int mx, my;
 
+	float hw = Width  / 2.f;
+	float hh = Height / 2.f;
+
+	auto ins = [&]() -> bool
+	{
+		if (mx < (x-hw)) return false;
+		if (mx > (x+hw)) return false;
+		if (my < (y-hh)) return false;
+		if (my > (y+hh)) return false;
+		return true;
+	};
+
 	if (mouseMoved)
 	{
 		mx = mouseMoved->position.x;
 		my = mouseMoved->position.y;
 
 		ishover = false;
-		if ((mx > x) && (mx < (x+Width)) && (my > y) && (my < (y+Height)))
+		if (ins())
 		{
 			ishover = true;
 			ate = true;
@@ -122,7 +140,7 @@ auto C35::Button::ParseInputAlt(sf::Event& e)
 		mx = mousePressed->position.x;
 		my = mousePressed->position.y;
 
-		if ((mx > x) && (mx < x+Width) && (my > y) && (my < y+Height))
+		if (ins())
 		{
 			pressed = isenabled;
 			ate = true;
@@ -142,6 +160,8 @@ bool C35::Button::ParseInput(sf::Event& e)
 	return res.ate;
 }
 
+static std::unique_ptr<sf::Shader> grayscaleShader;
+
 //	sf::Image normal, highlit, pressed, selected, disabled;
 
 void C35::Button::Display(sf::RenderWindow& rw)
@@ -149,6 +169,9 @@ void C35::Button::Display(sf::RenderWindow& rw)
 	sf::Texture tex;
 
 	sf::Vector2u sz;
+
+	float hw = Width / 2.f;
+	float hh = Height / 2.f;
 
 	auto set = [&](sf::Image& i)
 	{
@@ -186,14 +209,33 @@ void C35::Button::Display(sf::RenderWindow& rw)
 
 	spr.setScale(scale);
 
-	pos.x = x;
-	pos.y = y;
+	pos.x = x - hw;
+	pos.y = y - hh;
 
 	spr.setPosition(pos);
 
-	//spr.Draw(rw);
 	rw.draw(spr);
 
+	icon.setScale({iconScale, iconScale});
+
+	if (isenabled)
+		rw.draw(icon);
+	else
+		rw.draw(icon, &*grayscaleShader);
+}
+
+void C35::Button::Init()
+{
+	grayscaleShader = std::make_unique<sf::Shader>();
+	if (!grayscaleShader->loadFromFile("img/grayscale.frag", sf::Shader::Type::Fragment))
+		Log::Message(Log::sError, "failed to load shader");
+    else
+		grayscaleShader->setUniform("texture", sf::Shader::CurrentTexture);
+}
+
+void C35::Button::Shutdown()
+{
+	grayscaleShader = nullptr;
 }
 
 void C35::Button::Callback(CB cb)

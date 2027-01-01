@@ -67,8 +67,10 @@ MainFrame::MainFrame()
 	u = p1->Spawn("Warrior", {5,5});
 	gui.Select(u);
 	p1->Spawn("Horseman", {5,5});
+	p1->Spawn("Horseman", {5,5});
 
 	p2->Spawn("Warrior", {6,6});
+	p2->Spawn("Pikeman", {7,6});
 	p2->Spawn("Pikeman", {7,6});
 
 	gui.Init();
@@ -101,6 +103,13 @@ void MainFrame::Display(sf::RenderWindow& rw)
 
 	auto dur = std::chrono::duration_cast<std::chrono::microseconds>(t3 - t2).count();
 	fps = 1'000'000.0f / (float)dur;
+	if (fps != fps)
+		fps = 15;
+	if (fps > 10'000)
+		fps = 15;
+	if (fps < 0)
+		fps = 15;
+
 	old_fps  = 0.99f * old_fps + 0.01f * fps;
 
 	auto fps_s = std::to_string((int)(old_fps + 0.5f));
