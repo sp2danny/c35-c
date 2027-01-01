@@ -6,6 +6,7 @@
 #include "Board.h"
 #include "Command.h"
 #include "GameEngine.h"
+#include "Conductor.h"
 
 struct C35::MapView::Data
 {
@@ -21,18 +22,12 @@ struct C35::MapView::Data
 	struct MoveBox {
 
 		alib::CIS dirs[6];
-
 		sf::Vector2f cl;
-
 		sf::Vector2f bp[6];
-
 		bool hl[6] = {0};
-
 		float bsz;
 
 	} moveBox;
-
-
 
 };
 
@@ -102,7 +97,7 @@ void C35::MapView::Init()
 
 void C35::MapView::Clear()
 {
-	data.release();
+	data.reset();
 }
 
 void C35::MapView::Display(sf::RenderWindow& rw)
@@ -114,12 +109,14 @@ void C35::MapView::Display(sf::RenderWindow& rw)
 	float HH = rw.getSize().y;
 	float WW = rw.getSize().x;
 
+	bool cb = conductor.Buisy();
+
 	if (selected)
 	{
 
 		Unit& u = *selected;
 
-		if (u.canMove()) {
+		if (u.canMove() && !cb) {
 
 			for (Dir6 d = Dir6::d6_beg; d != d6_end; ++d)
 			{
@@ -188,7 +185,7 @@ void C35::MapView::Display(sf::RenderWindow& rw)
 		#endif
 
 		auto hex = selected->at;
-		if (hex)
+		if (hex && !conductor.Buisy())
 		{
 			sf::Vector2f pos((float)hex->px - board.ox, (float)hex->py - board.oy);
 			data->circr.setPosition(pos);
@@ -252,7 +249,12 @@ bool C35::MapView::ParseInput(sf::Event& e)
 
 	int mx, my;
 
-	if (const auto* mouseMoved = e.getIf<sf::Event::MouseMoved>())
+	const auto* mouseMoved = e.getIf<sf::Event::MouseMoved>();
+	const auto* mousePressed = e.getIf<sf::Event::MouseButtonPressed>();
+
+	bool cb = conductor.Buisy();
+
+	if (mouseMoved && !cb)
 	{
 		mx = mouseMoved->position.x;
 		my = mouseMoved->position.y;
@@ -278,7 +280,7 @@ bool C35::MapView::ParseInput(sf::Event& e)
 		}
 	}
 
-	if (const auto* mousePressed = e.getIf<sf::Event::MouseButtonPressed>())
+	if (mousePressed && !cb)
 	{
 		Dir6 kd = d6_end;
 
@@ -304,9 +306,8 @@ bool C35::MapView::ParseInput(sf::Event& e)
 
 		if (u && kd < d6_end)
 		{
-			[[maybe_unused]]
 			FlexCommand fc{u, kd};
-			// process;
+
 			Log::Message(Log::sInfo, "issued flex command");
 
 			engine.Execute(fc);
@@ -316,17 +317,16 @@ bool C35::MapView::ParseInput(sf::Event& e)
 
 	}
 
-	while (true)
+	while (!cb)
 	{
 		if (consumed) break;
 
-		const auto* click = e.getIf<sf::Event::MouseButtonPressed>();
-		if (!click) break;
+		if (!mousePressed) break;
 
-		auto* hex = board.Pix(click->position.x + board.ox, click->position.y + board.oy);
+		auto* hex = board.Pix(mousePressed->position.x + board.ox, mousePressed->position.y + board.oy);
 		if (!hex) break;
 
-		if (click->button != sf::Mouse::Button::Left)
+		if (mousePressed->button != sf::Mouse::Button::Left)
 			break;
 
 		if (hex->units.empty()) {

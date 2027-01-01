@@ -2858,6 +2858,17 @@ bool alib::AnimReflection::Next()
 	return true;
 }
 
+void alib::AnimReflection::setatf(float f)
+{
+	if (!ba) return;
+	int n = ba->Size();
+	int i = int(f*n);
+	if (i>=n) i=n-1;
+	if (i<0) i=0;
+	setat(i);
+}
+
+
 static sf::Clock global_clock;
 
 sf::Clock& alib::GlobalClock()

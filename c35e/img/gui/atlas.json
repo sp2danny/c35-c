@@ -1,0 +1,730 @@
+{
+  "version": "0.2",
+  "atlas_size": [
+    2048,
+    4096
+  ],
+  "assets": {
+    "buttons/round/normal": {
+      "file": "assets/buttons/round/normal.png",
+      "size": [
+        256,
+        256
+      ],
+      "rect": [
+        636,
+        1009,
+        256,
+        256
+      ]
+    },
+    "buttons/round/hover": {
+      "file": "assets/buttons/round/hover.png",
+      "size": [
+        256,
+        256
+      ],
+      "rect": [
+        900,
+        1009,
+        256,
+        256
+      ]
+    },
+    "buttons/round/pressed": {
+      "file": "assets/buttons/round/pressed.png",
+      "size": [
+        256,
+        256
+      ],
+      "rect": [
+        1164,
+        1009,
+        256,
+        256
+      ]
+    },
+    "buttons/round/selected": {
+      "file": "assets/buttons/round/selected.png",
+      "size": [
+        256,
+        256
+      ],
+      "rect": [
+        1428,
+        1009,
+        256,
+        256
+      ]
+    },
+    "buttons/round/disabled": {
+      "file": "assets/buttons/round/disabled.png",
+      "size": [
+        256,
+        256
+      ],
+      "rect": [
+        1692,
+        1009,
+        256,
+        256
+      ]
+    },
+    "buttons/square/normal": {
+      "file": "assets/buttons/square/normal.png",
+      "size": [
+        256,
+        256
+      ],
+      "slice_margins": [
+        42,
+        42,
+        42,
+        42
+      ],
+      "rect": [
+        8,
+        1313,
+        256,
+        256
+      ]
+    },
+    "buttons/square/hover": {
+      "file": "assets/buttons/square/hover.png",
+      "size": [
+        256,
+        256
+      ],
+      "slice_margins": [
+        42,
+        42,
+        42,
+        42
+      ],
+      "rect": [
+        272,
+        1313,
+        256,
+        256
+      ]
+    },
+    "buttons/square/pressed": {
+      "file": "assets/buttons/square/pressed.png",
+      "size": [
+        256,
+        256
+      ],
+      "slice_margins": [
+        42,
+        42,
+        42,
+        42
+      ],
+      "rect": [
+        536,
+        1313,
+        256,
+        256
+      ]
+    },
+    "buttons/square/selected": {
+      "file": "assets/buttons/square/selected.png",
+      "size": [
+        256,
+        256
+      ],
+      "slice_margins": [
+        42,
+        42,
+        42,
+        42
+      ],
+      "rect": [
+        800,
+        1313,
+        256,
+        256
+      ]
+    },
+    "buttons/square/disabled": {
+      "file": "assets/buttons/square/disabled.png",
+      "size": [
+        256,
+        256
+      ],
+      "slice_margins": [
+        42,
+        42,
+        42,
+        42
+      ],
+      "rect": [
+        1064,
+        1313,
+        256,
+        256
+      ]
+    },
+    "buttons/rectangular/normal": {
+      "file": "assets/buttons/rectangular/normal.png",
+      "size": [
+        576,
+        160
+      ],
+      "slice_margins": [
+        48,
+        40,
+        48,
+        40
+      ],
+      "rect": [
+        8,
+        1841,
+        576,
+        160
+      ]
+    },
+    "buttons/rectangular/hover": {
+      "file": "assets/buttons/rectangular/hover.png",
+      "size": [
+        576,
+        160
+      ],
+      "slice_margins": [
+        48,
+        40,
+        48,
+        40
+      ],
+      "rect": [
+        592,
+        1841,
+        576,
+        160
+      ]
+    },
+    "buttons/rectangular/pressed": {
+      "file": "assets/buttons/rectangular/pressed.png",
+      "size": [
+        576,
+        160
+      ],
+      "slice_margins": [
+        48,
+        40,
+        48,
+        40
+      ],
+      "rect": [
+        1176,
+        1841,
+        576,
+        160
+      ]
+    },
+    "buttons/rectangular/selected": {
+      "file": "assets/buttons/rectangular/selected.png",
+      "size": [
+        576,
+        160
+      ],
+      "slice_margins": [
+        48,
+        40,
+        48,
+        40
+      ],
+      "rect": [
+        8,
+        2009,
+        576,
+        160
+      ]
+    },
+    "buttons/rectangular/disabled": {
+      "file": "assets/buttons/rectangular/disabled.png",
+      "size": [
+        576,
+        160
+      ],
+      "slice_margins": [
+        48,
+        40,
+        48,
+        40
+      ],
+      "rect": [
+        592,
+        2009,
+        576,
+        160
+      ]
+    },
+    "icons/attack": {
+      "file": "assets/icons/attack.png",
+      "size": [
+        128,
+        128
+      ],
+      "rect": [
+        1176,
+        2009,
+        128,
+        128
+      ]
+    },
+    "icons/ranged_attack": {
+      "file": "assets/icons/ranged_attack.png",
+      "size": [
+        128,
+        128
+      ],
+      "rect": [
+        1312,
+        2009,
+        128,
+        128
+      ]
+    },
+    "icons/fortify": {
+      "file": "assets/icons/fortify.png",
+      "size": [
+        128,
+        128
+      ],
+      "rect": [
+        1448,
+        2009,
+        128,
+        128
+      ]
+    },
+    "icons/wake": {
+      "file": "assets/icons/wake.png",
+      "size": [
+        128,
+        128
+      ],
+      "rect": [
+        1584,
+        2009,
+        128,
+        128
+      ]
+    },
+    "icons/wait": {
+      "file": "assets/icons/wait.png",
+      "size": [
+        128,
+        128
+      ],
+      "rect": [
+        1720,
+        2009,
+        128,
+        128
+      ]
+    },
+    "icons/skip": {
+      "file": "assets/icons/skip.png",
+      "size": [
+        128,
+        128
+      ],
+      "rect": [
+        1856,
+        2009,
+        128,
+        128
+      ]
+    },
+    "icons/sleep": {
+      "file": "assets/icons/sleep.png",
+      "size": [
+        128,
+        128
+      ],
+      "rect": [
+        8,
+        2177,
+        128,
+        128
+      ]
+    },
+    "icons/heal": {
+      "file": "assets/icons/heal.png",
+      "size": [
+        128,
+        128
+      ],
+      "rect": [
+        144,
+        2177,
+        128,
+        128
+      ]
+    },
+    "icons/confirm": {
+      "file": "assets/icons/confirm.png",
+      "size": [
+        128,
+        128
+      ],
+      "rect": [
+        280,
+        2177,
+        128,
+        128
+      ]
+    },
+    "icons/cancel": {
+      "file": "assets/icons/cancel.png",
+      "size": [
+        128,
+        128
+      ],
+      "rect": [
+        416,
+        2177,
+        128,
+        128
+      ]
+    },
+    "icons/move": {
+      "file": "assets/icons/move.png",
+      "size": [
+        128,
+        128
+      ],
+      "rect": [
+        552,
+        2177,
+        128,
+        128
+      ]
+    },
+    "movement/e": {
+      "file": "assets/movement/e.png",
+      "size": [
+        128,
+        128
+      ],
+      "clockwise_degrees": 0,
+      "rect": [
+        688,
+        2177,
+        128,
+        128
+      ]
+    },
+    "movement/se": {
+      "file": "assets/movement/se.png",
+      "size": [
+        128,
+        128
+      ],
+      "clockwise_degrees": 60,
+      "rect": [
+        824,
+        2177,
+        128,
+        128
+      ]
+    },
+    "movement/sw": {
+      "file": "assets/movement/sw.png",
+      "size": [
+        128,
+        128
+      ],
+      "clockwise_degrees": 120,
+      "rect": [
+        960,
+        2177,
+        128,
+        128
+      ]
+    },
+    "movement/w": {
+      "file": "assets/movement/w.png",
+      "size": [
+        128,
+        128
+      ],
+      "clockwise_degrees": 180,
+      "rect": [
+        1096,
+        2177,
+        128,
+        128
+      ]
+    },
+    "movement/nw": {
+      "file": "assets/movement/nw.png",
+      "size": [
+        128,
+        128
+      ],
+      "clockwise_degrees": 240,
+      "rect": [
+        1232,
+        2177,
+        128,
+        128
+      ]
+    },
+    "movement/ne": {
+      "file": "assets/movement/ne.png",
+      "size": [
+        128,
+        128
+      ],
+      "clockwise_degrees": 300,
+      "rect": [
+        1368,
+        2177,
+        128,
+        128
+      ]
+    },
+    "status/movement_0": {
+      "file": "assets/status/movement_0.png",
+      "size": [
+        256,
+        256
+      ],
+      "rect": [
+        1328,
+        1313,
+        256,
+        256
+      ]
+    },
+    "status/movement_1": {
+      "file": "assets/status/movement_1.png",
+      "size": [
+        256,
+        256
+      ],
+      "rect": [
+        1592,
+        1313,
+        256,
+        256
+      ]
+    },
+    "status/movement_2": {
+      "file": "assets/status/movement_2.png",
+      "size": [
+        256,
+        256
+      ],
+      "rect": [
+        8,
+        1577,
+        256,
+        256
+      ]
+    },
+    "status/movement_3": {
+      "file": "assets/status/movement_3.png",
+      "size": [
+        256,
+        256
+      ],
+      "rect": [
+        272,
+        1577,
+        256,
+        256
+      ]
+    },
+    "status/health_green": {
+      "file": "assets/status/health_green.png",
+      "size": [
+        256,
+        128
+      ],
+      "rect": [
+        1504,
+        2177,
+        256,
+        128
+      ]
+    },
+    "status/health_amber": {
+      "file": "assets/status/health_amber.png",
+      "size": [
+        256,
+        128
+      ],
+      "rect": [
+        1768,
+        2177,
+        256,
+        128
+      ]
+    },
+    "status/health_red": {
+      "file": "assets/status/health_red.png",
+      "size": [
+        256,
+        128
+      ],
+      "rect": [
+        8,
+        2313,
+        256,
+        128
+      ]
+    },
+    "status/health_empty": {
+      "file": "assets/status/health_empty.png",
+      "size": [
+        256,
+        128
+      ],
+      "rect": [
+        272,
+        2313,
+        256,
+        128
+      ]
+    },
+    "status/health_frame": {
+      "file": "assets/status/health_frame.png",
+      "size": [
+        768,
+        168
+      ],
+      "slice_margins": [
+        45,
+        40,
+        45,
+        40
+      ],
+      "rect": [
+        812,
+        1577,
+        768,
+        168
+      ]
+    },
+    "icons/heart": {
+      "file": "assets/icons/heart.png",
+      "size": [
+        268,
+        252
+      ],
+      "rect": [
+        536,
+        1577,
+        268,
+        252
+      ]
+    },
+    "icons/boot": {
+      "file": "assets/icons/boot.png",
+      "size": [
+        306,
+        288
+      ],
+      "rect": [
+        322,
+        1009,
+        306,
+        288
+      ]
+    },
+    "panels/standard": {
+      "file": "assets/panels/standard.png",
+      "size": [
+        890,
+        337
+      ],
+      "slice_margins": [
+        48,
+        48,
+        48,
+        48
+      ],
+      "rect": [
+        1068,
+        639,
+        890,
+        337
+      ]
+    },
+    "panels/decorative": {
+      "file": "assets/panels/decorative.png",
+      "size": [
+        1052,
+        362
+      ],
+      "slice_margins": [
+        130,
+        130,
+        130,
+        130
+      ],
+      "rect": [
+        51,
+        8,
+        1052,
+        362
+      ]
+    },
+    "panels/leather": {
+      "file": "assets/panels/leather.png",
+      "size": [
+        306,
+        296
+      ],
+      "rect": [
+        8,
+        1009,
+        306,
+        296
+      ]
+    },
+    "panels/divider_ornate": {
+      "file": "assets/panels/divider_ornate.png",
+      "size": [
+        1052,
+        362
+      ],
+      "rect": [
+        8,
+        639,
+        1052,
+        362
+      ]
+    },
+    "panels/divider_plain": {
+      "file": "assets/panels/divider_plain.png",
+      "size": [
+        1540,
+        31
+      ],
+      "rect": [
+        8,
+        2449,
+        1540,
+        31
+      ]
+    },
+    "panels/divider_vertical": {
+      "file": "assets/panels/divider_vertical.png",
+      "size": [
+        35,
+        623
+      ],
+      "rect": [
+        8,
+        8,
+        35,
+        623
+      ]
+    }
+  }
+}

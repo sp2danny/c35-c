@@ -31,24 +31,36 @@ public:
 
 	bool Buisy() const;
 
-	void AnimateMovement(const MoveList& ml);
+	void AnimateMovement(const MoveList&, bool);
 
-	void AnimateBattle(const CombatResult& cr);
+	//void AnimateBattle(const CombatResult& cr);
+	void AnimateBattle(Ref<Unit> att, Ref<Unit> def, Dir6 d, const CombatResult& cr);
 
 
 private:
 
+	bool takenext(bool);
+
 	bool buisy = false;
 
 	struct Atom {
+		enum AT { anim, pbsa, sel, cb, ucb, si } at = anim;
 		Pos start;
 		Pos end;
-		Ref<Unit> unit;
+		Ref<Unit> unit, u2;
 		std::string_view name;
 		Dir6 dir;
 	};
 
-	std::vector<Atom> queue;
+	std::deque<Atom> queue;
+	Atom current;
+	float progress;
+
+	HCP hb, he;
+
+	bool cb = false;
+	Ref<Unit> u1, u2;
+	Pos p1, p2;
 
 };
 

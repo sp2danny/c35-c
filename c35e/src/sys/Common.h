@@ -38,6 +38,9 @@ namespace C35
 
 	struct Pos { int x, y; Pos() : x(0), y(0) {} Pos(int x, int y) : x(x), y(y) {} };
 
+	inline bool operator == (Pos p1, Pos p2) { return (p1.x==p2.x) && (p1.y==p2.y); }
+	inline bool operator != (Pos p1, Pos p2) { return (p1.x!=p2.x) || (p1.y!=p2.y); }
+
 	enum Dir6 : int { d6_beg=0, d6_upright=d6_beg, d6_right, d6_downright, d6_downleft, d6_left, d6_upleft, d6_end };
 
 	inline Dir6 other(Dir6 d) { return (Dir6) ( (d+3) % 6 );  }

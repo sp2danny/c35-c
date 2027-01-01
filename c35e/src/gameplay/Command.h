@@ -47,7 +47,7 @@ struct EndTurnCommand {
 struct MoveList
 {
 	Ref<Unit> unit;
-	Pos strart, end;
+	Pos start, end;
 	std::vector<Dir6> path;
 };
 

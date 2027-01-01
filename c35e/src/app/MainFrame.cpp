@@ -10,6 +10,7 @@
 #include "Board.h"
 #include "Player.h"
 #include "MapView.h"
+#include "Conductor.h"
 
 namespace C35
 {
@@ -72,14 +73,14 @@ MainFrame::MainFrame()
 
 	gui.Init();
 
-
-
+	conductor.Init();
 }
 
 MainFrame::~MainFrame()
 {
 	Log::Message(Log::sInfo, "MainFrame shutting down");
 
+	conductor.Clear();
 	gui.Clear();
 	Unit::clear();
 	Unit::clearcache();
@@ -95,6 +96,8 @@ void MainFrame::Display(sf::RenderWindow& rw)
 	players.Display(rw);
 
 	gui.Display(rw);
+
+	conductor.Display(rw);
 
 	auto dur = std::chrono::duration_cast<std::chrono::microseconds>(t3 - t2).count();
 	fps = 1'000'000.0f / (float)dur;
@@ -125,6 +128,7 @@ bool MainFrame::Done() const
 
 void MainFrame::Update([[maybe_unused]] int ms)
 {
+	conductor.Update(ms);
 	gui.Update(ms);
 	players.Update(ms);
 	board.Update(ms);
@@ -163,7 +167,7 @@ bool MainFrame::ParseInput(sf::Event& e)
 
 	bool ate = false;
 
-	ate = ate || gui.ParseInput(e) || players.ParseInput(e) || board.ParseInput(e);
+	ate = ate || conductor.ParseInput(e) || gui.ParseInput(e) || players.ParseInput(e) || board.ParseInput(e);
 
 	return ate;
 }

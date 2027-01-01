@@ -7,7 +7,7 @@
 
 namespace C35 {
 
-struct CombatRound { int attackerHP, defenderHP; };
+enum CombatRound { attW, defW };
 
 struct CombatResult {
     std::vector<CombatRound> rounds;

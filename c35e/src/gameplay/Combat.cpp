@@ -12,12 +12,17 @@ CombatResult CombatSystem::Resolve(int a, int d, int ah, int dh, RNG& rng)
 
 	CombatResult result{{}, ah, dh};
 
+	auto& rr = result.rounds;
+
 	while (ah > 0 && dh > 0) {
-		if (rng.Get(a+d) < a)
+		if (rng.Get(a+d) < a) {
 			--dh;
-		else
+			rr.push_back(attW);
+		} else {
 			--ah;
-		result.rounds.push_back({ah, dh});
+			rr.push_back(defW);
+		}
+		//result.rounds.push_back({ah, dh});
 	}
 
 	result.attackerHP = ah;

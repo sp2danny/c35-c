@@ -5,6 +5,7 @@
 #include "Hexagon.h"
 #include "DLog.h"
 #include "MapView.h"
+#include "Conductor.h"
 
 namespace C35 {
 
@@ -69,17 +70,28 @@ CommandResult GameEngine::iExecute(MoveDirectCommand command)
 		u->stats.mr -= mc;
 
 	src->RemU(u);
-	trg->AddU(u);
+	//trg->AddU(u);
 
+	bool sel = false;
 	if (gui.Selected() == u)
 	{
+		sel = true;
 		src->handled = false;
-		trg->handled = true;
+		//trg->handled = true;
 	}
 
 	u->x = trg->x;
 	u->y = trg->y;
 	u->at = trg;
+
+	{
+		MoveList ml;
+		ml.unit = u;
+		ml.start = src->pos();
+		ml.end = trg->pos();
+		ml.path.push_back(command.dir);
+		conductor.AnimateMovement(ml, sel);
+	}
 
 	return
 		{
@@ -163,6 +175,9 @@ CommandResult GameEngine::iExecute(AttackCommand command)
 		defender->at->RemU(defender);
 		defender->dead = true;
 	}
+
+
+	conductor.AnimateBattle(attacker, defender, command.dir, res);
 
 
 	return {true, "", res};

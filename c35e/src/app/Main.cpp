@@ -7,6 +7,8 @@
 #include "FrameSystem.h"
 #include "FrameForwards.h"
 #include "DLog.h"
+#include "Button.h"
+#include "Atlas.h"
 
 namespace C35
 {
@@ -34,6 +36,13 @@ private:
 	sf::Font   font;
 	sf::Text   text;
 
+	Button go;
+	Atlas atl;
+
+	bool ena = true;
+
+	float del = 0.f;
+
 
 	void SetH();
 };
@@ -55,6 +64,13 @@ void C35::Intro::SetH()
 C35::Intro::Intro()
 	: text(font)
 {
+	//	void Create(Atlas&, std::string_view, std::string_view, int, int, float);
+
+	atl.LoadJson("img/gui/atlas.json");
+	atl.LoadAtlas("img/gui/atlas.png");
+
+	go.Create(atl, "rectangular", "attack", 120, 80, 0.8f);
+	go.SetPosition(WW-140, HH-100);
 
 	bool ok = font.openFromFile("img/cinzel.ttf");
 	if (ok)
@@ -117,6 +133,7 @@ void C35::Intro::Display(sf::RenderWindow& window)
 	text.setPosition({252, 21});
 	window.draw(text);
 
+	go.Display(window);
 
 }
 
@@ -128,22 +145,42 @@ bool C35::Intro::Done() const
 void C35::Intro::Update(int ms)
 {
 	horsie.Update(ms);
-}
+	go.Update(ms);
 
-bool C35::Intro::ParseInput(sf::Event& e)
-{
-	if (const auto* keyPressed = e.getIf<sf::Event::KeyPressed>())
-    {
-		/**/ if (keyPressed->code == sf::Keyboard::Key::Escape)
-			wantquit = true;
-		else if (keyPressed->code == sf::Keyboard::Key::Enter)
-			SetH();
-		else if (keyPressed->code == sf::Keyboard::Key::Space)
-		{
+	if (del > 0.f)
+	{
+		del -= ms / 1000.f;
+		if (del < 0.f) {
 			Log::Message(Log::sInfo, "intro done");
 			Push(MakeMainFrame());
 		}
 	}
+}
+
+bool C35::Intro::ParseInput(sf::Event& e)
+{
+	auto res = go.ParseInputAlt(e);
+
+	bool want_next = res.clicked;
+
+	if (const auto* keyPressed = e.getIf<sf::Event::KeyPressed>())
+    {
+		/**/ if (keyPressed->code == sf::Keyboard::Key::Escape)
+			wantquit = true;
+		else if (keyPressed->code == sf::Keyboard::Key::D)
+			go.Enabled(ena = !ena);
+		else if (keyPressed->code == sf::Keyboard::Key::Enter)
+			SetH();
+		else if (keyPressed->code == sf::Keyboard::Key::Space)
+			want_next = true;
+
+	}
+
+	if (want_next) {
+		go.Press();
+		del = 0.45f;
+	}
+
 	return false;
 }
 
@@ -156,7 +193,7 @@ void Main([[maybe_unused]] const C35::StrVec& args)
 	if (!args.empty())
 		C35::Log::setFile(args[0], C35::Log::sInfo);
 
-	C35::Log::Message(C35::Log::sInfo, "Program start");
+	C35::Log::Message(C35::Log::sInfo, "Program start c35e");
 
 	srand((unsigned int)time(0));
 

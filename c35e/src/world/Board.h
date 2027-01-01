@@ -24,6 +24,7 @@ public:
 	std::vector<HexCore> map;
 
 	NOP  <HexCore> At(int, int);
+	NOP  <HexCore> At(Pos p) { return At(p.x, p.y); }
 	NOPC <HexCore> At(int x, int y) const { return const_cast<Board*>(this)->At(x, y); }
 	NOP  <HexCore> Pix(int, int);
 
