@@ -2,6 +2,7 @@
 #include "pch.hpp"
 
 #include "MapView.h"
+
 #include "DLog.h"
 #include "Board.h"
 #include "Command.h"
@@ -11,6 +12,7 @@
 #include "Atlas.h"
 #include "Common.h"
 #include "Panel.h"
+#include "Sound.h"
 
 struct C35::MapView::Data
 {
@@ -39,6 +41,8 @@ struct C35::MapView::Data
 
 	Button endTurn;
 
+	Sound sound;
+
 };
 
 C35::MapView::MapView() = default;
@@ -50,6 +54,8 @@ constexpr float pi2 = 2 * 3.1415926536;
 void C35::MapView::Init()
 {
 	data = std::make_unique<Data>();
+
+	data->sound.Load("snd/press.mp3");
 
 	data->atlas.LoadJson("img/gui/atlas.json");
 	data->atlas.LoadAtlas("img/gui/atlas.png");
@@ -342,6 +348,9 @@ bool C35::MapView::ParseInput(sf::Event& e)
 
 		if (u && kd < d6_end)
 		{
+			data->sound.Play("snd/press.mp3");
+
+
 			FlexCommand fc{u, kd};
 
 			Log::Message(Log::sInfo, "issued flex command");

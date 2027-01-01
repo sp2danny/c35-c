@@ -43,5 +43,6 @@
 #include <SFML/Graphics/Text.hpp>
 #include <SFML/Window.hpp>
 #include <SFML/Window/Event.hpp>
+#include <SFML/Audio.hpp>
 
 
