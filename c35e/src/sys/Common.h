@@ -21,10 +21,7 @@ namespace C35
 	inline int HH;
 	inline const int MRG = 60;
 
-	//extern float offs_x, offs_y;
-
 	typedef std::vector<std::string> StrVec;
-	//typedef std::vector<int> IdList;
 
 	// non owning pointer
 	template<typename T>
@@ -52,13 +49,6 @@ namespace C35
 
 	inline Dir6 CW  (Dir6 d) { return (Dir6)(((int)d + 1) % 6); }
 	inline Dir6 CCW (Dir6 d) { return (Dir6)(((int)d + 5) % 6); }
-
-	struct Hexagon;
-	struct HexCore;
-
-	//struct Player;
-	//struct Unit;
-	//struct City;
 
 	typedef unsigned char UC;
 

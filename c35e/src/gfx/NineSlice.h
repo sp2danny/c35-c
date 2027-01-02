@@ -17,7 +17,6 @@ public:
 	~NineSlice();
 
 	void LoadImage(sf::Image);
-	//void LoadImage(alib::CIS);
 	void LoadImage(std::string_view);
 
 	void SetSlice(Atlas::Slice);
@@ -29,7 +28,7 @@ private:
 
 	// margins
 	[[maybe_unused]]
-	int top,left,right,bottom;
+	int left,top,right,bottom;
 
 	sf::Image img;
 

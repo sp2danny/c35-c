@@ -176,8 +176,10 @@ void C35::Unit::set(std::string_view anim, short dir)
 	refl = iter->second.Refl(anim, dir, owner ? owner->color : 0);
 }
 
+#define ALL MakeWarrior(), MakeWorker(), MakeSettler(), MakePikeman(), MakeHorseman(), MakeArcher(), MakeArmy()
+
 namespace C35 {
-	void MakeWarrior(), MakeWorker(), MakeSettler(), MakePikeman(), MakeHorseman(), MakeArcher();
+	void ALL;
 	void AddA(UnitType& ut, AbilityType type)
 	{
 		ut.available.insert(type);
@@ -186,7 +188,7 @@ namespace C35 {
 
 void C35::MakeUnits()
 {
-	MakeWarrior(), MakeWorker(), MakeSettler(), MakePikeman(), MakeHorseman(), MakeArcher();
+	ALL;
 }
 
 void CombatUnit(C35::UnitType& ut)
@@ -194,6 +196,17 @@ void CombatUnit(C35::UnitType& ut)
 	AddA(ut, C35::AbilityType::Move);
 	AddA(ut, C35::AbilityType::Attack);
 	AddA(ut, C35::AbilityType::Fortify);
+}
+
+void C35::MakeArmy()
+{
+	int       id = UnitType::create();
+	UnitType& ut = *UnitType::lookup(id);
+
+	ut.name()  = "Army";
+	ut.primary = UnitType::off;
+	ut.base    = {4, 3, 9, 11};
+	CombatUnit(ut);
 }
 
 void C35::MakeArcher()

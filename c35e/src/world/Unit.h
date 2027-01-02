@@ -13,6 +13,10 @@
 namespace C35
 {
 
+enum class AbilityType { Move, Attack, Fortify, Found, Work };
+
+extern std::string_view ActionName(AbilityType type)
+
 struct UnitType : RepositoryBase<UnitType>
 {
 	enum { none, off, def } primary;

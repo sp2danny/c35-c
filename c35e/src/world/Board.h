@@ -35,8 +35,6 @@ public:
 	void Instance();
 	void Display(sf::RenderWindow&) override;
 
-	//Ref<Unit> Spawn(std::string_view, Ref<Player>, Pos);
-
 	void Update(int) override;
 
 	bool ParseInput(sf::Event&) override;

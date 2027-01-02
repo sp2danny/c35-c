@@ -3,6 +3,8 @@
 
 #include "MapView.h"
 
+#include <alib.hpp>
+
 #include "DLog.h"
 #include "Board.h"
 #include "Command.h"
@@ -15,6 +17,7 @@
 #include "Sound.h"
 #include "Forwards.h"
 #include "Panel.h"
+#include "Unit.h"
 
 struct C35::MapView::Data
 {
@@ -25,7 +28,6 @@ struct C35::MapView::Data
 	alib::CIS  box;
 	alib::BA   circ;
 	alib::Refl boxr, circr;
-	//alib::Refl dbg_box;
 	int        bw, bh;
 
 	struct MoveBox {
@@ -52,11 +54,17 @@ struct C35::MapView::Data
 	sf::Image movement[4];
 
 	sf::Image health_back;
-	sf::Image health_dot_r;
-	sf::Image health_dot_g;
-	sf::Image health_dot_e;
+
+	struct H3
+	{
+		sf::Image dot_r, dot_g, dot_e;
+	};
+
+	H3 h_norm, h_small;
 
 	NineSlice healt_back_9;
+
+	sf::Image att, def;
 
 };
 
@@ -80,6 +88,8 @@ void C35::MapView::Init()
 	data->atlas.LoadAtlas("img/gui/atlas/next_turn.json", "img/gui/atlas/next_turn.png");
 	data->atlas.LoadAtlas("img/gui/atlas/panel.json",     "img/gui/atlas/panel.png");
 	data->atlas.LoadAtlas("img/gui/atlas/status.json",    "img/gui/atlas/status.png");
+	data->atlas.LoadAtlas("img/gui/atlas/combat.json",    "img/gui/atlas/combat.png");
+	data->atlas.LoadAtlas("img/gui/atlas/hsmall.json",    "img/gui/atlas/hsmall.png");
 
 	data->moveBox.dirBtns[ d6_upright   ].Create(data->atlas, "round", "movement/ne", 44, 44, 1.f);
 	data->moveBox.dirBtns[ d6_right     ].Create(data->atlas, "round", "movement/e",  44, 44, 1.f);
@@ -94,12 +104,21 @@ void C35::MapView::Init()
 	data->movement[3] = data->atlas.Get("status/movement_3");
 
 	data->health_back   = data->atlas.Get("status/health_frame");
-	data->health_dot_r  = data->atlas.Get("status/health_red");
-	data->health_dot_g  = data->atlas.Get("status/health_green");
-	data->health_dot_e  = data->atlas.Get("status/health_empty");
+
+	data->h_norm.dot_r  = data->atlas.Get("status/health_red");
+	data->h_norm.dot_g  = data->atlas.Get("status/health_green");
+	data->h_norm.dot_e  = data->atlas.Get("status/health_empty");
+
+	data->h_small.dot_r  = data->atlas.Get("status/health_small_red");
+	data->h_small.dot_g  = data->atlas.Get("status/health_small_green");
+	data->h_small.dot_e  = data->atlas.Get("status/health_small_empty");
 
 	data->healt_back_9.LoadImage(data->health_back);
 	data->healt_back_9.SetSlice(data->atlas.GetSlice("status/health_frame"));
+
+	data->att = data->atlas.Get("status/attack");
+	data->def = data->atlas.Get("status/defense");
+
 
 	data->endTurn.Create(data->atlas, "round", "actions/next_turn", 66, 66, 1.f);
 	data->wake.Create(data->atlas, "round", "actions/wake", 44, 44, 1.f);
@@ -155,6 +174,16 @@ void C35::MapView::Display(sf::RenderWindow& rw)
 {
 	if (!data) return;
 
+	auto DrawImage = [&](auto& i, sf::Vector2f p) -> void
+	{
+		sf::Vector2u sz = i.getSize();
+		sf::Texture tex(sz);
+		tex.update(i);
+		sf::Sprite spr(tex);
+		spr.setPosition(p);
+		rw.draw(spr);
+	};
+
 	if (selected)
 	{
 		auto hex = selected->at;
@@ -198,22 +227,6 @@ void C35::MapView::Display(sf::RenderWindow& rw)
 		data->text.setPosition({WW - data->bw + data->bw / 2.0f - tw / 2.0f, HH - data->bh + 14.0f});
 		rw.draw(data->text);
 
-		/*
-		std::string stats = std::to_string(u.stats.a)  + "." + std::to_string(u.stats.d) + " "
-		                  + std::to_string(u.stats.hr) + "/" + std::to_string(u.stats.h) + " "
-		                  + std::to_string(u.stats.mr) + "/" + std::to_string(u.stats.m);
-
-		data->text.setString(stats);
-		data->text.setCharacterSize(16);
-		data->text.setStyle(0);
-		data->text.setFillColor(antique_gold);
-		bnds = data->text.getLocalBounds();
-		tw   = (int)bnds.size.x;
-
-		data->text.setPosition({WW - data->bw + data->bw / 2.0f - tw / 2.0f, HH - data->bh + 35.0f});
-		rw.draw(data->text);
-		*/
-
 		int mv_max = u.stats.m;
 		int mv_rem = u.stats.mr;
 
@@ -226,20 +239,10 @@ void C35::MapView::Display(sf::RenderWindow& rw)
 		{
 			if (mv_max <= 0) break;
 
-			sf::Texture tex(sf::Vector2u(20, 20));
-
-			if (mv_rem >= 3)
-				tex.update(data->movement[3]);
-			else if (mv_rem == 2)
-				tex.update(data->movement[2]);
-			else if (mv_rem == 1)
-				tex.update(data->movement[1]);
-			else if (mv_rem <= 0)
-				tex.update(data->movement[0]);
-
-			sf::Sprite spr(tex);
-			spr.setPosition({x,y});
-			rw.draw(spr);
+			/**/ if (mv_rem >= 3) DrawImage(data->movement[3], {x,y});
+			else if (mv_rem == 2) DrawImage(data->movement[2], {x,y});
+			else if (mv_rem == 1) DrawImage(data->movement[1], {x,y});
+			else if (mv_rem <= 0) DrawImage(data->movement[0], {x,y});
 
 			mv_rem -= 3;
 			mv_max -= 3;
@@ -254,32 +257,53 @@ void C35::MapView::Display(sf::RenderWindow& rw)
 			x = WW - data->bw + data->bw/2 + 0.f;
 			y = HH - data->bh + 46.f;
 
-			{
-				sf::RenderTexture s9 = data->healt_back_9.generate( 8 + hp_max*13 , 18);
+			bool sml = hp_max >= 9;
 
-				sf::Sprite spr{s9.getTexture()};
-				spr.setPosition({x,y});
-				rw.draw(spr);
+			{
+				sf::RenderTexture s9 = data->healt_back_9.generate( 8 + hp_max*(sml?6:13) , 18);
+
+				auto&& rt = s9.getTexture();
+				DrawImage(rt, {x,y});
 			}
 
-			sf::Texture tex(sf::Vector2u(12, 10));
+			auto& hh = sml ? data->h_small : data->h_norm;
 
 			x += 5.f; y += 4.f;
 			for (int i=0; i<hp_max; ++i)
 			{
-				if (i>hp_cur)
-					tex.update(data->health_dot_e);
-				else if (hp_cur <= 1)
-					tex.update(data->health_dot_r);
+				if (i>=hp_cur)
+					DrawImage(hh.dot_e, {x,y});
+				else if (hp_cur <= (sml?2:1) )
+					DrawImage(hh.dot_r, {x,y});
 				else
-					tex.update(data->health_dot_g);
-
-				sf::Sprite spr(tex);
-				spr.setPosition({x,y});
-				rw.draw(spr);
-				x += 13.f;
+					DrawImage(hh.dot_g, {x,y});
+				x += sml ? 6.f : 13.f;
 			}
 		}
+
+		{
+			int a = u.stats.a, d = u.stats.d;
+
+			x = WW - data->bw + data->bw/2 - 50.f;
+			y = HH - data->bh + 75.f;
+
+			if (a) {
+				DrawImage(data->att, {x,y});
+				data->text.setString( std::to_string(a) );
+				data->text.setPosition({x+30, y});
+				rw.draw(data->text);
+			}
+
+			x += 60;
+
+			if (d) {
+				DrawImage(data->def, {x,y});
+				data->text.setString( std::to_string(d) );
+				data->text.setPosition({x+30, y});
+				rw.draw(data->text);
+			}
+		}
+
 	}
 
 	#ifndef NDEBUG
@@ -359,7 +383,7 @@ bool C35::MapView::ParseInput(sf::Event& e)
 
 	bool cb = conductor.Buisy();
 
-	/* */
+
 	for (Dir6 d = Dir6::d6_beg; d != d6_end; ++d)
 	{
 		auto res = data->moveBox.dirBtns[d].ParseInputAlt(e);
@@ -381,14 +405,22 @@ bool C35::MapView::ParseInput(sf::Event& e)
 		}
 
 	}
-	/* */
 
 	[[maybe_unused]]
 	int mx, my;
 
-	[[maybe_unused]]
-	const auto* mouseMoved = e.getIf<sf::Event::MouseMoved>();
-	const auto* mousePressed = e.getIf<sf::Event::MouseButtonPressed>();
+	[[maybe_unused]] const auto* mouseMoved = e.getIf<sf::Event::MouseMoved>();
+	[[maybe_unused]] const auto* mousePressed = e.getIf<sf::Event::MouseButtonPressed>();
+	[[maybe_unused]] const auto* keyPressed = e.getIf<sf::Event::KeyPressed>();
+
+	if (selected && keyPressed && !cb)
+	{
+		Unit&u = *selected;
+		if (keyPressed->scancode == sf::Keyboard::Scancode::Q) u.stats.hr -= 1;
+		if (keyPressed->scancode == sf::Keyboard::Scancode::W) u.stats.hr += 1;
+		if (keyPressed->scancode == sf::Keyboard::Scancode::A) u.stats.h  -= 1;
+		if (keyPressed->scancode == sf::Keyboard::Scancode::S) u.stats.h  += 1;
+	}
 
 	data->wake.ParseInputAlt(e);
 

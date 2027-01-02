@@ -75,6 +75,9 @@ MainFrame::MainFrame()
 	p1->Spawn("Horseman", {5,5});
 	p1->Spawn("Horseman", {5,5});
 	p1->Spawn("Horseman", {5,5});
+	//p1->Spawn("Archer", {5,5});
+	p1->Spawn("Pikeman",  {7,5});
+	p1->Spawn("Army",  {9,5});
 
 	p2->Spawn("Warrior", {6,6});
 	p2->Spawn("Pikeman", {7,6});
