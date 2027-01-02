@@ -56,9 +56,14 @@ MainFrame::MainFrame()
 
 	players.Init();
 
-	auto p1 = Player::Make(100, true, "Player One");
+	auto x = 255 / 7;
+
+	auto p1 = Player::Make(0, true, "Player 1");
 	p1->spawnBonus = 1;
-	auto p2 = Player::Make(200, false, "Player Two");
+	auto p2 = Player::Make(x, false, "Player 2");
+
+	for (int i=2; i<7; ++i)
+		Player::Make(x*i, false, "Player " + std::to_string(i+1));
 
 	players.atTurn = p1;
 
@@ -74,6 +79,12 @@ MainFrame::MainFrame()
 	p2->Spawn("Warrior", {6,6});
 	p2->Spawn("Pikeman", {7,6});
 	p2->Spawn("Pikeman", {7,6});
+
+	int i = 7;
+	for (auto p : Player::All())
+	{
+		p->Spawn("Settler", {8,++i});
+	}
 
 	gui.Init();
 

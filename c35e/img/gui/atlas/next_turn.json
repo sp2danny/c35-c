@@ -1,0 +1,22 @@
+{
+  "atlas": "C35_NextTurn_44_Atlas.png",
+  "size": [
+    48,
+    48
+  ],
+  "assets": {
+    "actions/next_turn": {
+      "rect": [
+        2,
+        2,
+        44,
+        44
+      ],
+      "file": "next_turn.png"
+    }
+  },
+  "anchor": [
+    22,
+    22
+  ]
+}

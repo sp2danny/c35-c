@@ -68,6 +68,7 @@ struct Players : DisplayObject
 private:
 
 	alib::CIS playerDot;
+	alib::CIS playerDotActive;
 
 };
 

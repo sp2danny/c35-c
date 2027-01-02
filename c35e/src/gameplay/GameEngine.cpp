@@ -155,7 +155,7 @@ auto C35::GameEngine::iExecute(AttackCommand command)
 	Ref<Unit> defender;
 	int score = -1;
 	for (auto unit : target->units) {
-		if (!unit || !unit->owner || unit->owner == attacker->owner || !unit->stats.hr) continue;
+		if (!unit || !unit->owner || unit->owner == attacker->owner || unit->dead) continue;
 		int candidate = unit->stats.d + unit->stats.hr;
 		if (candidate > score) { defender = unit; score = candidate; }
 	}

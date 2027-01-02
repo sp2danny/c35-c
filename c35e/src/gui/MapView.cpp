@@ -13,6 +13,8 @@
 #include "Common.h"
 #include "Panel.h"
 #include "Sound.h"
+#include "Forwards.h"
+#include "Panel.h"
 
 struct C35::MapView::Data
 {
@@ -20,14 +22,15 @@ struct C35::MapView::Data
 
 	sf::Font   font;
 	sf::Text   text;
-	alib::CIS  box, circ;
+	alib::CIS  box;
+	alib::BA   circ;
 	alib::Refl boxr, circr;
-	alib::Refl dbg_box;
+	//alib::Refl dbg_box;
 	int        bw, bh;
 
 	struct MoveBox {
 
-		alib::CIS dirs[6];
+		Button dirBtns[6];
 		sf::Vector2f cl;
 		sf::Vector2f bp[6];
 		bool hl[6] = {0};
@@ -39,9 +42,21 @@ struct C35::MapView::Data
 
 	Atlas atlas;
 
+	Atlas atl2;
+
 	Button endTurn;
+	Button wake;
 
 	Sound sound;
+
+	sf::Image movement[4];
+
+	sf::Image health_back;
+	sf::Image health_dot_r;
+	sf::Image health_dot_g;
+	sf::Image health_dot_e;
+
+	NineSlice healt_back_9;
 
 };
 
@@ -57,19 +72,37 @@ void C35::MapView::Init()
 
 	data->sound.Load("snd/press.mp3");
 
-	data->atlas.LoadJson("img/gui/atlas.json");
-	data->atlas.LoadAtlas("img/gui/atlas.png");
+	data->atlas.LoadAtlas("img/gui/atlas.json", "img/gui/atlas.png");
 
-	data->moveBox.dirs[ d6_upright   ].Load( "img/gui/btn_ur.png" );
-	data->moveBox.dirs[ d6_right     ].Load( "img/gui/btn_r.png"  );
-	data->moveBox.dirs[ d6_downright ].Load( "img/gui/btn_dr.png" );
-	data->moveBox.dirs[ d6_downleft  ].Load( "img/gui/btn_dl.png" );
-	data->moveBox.dirs[ d6_left      ].Load( "img/gui/btn_l.png"  );
-	data->moveBox.dirs[ d6_upleft    ].Load( "img/gui/btn_ul.png" );
+	data->atlas.LoadAtlas("img/gui/atlas/btn.json",       "img/gui/atlas/btn.png");
+	data->atlas.LoadAtlas("img/gui/atlas/arrow.json",     "img/gui/atlas/arrow.png");
+	data->atlas.LoadAtlas("img/gui/atlas/actions.json",   "img/gui/atlas/actions.png");
+	data->atlas.LoadAtlas("img/gui/atlas/next_turn.json", "img/gui/atlas/next_turn.png");
+	data->atlas.LoadAtlas("img/gui/atlas/panel.json",     "img/gui/atlas/panel.png");
+	data->atlas.LoadAtlas("img/gui/atlas/status.json",    "img/gui/atlas/status.png");
 
-	// gui->moveBox.dirs[d6_right].LoadImage( atl.Get("movement/e") );
+	data->moveBox.dirBtns[ d6_upright   ].Create(data->atlas, "round", "movement/ne", 44, 44, 1.f);
+	data->moveBox.dirBtns[ d6_right     ].Create(data->atlas, "round", "movement/e",  44, 44, 1.f);
+	data->moveBox.dirBtns[ d6_downright ].Create(data->atlas, "round", "movement/se", 44, 44, 1.f);
+	data->moveBox.dirBtns[ d6_downleft  ].Create(data->atlas, "round", "movement/sw", 44, 44, 1.f);
+	data->moveBox.dirBtns[ d6_left      ].Create(data->atlas, "round", "movement/w",  44, 44, 1.f);
+	data->moveBox.dirBtns[ d6_upleft    ].Create(data->atlas, "round", "movement/nw", 44, 44, 1.f);
 
-	data->endTurn.Create(data->atlas, "round", "icons/skip", 45, 40, 0.25f);
+	data->movement[0] = data->atlas.Get("status/movement_0");
+	data->movement[1] = data->atlas.Get("status/movement_1");
+	data->movement[2] = data->atlas.Get("status/movement_2");
+	data->movement[3] = data->atlas.Get("status/movement_3");
+
+	data->health_back   = data->atlas.Get("status/health_frame");
+	data->health_dot_r  = data->atlas.Get("status/health_red");
+	data->health_dot_g  = data->atlas.Get("status/health_green");
+	data->health_dot_e  = data->atlas.Get("status/health_empty");
+
+	data->healt_back_9.LoadImage(data->health_back);
+	data->healt_back_9.SetSlice(data->atlas.GetSlice("status/health_frame"));
+
+	data->endTurn.Create(data->atlas, "round", "actions/next_turn", 66, 66, 1.f);
+	data->wake.Create(data->atlas, "round", "actions/wake", 44, 44, 1.f);
 
 	data->moveBox.bsz = 56;
 
@@ -84,40 +117,31 @@ void C35::MapView::Init()
 	data->moveBox.cl.x = WW * 0.50;
 	data->moveBox.cl.y = HH * 0.80;
 
+	data->wake.SetPosition(data->moveBox.cl.x, data->moveBox.cl.y);
+
 	for (Dir6 d = Dir6::d6_beg; d != d6_end; ++d)
 	{
 		float a = angles[d];
-		data->moveBox.bp[d].x = data->moveBox.cl.x + 45.0f * std::cos(a);
-		data->moveBox.bp[d].y = data->moveBox.cl.y - 45.0f * std::sin(a);
+		auto x = data->moveBox.bp[d].x = data->moveBox.cl.x + 45.0f * std::cos(a);
+		auto y = data->moveBox.bp[d].y = data->moveBox.cl.y - 45.0f * std::sin(a);
+		data->moveBox.dirBtns[d].SetPosition(x,y);
 	}
 
 	bool ok = data->font.openFromFile("img/cinzel.ttf");
 	if (ok)
 		data->text = sf::Text{data->font, " "};
 
-	data->box.LoadBMP("img/gui/uib.bmp", {255, 0, 255}, 0, 0);
-	data->box.Instance(0);
-	data->boxr = data->box.Refl(0);
-	data->bw   = data->box.Width();
-	data->bh   = data->box.Height();
-	data->boxr.setPosition({(float)WW - data->bw, (float)HH - data->bh});
-
+	data->bw   = 290;
+	data->bh   = 140;
 
 	data->pbox.Create(data->atlas, "panels/decorative", data->bw, data->bh);
 	data->pbox.Position() = {WW - data->bw, HH - data->bh};
 
 	data->endTurn.SetPosition(WW - data->bw + 15, HH - data->bh + 15);
 
-	#ifndef NDEBUG
-
-	data->dbg_box = data->box.Refl(0);
-	data->dbg_box.setPosition({(float)WW - data->bw, (float)HH - 2*data->bh});
-
-	#endif
-
 	data->box.UnloadBase();
 
-	data->circ.LoadBMP("img/gui/circ_g.bmp", {255, 0, 255}, {0,255,0}, 33, 21);
+	data->circ.Load("img/gui/unit_selected.ba");
 	data->circr = data->circ.Refl(0);
 
 }
@@ -131,88 +155,8 @@ void C35::MapView::Display(sf::RenderWindow& rw)
 {
 	if (!data) return;
 
-	data->pbox.Display(rw);
-
-	//rw.draw(data->boxr);
-
-	float HH = rw.getSize().y;
-	float WW = rw.getSize().x;
-
-	bool cb = conductor.Buisy();
-
 	if (selected)
 	{
-
-		Unit& u = *selected;
-
-		if (u.canMove() && !cb) {
-
-			for (Dir6 d = Dir6::d6_beg; d != d6_end; ++d)
-			{
-				auto r = data->moveBox.dirs[d].Refl(0);
-				r.setPosition(data->moveBox.bp[d]);
-
-				if (data->moveBox.hl[d]) // highlight
-				{
-					rw.draw(r);
-					rw.draw(r, sf::BlendAdd);
-				}
-				else
-				{
-					rw.draw(r);
-				}
-			}
-		}
-
-		data->text.setString(u.name());
-		data->text.setCharacterSize(18);
-		data->text.setStyle(sf::Text::Bold);
-		data->text.setFillColor(sf::Color::Black);
-		auto bnds = data->text.getLocalBounds();
-		int  tw   = (int)bnds.size.x;
-
-		data->text.setPosition({WW - data->bw + data->bw / 2.0f - tw / 2.0f, HH - data->bh + 12.0f});
-		rw.draw(data->text);
-
-		std::string stats = std::to_string(u.stats.a)  + "." + std::to_string(u.stats.d) + " "
-		                  + std::to_string(u.stats.hr) + "/" + std::to_string(u.stats.h) + " "
-		                  + std::to_string(u.stats.mr) + "/" + std::to_string(u.stats.m);
-
-		data->text.setString(stats);
-		data->text.setCharacterSize(14);
-		data->text.setStyle(0);
-		data->text.setFillColor(sf::Color::Black);
-		bnds = data->text.getLocalBounds();
-		tw   = (int)bnds.size.x;
-
-		data->text.setPosition({WW - data->bw + data->bw / 2.0f - tw / 2.0f, HH - data->bh + 30.0f});
-		rw.draw(data->text);
-
-		#ifndef NDEBUG
-
-		rw.draw(data->dbg_box);
-
-		auto tail = Log::Tail(Log::sInfo /*Debug*/, 6);
-
-		int i = 0;
-		int xx = WW - data->bw + 36;
-		int yy = HH - 2*data->bh + 14;
-		int dy = data->bh / 8;
-		for (auto s : tail)
-		{
-
-			data->text.setString(s);
-			data->text.setCharacterSize(14);
-			data->text.setStyle(0);
-			data->text.setFillColor(sf::Color::Black);
-			data->text.setPosition({(float)xx, (float)yy + i++*dy});
-
-			rw.draw(data->text);
-
-		}
-
-		#endif
-
 		auto hex = selected->at;
 		if (hex && !conductor.Buisy())
 		{
@@ -224,24 +168,150 @@ void C35::MapView::Display(sf::RenderWindow& rw)
 			r.setPosition(pos);
 			rw.draw(r);
 		}
-
-		// int n = 0;
-		/*for (auto&& a : actionGroupUnit)
-		{
-			if (show.unitaction && a->enabled && a->visible) rw.draw(a->refl);
-			// auto r = a->button.Refl(0, 0);
-			// r.setPosition((float)a->x, (float)a->y);
-			// rw.draw(r);
-		}*/
 	}
 
+	data->pbox.Position() = {WW - data->bw, HH - data->bh};
+	data->pbox.Display(rw);
+
+	#ifndef NDEBUG
+	data->pbox.Position() = {WW - data->bw, HH - 2*data->bh - 25};
+	data->pbox.Display(rw);
+	#endif
+
+	for (Dir6 d = Dir6::d6_beg; d != d6_end; ++d)
+		data->moveBox.dirBtns[d].Display(rw);
+
+	data->wake.Display(rw);
+
+	if (selected)
+	{
+		Unit& u = *selected;
+
+		data->text.setString(u.name());
+		data->text.setCharacterSize(20);
+		data->text.setStyle(sf::Text::Bold);
+		data->text.setFillColor(antique_gold);
+		data->text.setOutlineColor(charcoal);
+		auto bnds = data->text.getLocalBounds();
+		int  tw   = (int)bnds.size.x;
+
+		data->text.setPosition({WW - data->bw + data->bw / 2.0f - tw / 2.0f, HH - data->bh + 14.0f});
+		rw.draw(data->text);
+
+		/*
+		std::string stats = std::to_string(u.stats.a)  + "." + std::to_string(u.stats.d) + " "
+		                  + std::to_string(u.stats.hr) + "/" + std::to_string(u.stats.h) + " "
+		                  + std::to_string(u.stats.mr) + "/" + std::to_string(u.stats.m);
+
+		data->text.setString(stats);
+		data->text.setCharacterSize(16);
+		data->text.setStyle(0);
+		data->text.setFillColor(antique_gold);
+		bnds = data->text.getLocalBounds();
+		tw   = (int)bnds.size.x;
+
+		data->text.setPosition({WW - data->bw + data->bw / 2.0f - tw / 2.0f, HH - data->bh + 35.0f});
+		rw.draw(data->text);
+		*/
+
+		int mv_max = u.stats.m;
+		int mv_rem = u.stats.mr;
+
+		float x = WW - data->bw + data->bw/2 - 5.f;
+		float y = HH - data->bh + 44.f;
+
+		x -= 23.f * ((mv_max/3) + ((mv_max%3)?1:0));
+
+		while (true)
+		{
+			if (mv_max <= 0) break;
+
+			sf::Texture tex(sf::Vector2u(20, 20));
+
+			if (mv_rem >= 3)
+				tex.update(data->movement[3]);
+			else if (mv_rem == 2)
+				tex.update(data->movement[2]);
+			else if (mv_rem == 1)
+				tex.update(data->movement[1]);
+			else if (mv_rem <= 0)
+				tex.update(data->movement[0]);
+
+			sf::Sprite spr(tex);
+			spr.setPosition({x,y});
+			rw.draw(spr);
+
+			mv_rem -= 3;
+			mv_max -= 3;
+			x += 23.f;
+
+		}
+
+		{			
+			int hp_cur = u.stats.hr;
+			int hp_max = u.stats.h;
+
+			x = WW - data->bw + data->bw/2 + 0.f;
+			y = HH - data->bh + 46.f;
+
+			{
+				sf::RenderTexture s9 = data->healt_back_9.generate( 8 + hp_max*13 , 18);
+
+				sf::Sprite spr{s9.getTexture()};
+				spr.setPosition({x,y});
+				rw.draw(spr);
+			}
+
+			sf::Texture tex(sf::Vector2u(12, 10));
+
+			x += 5.f; y += 4.f;
+			for (int i=0; i<hp_max; ++i)
+			{
+				if (i>hp_cur)
+					tex.update(data->health_dot_e);
+				else if (hp_cur <= 1)
+					tex.update(data->health_dot_r);
+				else
+					tex.update(data->health_dot_g);
+
+				sf::Sprite spr(tex);
+				spr.setPosition({x,y});
+				rw.draw(spr);
+				x += 13.f;
+			}
+		}
+	}
+
+	#ifndef NDEBUG
+
+	auto tail = Log::Tail(Log::sInfo /*Debug*/, 6);
+
+	int i = 0;
+	int xx = WW - data->bw + 36;
+	int yy = HH - 2*data->bh - 10;
+	int dy = data->bh / 8;
+	for (auto s : tail)
+	{
+
+		data->text.setString(s);
+		data->text.setCharacterSize(14);
+		data->text.setStyle(0);
+		data->text.setFillColor(antique_gold);
+		data->text.setPosition({(float)xx, (float)yy + i++*dy});
+
+		rw.draw(data->text);
+
+	}
+
+	#endif
+
 	data->endTurn.Display(rw);
-
-
 }
 
 void C35::MapView::Update(int ms)
 {
+	bool cb = conductor.Buisy();
+
 	if (selected)
 	{
 		if (selected->dead)
@@ -253,12 +323,20 @@ void C35::MapView::Update(int ms)
 		auto p = selected->owner;
 		if (p) {
 			UC col = p->color;
-			if (data)
-				data->circr = data->circ.Refl(col);
+			data->circr.ContinueWith(data->circ.Refl(col));
+			data->circr.Update(ms*2/3);				
 		}
 	}
 
-	data->endTurn.Enabled(!conductor.Buisy());
+	for (Dir6 d = Dir6::d6_beg; d != d6_end; ++d)
+	{
+		data->moveBox.dirBtns[d].Enabled(selected && !cb && selected->canMove());
+		data->moveBox.dirBtns[d].Update(ms);
+	}
+
+	data->wake.Enabled(selected && !cb && selected->canMove());
+
+	data->endTurn.Enabled(!cb);
 	data->endTurn.Update(ms);
 }
 
@@ -279,12 +357,40 @@ bool C35::MapView::ParseInput(sf::Event& e)
 	auto& b = board;
 	bool consumed = false;
 
+	bool cb = conductor.Buisy();
+
+	/* */
+	for (Dir6 d = Dir6::d6_beg; d != d6_end; ++d)
+	{
+		auto res = data->moveBox.dirBtns[d].ParseInputAlt(e);
+		consumed |= res.ate;
+		if (res.clicked)
+		{
+			if (selected && !cb)
+			{
+				data->sound.Play("snd/press.mp3");
+				FlexCommand fc{selected, d};
+				Log::Message(Log::sInfo, "issued flex command");
+				engine.Execute(fc);
+				consumed = true;
+			}
+		}
+		if (res.ate) {
+			consumed = true;
+			b.mouseover = nullptr;
+		}
+
+	}
+	/* */
+
+	[[maybe_unused]]
 	int mx, my;
 
+	[[maybe_unused]]
 	const auto* mouseMoved = e.getIf<sf::Event::MouseMoved>();
 	const auto* mousePressed = e.getIf<sf::Event::MouseButtonPressed>();
 
-	bool cb = conductor.Buisy();
+	data->wake.ParseInputAlt(e);
 
 	auto res = data->endTurn.ParseInputAlt(e);
 
@@ -294,72 +400,9 @@ bool C35::MapView::ParseInput(sf::Event& e)
 		return true;
 	}
 
-	consumed |= res.ate;
-
-	if (mouseMoved && !cb)
-	{
-		mx = mouseMoved->position.x;
-		my = mouseMoved->position.y;
-
-		auto hx     = b.Pix(mx + b.ox, my + b.oy);
-		b.mouseover = hx;
-
-		float hz = data->moveBox.bsz / 2;
-
-		for (Dir6 d = d6_beg; d != d6_end; ++d)
-		{
-			auto px = data->moveBox.bp[d].x + hz;
-			auto py = data->moveBox.bp[d].y + hz;
-
-			auto dst = std::hypot( my-py , mx-px );
-
-			if (dst<0.8f*hz) {
-				data->moveBox.hl[d] = true;
-				b.mouseover = nullptr;
-				consumed = true;
-			} else
-				data->moveBox.hl[d] = false;
-		}
-	}
-
-	if (mousePressed && !cb)
-	{
-		Dir6 kd = d6_end;
-
-		mx = mousePressed->position.x;
-		my = mousePressed->position.y;
-
-		float hz = data->moveBox.bsz / 2;
-
-		for (Dir6 d = d6_beg; d != d6_end; ++d)
-		{
-			auto px = data->moveBox.bp[d].x + hz;
-			auto py = data->moveBox.bp[d].y + hz;
-
-			auto dst = std::hypot( my-py , mx-px );
-
-			if (dst<0.8f*hz) {
-				kd = d;
-				break;
-			}
-		}
-
-		auto u = selected;
-
-		if (u && kd < d6_end)
-		{
-			data->sound.Play("snd/press.mp3");
-
-
-			FlexCommand fc{u, kd};
-
-			Log::Message(Log::sInfo, "issued flex command");
-
-			engine.Execute(fc);
-
-			consumed = true;
-		}
-
+	if (res.ate) {
+		consumed = true;
+		b.mouseover = nullptr;
 	}
 
 	while (!cb)
@@ -402,12 +445,6 @@ bool C35::MapView::ParseInput(sf::Event& e)
 
     if (!consumed && enabled.minimap && show.minimap && mm.ParseInput(e))
     	consumed = true;
-    */
-
-    /*
-    if (const auto* click = e.getIf<sf::Event::MouseButtonPressed>()) {
-        if (click->position.x >= WW - gui->bw && click->position.y >= HH - gui->bh) return true;
-    }
     */
 
     return consumed;

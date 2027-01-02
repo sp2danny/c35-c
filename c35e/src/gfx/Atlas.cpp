@@ -5,17 +5,21 @@
 
 #include "json.hpp"
 
-void Atlas::LoadJson(const std::string& file, bool add)
+#include "DLog.h"
+
+void C35::Atlas::LoadAtlas(const std::string& jsonFile, const std::string& imageFile, const std::string& prefix)
 {
+	sf::Image atlas;
+	bool ok = atlas.loadFromFile(imageFile);
+	if (!ok) throw "no such image";
 
 	using nlohmann::json;
 
-	std::ifstream f(file);
-	json data = json::parse(f);
+	json data;
 
-	if (!add) {
-		cuts.clear();
-		slices.clear();
+	{
+		std::ifstream f(jsonFile);
+		data = json::parse(f);
 	}
 
 	for (auto&& item : data["assets"].items())
@@ -23,10 +27,21 @@ void Atlas::LoadJson(const std::string& file, bool add)
 		Cut c;
 		std::string key = item.key();
 		auto&& i = item.value()["rect"];
-		c.x = i[0];
-		c.y = i[1];
-		c.w = i[2];
-		c.h = i[3];
+		c.x = i[0]; c.y = i[1];
+		c.w = i[2]; c.h = i[3];
+
+		Image img;
+
+		sf::IntRect subRect({c.x, c.y}, {c.w,c.h});
+		sf::Vector2u size{(uint)subRect.size.x, (uint)subRect.size.y};
+
+		sf::Image cropped(size);
+
+		bool ok = cropped.copy(atlas, {0, 0}, subRect);
+		if (!ok)
+			throw "image blit fail";
+
+		img.img = std::move(cropped);
 
 		if (item.value().contains("slice_margins"))
 		{
@@ -36,58 +51,37 @@ void Atlas::LoadJson(const std::string& file, bool add)
 			s.y1 = i[1];
 			s.x2 = i[2];
 			s.y2 = i[3];
-			slices[key] = s;
+			img.slice = s;
 		}
 
-		cuts[key] = c;
+		images[prefix + key] = std::move(img);
 	}
 }
 
-void Atlas::LoadAtlas(const std::string& file)
-{
-	bool ok = atlas.loadFromFile(file);
-	if (!ok) throw "no such image";
-}
 
-void Atlas::Clear()
+void C35::Atlas::Clear()
 {
-	cuts.clear();
 	images.clear();
-	slices.clear();
 }
 
-Atlas::Slice Atlas::GetSlice(const std::string& name)
-{
-	auto i = slices.find(name);
-	if (i != slices.end())
-		return i->second;
-	return {};
-}
-
-sf::Image Atlas::Get(const std::string& name)
+auto C35::Atlas::GetSlice(const std::string& name)
+	-> Slice
 {
 	auto i1 = images.find(name);
 	if (i1 != images.end())
-		return i1->second;
+		if (i1->second.slice)
+			return *i1->second.slice;
 
-	auto i2 = cuts.find(name);
-	if (i2 == cuts.end())
-		return {};
+	return {};
+}
 
-	Cut c = i2->second;
+sf::Image C35::Atlas::Get(const std::string& name)
+{
+	auto i1 = images.find(name);
+	if (i1 != images.end())
+		return i1->second.img;
 
-	sf::IntRect subRect({c.x, c.y}, {c.w,c.h});
-	sf::Vector2u size{(uint)subRect.size.x, (uint)subRect.size.y};
-
-	sf::Image cropped(size);
-
-	bool ok = cropped.copy(atlas, {0, 0}, subRect);
-	if (!ok)
-		return {};
-
-	images[name] = cropped;
-
-	return cropped;
+	return {};
 }
 
 

@@ -9,6 +9,7 @@
 #include "DLog.h"
 #include "Button.h"
 #include "Atlas.h"
+#include "Forwards.h"
 
 namespace C35
 {
@@ -68,8 +69,7 @@ C35::Intro::Intro()
 {
 	Button::Init();
 
-	atl.LoadJson("img/gui/atlas.json");
-	atl.LoadAtlas("img/gui/atlas.png");
+	atl.LoadAtlas("img/gui/atlas.json", "img/gui/atlas.png");
 
 	go.Create(atl, "rectangular", "icons/attack", 120, 80, 0.40f);
 	go.SetPosition(WW-80, HH-60);

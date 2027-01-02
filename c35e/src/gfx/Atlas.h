@@ -3,13 +3,15 @@
 
 #include "pch.hpp"
 
+namespace C35
+{
+
 class Atlas
 {
 public:
 	Atlas() = default;
 
-	void LoadJson(const std::string& file, bool add = false);
-	void LoadAtlas(const std::string& file);
+	void LoadAtlas(const std::string& json, const std::string& image, const std::string& prefix = "");
 
 	void Clear();
 
@@ -32,12 +34,14 @@ private:
 		int x,y,w,h;
 	};
 
+	struct Image
+	{
+		sf::Image img;
+		std::optional<Slice> slice;
+	};
 
-	std::map<std::string, Cut> cuts;
-	std::map<std::string, sf::Image> images;
-	std::map<std::string, Slice> slices;
-	
+	std::map<std::string, Image> images;	
 };
 
-
+}
 

@@ -48,10 +48,7 @@ auto C35::Player::Spawn(std::string_view type, Pos pos)
 	unit.stats.h  += spawnBonus;
 	unit.stats.hr += spawnBonus;
 
-	std::string name = me->name();
-	name += "'s ";
-	name += type;
-	unit.name() = name;
+	unit.name() = type;
 
 	unit.instance(color);
 	hx->AddU(ref);
@@ -88,12 +85,14 @@ C35::Player::Player(UC col, bool pak)
 void C35::Players::Clear()
 {
 	playerDot.Clear();
+	playerDotActive.Clear();
 	Player::clear();
 }
 
 void C35::Players::Init()
 {
 	playerDot.Load("img/pdot.cis");
+	playerDotActive.Load("img/pdot_active.cis");
 }
 
 void C35::Players::Display(sf::RenderWindow& rw)
@@ -103,7 +102,10 @@ void C35::Players::Display(sf::RenderWindow& rw)
 	for (auto p : Player::All())
 	{
 		y += 50;
-		auto r = playerDot.Refl(p->color);
+
+		auto& dot = (p == atTurn) ? playerDotActive : playerDot;
+		auto r = dot.Refl(p->color);		
+		//auto r = playerDot.Refl(p->color);
 		r.setPosition({50.f, float(h-y)});
 		r.draw(rw, {});
 	}

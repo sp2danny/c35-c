@@ -1,0 +1,90 @@
+{
+  "atlas": "C35_Status_Atlas.png",
+  "size": [152,64],
+  "assets": {
+    "status/movement_3": {
+      "rect": [2,2,20,20],
+      "file": "movement_3.png"
+    },
+    "status/movement_2": {
+      "rect": [26,2,20,20],
+      "file": "movement_2.png"
+    },
+    "status/movement_1": {
+      "rect": [50,2,20,20],
+      "file": "movement_1.png"
+    },
+    "status/movement_0": {
+      "rect": [74,2,20,20],
+      "file": "movement_0.png"
+    },
+    "status/heart": {
+      "rect": [98,2,20,20],
+      "file": "heart.png"
+    },
+    "status/boot": {
+      "rect": [122,2,20,20],
+      "file": "boot.png"
+    },
+    "status/health_green": {
+      "rect": [2,26,12,10],
+      "file": "health_green.png"
+    },
+    "status/health_amber": {
+      "rect": [18,26,12,10],
+      "file": "health_amber.png"
+    },
+    "status/health_red": {
+      "rect": [34,26,12,10],
+      "file": "health_red.png"
+    },
+    "status/health_empty": {
+      "rect": [50,26,12,10],
+      "file": "health_empty.png"
+    },
+    "status/health_frame": {
+      "rect": [66,26,81,18],
+      "file": "health_frame.png",
+      "scale_mode": "three_slice_horizontal",
+      "slice_margins": [8,0,8,0]
+    },
+    "status/map_track": {
+      "rect": [2,48,26,5],
+      "file": "map_track.png",
+      "scale_mode": "three_slice_horizontal",
+      "slice_margins": [1,0,1,0]},
+    "status/map_green": {
+      "rect": [32,48,24,3],
+      "file": "map_green.png"
+    },
+    "status/map_amber": {
+      "rect": [60,48,24,3],
+      "file": "map_amber.png"
+    },
+    "status/map_red": {
+      "rect": [88,48,24,3],
+      "file": "map_red.png"
+    },
+    "status/map_empty": {
+      "rect": [116,48,24,3],
+      "file": "map_empty.png"
+    },
+    "status/map_segment_green": {
+      "rect": [2,57,5,3],
+      "file": "map_segment_green.png"
+    },
+    "status/map_segment_amber": {
+      "rect": [11,57,5,3],
+      "file": "map_segment_amber.png"
+    },
+    "status/map_segment_red": {
+      "rect": [20,57,5,3],
+      "file": "map_segment_red.png"
+    },
+    "status/map_segment_empty": {
+      "rect": [29,57,5,3],
+      "file": "map_segment_empty.png"
+    }
+  },
+  "anchor": [0,0]
+}

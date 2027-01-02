@@ -1,0 +1,152 @@
+{
+  "atlas": "C35_Panel_Atlas.png",
+  "size": [
+    512,
+    368
+  ],
+  "assets": {
+    "panels/standard": {
+      "rect": [
+        2,
+        2,
+        224,
+        85
+      ],
+      "file": "standard.png",
+      "scale_mode": "nine_slice",
+      "slice_margins": [
+        14,
+        14,
+        14,
+        14
+      ]
+    },
+    "panels/standard_open": {
+      "rect": [
+        230,
+        2,
+        224,
+        85
+      ],
+      "file": "standard_open.png",
+      "scale_mode": "nine_slice",
+      "slice_margins": [
+        14,
+        14,
+        14,
+        14
+      ]
+    },
+    "panels/decorative": {
+      "rect": [
+        2,
+        91,
+        264,
+        91
+      ],
+      "file": "decorative.png",
+      "scale_mode": "nine_slice",
+      "slice_margins": [
+        36,
+        33,
+        36,
+        33
+      ]
+    },
+    "panels/tooltip": {
+      "rect": [
+        270,
+        91,
+        160,
+        61
+      ],
+      "file": "tooltip.png",
+      "scale_mode": "nine_slice",
+      "slice_margins": [
+        10,
+        10,
+        10,
+        10
+      ]
+    },
+    "panels/decorative_open": {
+      "rect": [
+        2,
+        186,
+        264,
+        91
+      ],
+      "file": "decorative_open.png",
+      "scale_mode": "nine_slice",
+      "slice_margins": [
+        36,
+        33,
+        36,
+        33
+      ]
+    },
+    "panels/leather_tile": {
+      "rect": [
+        270,
+        186,
+        144,
+        140
+      ],
+      "file": "leather_tile.png",
+      "scale_mode": "tile"
+    },
+    "panels/divider_ornate": {
+      "rect": [
+        2,
+        281,
+        240,
+        18
+      ],
+      "file": "divider_ornate.png",
+      "scale_mode": "five_slice_horizontal",
+      "horizontal_slices": [
+        5,
+        97,
+        36,
+        97,
+        5
+      ]
+    },
+    "panels/divider_plain": {
+      "rect": [
+        2,
+        303,
+        240,
+        5
+      ],
+      "file": "divider_plain.png",
+      "scale_mode": "three_slice_horizontal",
+      "slice_margins": [
+        4,
+        0,
+        4,
+        0
+      ]
+    },
+    "panels/divider_vertical": {
+      "rect": [
+        246,
+        281,
+        5,
+        84
+      ],
+      "file": "divider_vertical.png",
+      "scale_mode": "three_slice_vertical",
+      "slice_margins": [
+        0,
+        4,
+        0,
+        4
+      ]
+    }
+  },
+  "anchor": [
+    0,
+    0
+  ]
+}
